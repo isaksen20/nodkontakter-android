@@ -1,0 +1,248 @@
+package no.nodkontakter.ui
+
+import android.Manifest
+import android.app.DownloadManager
+import no.nodkontakter.BuildConfig
+import no.nodkontakter.updates.UpdateSource
+import android.app.role.RoleManager
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.provider.Settings
+import android.provider.ContactsContract.CommonDataKinds.Phone
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.ScrollState
+import androidx.activity.compose.setContent
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import no.nodkontakter.domain.*
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent {
+            MaterialTheme(colorScheme = if (isSystemInDarkTheme()) darkColorScheme(primary = Color(0xFF8AD4C0))
+                else lightColorScheme(primary = Color(0xFF126653), primaryContainer = Color(0xFFC5EFDF))) {
+                AppScreen()
+            }
+        }
+    }
+
+    @Composable
+    private fun AppScreen(vm: MainViewModel = viewModel()) {
+        val settings by vm.settings.collectAsStateWithLifecycle()
+        val now by vm.now.collectAsStateWithLifecycle()
+        val diagnostics by vm.diagnostics.collectAsStateWithLifecycle()
+        val logs by vm.logs.collectAsStateWithLifecycle()
+        val message by vm.message.collectAsStateWithLifecycle()
+        val backgroundExempt by vm.backgroundExempt.collectAsStateWithLifecycle()
+        val updates by vm.updates.collectAsStateWithLifecycle()
+        var page by rememberSaveable { mutableIntStateOf(0) }
+        var number by rememberSaveable { mutableStateOf("") }
+        var region by rememberSaveable { mutableStateOf("NO") }
+        var editingContact by remember { mutableStateOf<EmergencyContact?>(null) }
+        var editingPeriod by remember { mutableStateOf<QuietPeriod?>(null) }
+        var periodDialog by rememberSaveable { mutableStateOf(false) }
+        var deleteContact by remember { mutableStateOf<EmergencyContact?>(null) }
+        var deletePeriod by remember { mutableStateOf<QuietPeriod?>(null) }
+        var resetDialog by rememberSaveable { mutableStateOf(false) }
+        val permissions = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { vm.refresh() }
+        val role = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { vm.refresh() }
+        val backgroundSettings = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { vm.refresh() }
+        val contactPicker = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == RESULT_OK) result.data?.data?.let { vm.addFromContact(it, region) } ?: vm.contactSelectionFailed()
+        }
+        LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { vm.refresh() }
+        val snackbar = remember { SnackbarHostState() }
+        LaunchedEffect(message) { if (message.isNotBlank()) snackbar.showSnackbar(message) }
+        fun requestBackground() {
+            runCatching { backgroundSettings.launch(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:$packageName"))) }
+                .onFailure { runCatching { backgroundSettings.launch(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) }
+                    .onFailure { vm.backgroundSettingsUnavailable() } }
+        }
+        val scrollState = remember(page) { ScrollState(0) }
+        BackHandler(enabled = page != 0) { page = 0 }
+        val titles = listOf("Oversikt", "Nødkontakter", "Innstillinger", "Diagnostikk")
+        Scaffold(snackbarHost = { SnackbarHost(snackbar) }, bottomBar = {
+            NavigationBar {
+                titles.forEachIndexed { index, title ->
+                    NavigationBarItem(selected = page == index, onClick = { page = index },
+                        icon = { Text(listOf("⌂", "♡", "⚙", "ⓘ")[index]) }, label = { Text(title) })
+                }
+            }
+        }) { padding ->
+            Column(Modifier.padding(padding).consumeWindowInsets(padding).verticalScroll(scrollState)
+                .padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                Text(if (page == 0) "Nødkontakter" else titles[page], style = MaterialTheme.typography.headlineLarge)
+                if (page == 0) {
+                    Text("Viktige anrop, på dine vilkår", style = MaterialTheme.typography.bodyLarge)
+                    if (updates.update != null) UpdateCard(updates, { vm.checkUpdates(true) }, vm::downloadUpdate,
+                        { runCatching { startActivity(Intent(DownloadManager.ACTION_VIEW_DOWNLOADS)) } },
+                        { runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(UpdateSource.HOME))) } })
+                    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
+                        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            ToggleRow("Emergency Bypass", settings.enabled, vm::toggle,
+                                if (settings.enabled) "Aktivert – følger reglene nedenfor" else "Slå på for prioriterte anrop")
+                            val active = settings.contacts.count { settings.rules.contacts[it.number]?.enabled != false }
+                            Text("$active aktive av ${settings.contacts.size} nødkontakter", style = MaterialTheme.typography.titleMedium)
+                            Text(modeLabel(settings.rules.global.mode) + if (settings.rules.global.mode == RingMode.SECOND_CALL) " · ${settings.rules.global.minutes} minutter" else "")
+                            val quiet = settings.contacts.count { settings.rules.contacts[it.number]?.enabled != false && QuietHoursManager().isQuiet(now, settings.rules.periodsFor(it.number)) }
+                            Text(if (settings.rules.global.ignoreQuiet) "Stilleperioder er manuelt overstyrt" else if (quiet > 0) "Stilleperiode gjelder $quiet kontakt(er) nå" else "Ingen aktive stilleperioder nå")
+                        }
+                    }
+                    if (settings.configurationError) Text("Reglene kunne ikke leses. Funksjonen er satt på pause. Du kan tilbakestille nye regler i Innstillinger.", color = MaterialTheme.colorScheme.error)
+                    if (!backgroundExempt) BackgroundCard { requestBackground() }
+                    else Text("✓ Batteriunntak gitt for oppstart ved anrop")
+                    Text("Telefonens ringetone og pulserende vibrering. Det er fortsatt alarmvolumet som bestemmer lydstyrken.")
+                    Button(onClick = vm::test, modifier = Modifier.fillMaxWidth()) { Text("Test lyd og vibrering · 5 sekunder") }
+                    OutlinedButton(onClick = vm::stop, modifier = Modifier.fillMaxWidth()) { Text("Stopp ekstra lyd nå") }
+                    Text("Tillatelser og systemstatus", style = MaterialTheme.typography.titleMedium)
+                    Text(diagnostics.substringBefore("Lydtest må"), style = MaterialTheme.typography.bodySmall)
+                    TextButton(onClick = { page = 3 }) { Text("Åpne diagnostikk og oppsett") }
+                }
+                if (page == 1) {
+                    Text("Alle numrene du legger til, kan prioriteres. Bruk bryteren for å sette en kontakt på pause.")
+                    settings.contacts.forEach { contact -> key(contact.number) {
+                        val rule = settings.rules.contacts[contact.number] ?: ContactRules()
+                        Card(Modifier.fillMaxWidth()) {
+                            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                ToggleRow(contact.name.ifBlank { "Nødkontakt" }, rule.enabled, { vm.pauseContact(contact.number, it) }, contact.number)
+                                val mode = rule.mode ?: settings.rules.global.mode
+                                Text(modeLabel(mode) + if (mode == RingMode.SECOND_CALL) " · ${rule.minutes ?: settings.rules.global.minutes} minutter" else "")
+                                val periods = settings.rules.periodsFor(contact.number)
+                                Text(if (periods.isEmpty()) "Ingen stilleperioder" else periods.joinToString { it.name }, style = MaterialTheme.typography.bodySmall)
+                                Row {
+                                    TextButton(onClick = { editingContact = contact }) { Text("Rediger og velg regler") }
+                                    TextButton(onClick = { deleteContact = contact }) { Text("Fjern") }
+                                }
+                            }
+                        }
+                    } }
+                    if (settings.contacts.isEmpty()) Text("Ingen nødkontakter ennå. Legg til den første nedenfor.")
+                    Button(onClick = {
+                        runCatching { contactPicker.launch(Intent(Intent.ACTION_PICK).setDataAndType(Phone.CONTENT_URI, Phone.CONTENT_TYPE)) }
+                            .onFailure { vm.contactSelectionFailed() }
+                    }, modifier = Modifier.fillMaxWidth()) { Text("Legg til fra kontakter") }
+                    OutlinedTextField(number, { number = it }, label = { Text("Eller skriv telefonnummer") },
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone), singleLine = true, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(region, { region = it.uppercase() }, label = { Text("Land for nasjonale numre (NO = Norge)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                    OutlinedButton(onClick = { vm.save(number, region) }) { Text("Legg til nummer") }
+                }
+                if (page == 2) {
+                    Text("Standardregler", style = MaterialTheme.typography.titleLarge)
+                    Text("Gjelder kontakter som ikke har valgt egne regler.")
+                    RuleChoice("Ring gjennom", settings.rules.global.mode, RingMode.entries.map { it to modeLabel(it) }) {
+                        mode -> vm.updateGlobal { it.copy(mode = mode) }
+                    }
+                    RuleChoice("Intervall mellom to anrop", settings.rules.global.minutes, repeatIntervals.sorted().map { it to "$it minutter" }) {
+                        minutes -> vm.updateGlobal { it.copy(minutes = minutes) }
+                    }
+                    Text("Kravet gjelder bare ekstra lyd. Telefonappen kan fortsatt ringe normalt, også hvis Androids egen funksjon for gjentatte anrop er aktiv.", style = MaterialTheme.typography.bodySmall)
+                    HorizontalDivider()
+                    Text("Stilleperioder", style = MaterialTheme.typography.titleLarge)
+                    ToggleRow("Globale stilleperioder", settings.rules.global.quietEnabled, { value -> vm.updateGlobal { it.copy(quietEnabled = value) } })
+                    ToggleRow("Ignorer alle stilleperioder", settings.rules.global.ignoreQuiet, { value -> vm.updateGlobal { it.copy(ignoreQuiet = value) } }, "Manuell overstyring til du slår denne av igjen")
+                    settings.rules.periods.forEach { period -> key(period.id) {
+                        Card(Modifier.fillMaxWidth()) {
+                            Column(Modifier.padding(14.dp)) {
+                                ToggleRow(period.name, period.enabled, { vm.savePeriod(period.copy(enabled = it)) }, periodLabel(period))
+                                Row {
+                                    TextButton(onClick = { editingPeriod = period; periodDialog = true }) { Text("Rediger") }
+                                    TextButton(onClick = { deletePeriod = period }) { Text("Slett") }
+                                }
+                            }
+                        }
+                    } }
+                    if (settings.rules.periods.isEmpty()) Text("Ingen perioder opprettet. Tidsstyring er av som standard.")
+                    OutlinedButton(onClick = { editingPeriod = null; periodDialog = true }) { Text("Legg til stilleperiode") }
+                    HorizontalDivider()
+                    Text("Lyd", style = MaterialTheme.typography.titleLarge)
+                    Text("Telefonens vanlige ringetone og vibrering beholdes. Appen endrer ikke telefonens ringevolum, alarmvolum eller Ikke forstyrr.")
+                    Button(onClick = vm::test) { Text("Test lyd og vibrering") }
+                    OutlinedButton(onClick = { runCatching { startActivity(Intent(Settings.ACTION_SOUND_SETTINGS)) } }) { Text("Telefonens lydinnstillinger") }
+                    Text("Ingen bakgrunnstjeneste kjører mellom anrop. Flere aktive SIM, samtale venter og skjult nummer støttes fortsatt ikke. Ikke forstyrr er ikke prioritert i denne versjonen.", style = MaterialTheme.typography.bodySmall)
+                    TextButton(onClick = { resetDialog = true }) { Text("Tilbakestill nye regler") }
+                    HorizontalDivider()
+                    Text("Appoppdateringer", style = MaterialTheme.typography.titleLarge)
+                    ToggleRow("Sjekk automatisk når appen åpnes", updates.automatic, vm::automaticUpdates,
+                        "Maksimalt én vellykket sjekk per døgn. Ingen bakgrunnsjobb.")
+                    UpdateCard(updates, { vm.checkUpdates(true) }, vm::downloadUpdate,
+                        { runCatching { startActivity(Intent(DownloadManager.ACTION_VIEW_DOWNLOADS)) } },
+                        { runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(UpdateSource.HOME))) } })
+                    Text("Kun versjonsinformasjon hentes fra GitHub. Kontakter og innstillinger forblir på telefonen.", style = MaterialTheme.typography.bodySmall)
+                }
+                if (page == 3) {
+                    Text(diagnostics)
+                    Button(onClick = vm::refresh) { Text("Oppdater status") }
+                    Text("Oppsett", style = MaterialTheme.typography.titleLarge)
+                    Button(onClick = {
+                        permissions.launch(buildList {
+                            add(Manifest.permission.READ_PHONE_STATE); add(Manifest.permission.READ_CONTACTS)
+                            if (Build.VERSION.SDK_INT >= 33) add(Manifest.permission.POST_NOTIFICATIONS)
+                        }.toTypedArray())
+                    }) { Text("Gi nødvendige tillatelser") }
+                    Button(onClick = {
+                        val rm = getSystemService(RoleManager::class.java)
+                        if (rm.isRoleAvailable(RoleManager.ROLE_CALL_SCREENING)) role.launch(rm.createRequestRoleIntent(RoleManager.ROLE_CALL_SCREENING))
+                    }) { Text("Velg anropsfiltrering") }
+                    Text("Anropsfiltrering beholder den vanlige telefonappen, men erstatter en eventuell annen filtreringsapp. Kontakttilgang trengs også for at Android skal sende anrop fra lagrede kontakter.", style = MaterialTheme.typography.bodySmall)
+                    if (!backgroundExempt) BackgroundCard { requestBackground() }
+                    OutlinedButton(onClick = { runCatching { backgroundSettings.launch(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) } }) { Text("Åpne batteriinnstillinger") }
+                    Text("Ved startfeil: kontroller også produsentens valg for bakgrunnsaktivitet. Lydtest i åpen app beviser ikke funksjon med låst skjerm.")
+                    HorizontalDivider()
+                    Text("Lokal testlogg", style = MaterialTheme.typography.titleLarge)
+                    Text("Maks. 60 hendelser. Ingen telefonnumre eller kontaktnavn lagres her.", style = MaterialTheme.typography.bodySmall)
+                    Text(logs, style = MaterialTheme.typography.bodySmall)
+                    TextButton(onClick = vm::clearLog) { Text("Slett logg") }
+                    Text("Versjon ${BuildConfig.VERSION_NAME} · Lokal lagring · Ingen konto eller reklame", style = MaterialTheme.typography.labelSmall)
+                }
+            }
+        }
+        editingContact?.let { contact -> ContactEditor(contact, settings.rules, settings.region,
+            onDismiss = { editingContact = null }, onSave = { raw, name, rule ->
+                vm.renameContact(contact.number, raw, name, settings.region, rule); editingContact = null
+            }) }
+        if (periodDialog) QuietPeriodEditor(editingPeriod, { periodDialog = false }, { vm.savePeriod(it); periodDialog = false })
+        deleteContact?.let { contact -> Confirmation("Fjern nødkontakt?", "${contact.name.ifBlank { contact.number }} fjernes fra prioriterte anrop.",
+            { vm.removeContact(contact.number); deleteContact = null }, { deleteContact = null }) }
+        deletePeriod?.let { period -> Confirmation("Slett stilleperiode?", "${period.name} slettes også fra kontaktenes individuelle tidsplaner.",
+            { vm.deletePeriod(period.id); deletePeriod = null }, { deletePeriod = null }) }
+        if (resetDialog) Confirmation("Tilbakestill nye regler?", "Alle kontakter ringer gjennom på første anrop uten stilleperioder, som i 0.3. Nødkontakter og lydoppsett beholdes.",
+            { vm.resetRules(); resetDialog = false }, { resetDialog = false })
+    }
+}
+
+@Composable
+private fun BackgroundCard(onRequest: () -> Unit) {
+    Card {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("Tillat oppstart ved anrop", style = MaterialTheme.typography.titleMedium)
+            Text("Android kan ellers stoppe både ringetone og vibrering når appen er lukket. Godkjenn batteriunntaket i systemdialogen.")
+            Button(onClick = onRequest) { Text("Tillat oppstart ved anrop") }
+        }
+    }
+}
+
+@Composable
+private fun Confirmation(title: String, description: String, onConfirm: () -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(onDismissRequest = onDismiss, title = { Text(title) }, text = { Text(description) },
+        confirmButton = { TextButton(onClick = onConfirm) { Text("Bekreft") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("Avbryt") } })
+}

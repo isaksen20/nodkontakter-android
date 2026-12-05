@@ -1,0 +1,34 @@
+# Tillatelser og lokal lagring
+
+| Tilgang | Hvorfor | Når |
+| --- | --- | --- |
+| `READ_PHONE_STATE` | Følge RINGING/OFFHOOK/IDLE og velge én aktiv SIM, slik at lyd kan stoppes | Etter brukerens trykk på «Gi tillatelser» |
+| `READ_CONTACTS` | Android krever dette for å sende screeninghendelser også for lagrede kontakter | Samme tillatelsesknapp; appen leser bare navnet og nummeret brukeren velger |
+| `ROLE_CALL_SCREENING` | Få innringernummer der Android tillater det | Egen systemdialog; erstatter eventuell annen screeningapp, ikke telefonappen |
+| `POST_NOTIFICATIONS` | Vise aktiv avspilling fra Android 13 | Via tillatelsesknappen; FGS har uansett eget systemkrav om varsel |
+| `FOREGROUND_SERVICE` | Kortvarig tjeneste under anrop/lydtest | Manifesttillatelse |
+| `FOREGROUND_SERVICE_MEDIA_PLAYBACK` | Angir riktig lydtjenestetype på Android 14+ | Manifesttillatelse |
+| `VIBRATE` | Pulserende vibrering samtidig med ekstra ringetone og ved lydtest | Vanlig manifesttillatelse, ingen ny tillatelsesdialog |
+| `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | La brukeren søke om unntak for nødvendig start av lydtjenesten ved anrop | Bare etter trykk på «Tillat oppstart ved anrop»; Android viser systemdialog, og brukerens valg kontrolleres etterpå |
+| `WAKE_LOCK` | Holde CPU våken for stoppbehandling kun mens lydtjenesten kjører, høyst 91 sekunder | Manifesttillatelse; tidsbegrenset og slippes ved stopp |
+| `BIND_SCREENING_SERVICE` | Sikrer at bare systemet binder til screeningtjenesten | Krav på tjenesten, ikke en tilgang appen ber brukeren om |
+
+Ingen `READ_CALL_LOG`, internett, mikrofon, opptak, automatisk anropsbesvaring, eksakte alarmer, overlegg, DND-endring eller automatisk batteriunntak.
+
+DataStore lagrer valgte kontaktnavn og numre i E.164, valgt land, av/på og maks. 60 logglinjer i appens private lagring. Ingen egen krypteringsnøkkel eller databasekryptering er lagt til; beskyttelsen bygger på Androids appsandkasse og enhetens kryptering. `allowBackup=false` er satt, med eksplisitte utelatelser fra skybackup og enhetsoverføring på Android 12+. Navn og nummer slettes med «Fjern» eller ved sletting av appdata. Logg kan slettes separat i appen. Ingen nummer eller navn legges i varsler eller diagnostikk. Ingen konto, server, reklame eller sporing.
+
+Hvis telefonstatus, rolle eller entydig SIM mangler, starter ikke anropslyden. Systemet kan unnlate å sende screeninghendelser for lagrede kontakter når kontakttillatelsen mangler. Appen viser dette i diagnostikken. Ukjent/skjult nummer gir ikke treff.
+
+Versjon 0.3 legger til direkte søknad om batteriunntak fordi skjermbildet fra fysisk testing viser gjentatte feil før lydtjenesten starter. Appen endrer ikke batterivalget automatisk. Unntaket er en dokumentert mulighet for bakgrunnsstart; telefonprodusenten kan ha egne begrensninger. Tjenesten kjører fortsatt bare under anrop eller femsekunderstesten.
+
+## Versjon 0.4
+
+Ingen nye Android-tillatelser eller avhengigheter er lagt til; manifestet er identisk med 0.3. DataStore inneholder i tillegg globale og individuelle regler, navn på stilleperioder, ukedager/klokkeslett og tidsbegrensede tellere for relevante anrop. Diagnostikkloggen inneholder fortsatt ingen navn eller numre. Tellere har maksimalt femten minutters gyldighet og ryddes ved neste anrop eller appåpning, ved endrede regler og ved omstart. Det kjøres ingen egen slettejobb i bakgrunnen. Se REGLER-0.4.md for gjenstående byte i lagringen mellom tilganger og håndtering av skadde regeldata.
+
+## Versjon 0.5 – GitHub-oppdateringer
+
+`INTERNET` legges til for brukerens ønskede oppdateringssjekk. Det er ingen andre nye tillatelser. Når grensesnittet åpnes, hentes metadata fra `api.github.com/repos/isaksen20/nodkontakter-android/releases/latest` og denne utgivelsens `update.json`. Én vellykket automatisk sjekk per døgn; mislykket automatisk sjekk prøves tidligst etter én time. Manuell sjekk kan kjøres når som helst. Automatisk sjekk kan slås av. Ingen nettverkskode er lagt til i anropsfiltrering eller lydtjeneste.
+
+Kontakter, anropsdata og innstillinger lastes ikke opp. GitHub ser vanlig tilkoblingsinformasjon som IP-adresse og User-Agent. Ved trykk på Last ned får Androids DownloadManager APK-URL-en og lagrer filen i Nedlastinger. Ingen egen installasjonstillatelse eller stille installasjon er lagt til; brukeren åpner nedlastingen og bekrefter Androids installasjon.
+
+Oppdateringsvalget, sist sjekket tidspunkt og bufrede offentlige metadata ligger separat fra kontakt- og regeldata. Den eksisterende anropsfunksjonen trenger fortsatt ikke nettverk.

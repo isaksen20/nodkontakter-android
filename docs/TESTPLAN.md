@@ -1,0 +1,124 @@
+# Oppdateringstest for 0.5
+
+- Installer 0.5 over eksisterende APK. Kontakter, regler, batteriunntak og signering skal være beholdt. Test ekte anrop i lydløsmodus før og etter.
+- Åpne Innstillinger → Appoppdateringer. Manuell sjekk skal vise at 0.5 er nyeste utgave. Ingen nedlastingsknapp for samme eller eldre versjonskode.
+- Slå av automatisk sjekk. Ved neste åpning skal ingen automatisk forespørsel sendes. Slå på igjen og prøv manuell sjekk.
+- Prøv uten internett og med tidsavbrudd. Oppdateringssjekken skal vise feil uten å påvirke anrop, lyd eller innstillinger.
+- Ved en senere versjon: Last ned skal starte systemnedlasting. Åpne filen, godkjenn installasjon, og kontroller data og ekte anrop igjen.
+- Utgiveren skal ikke laste opp en prerelease/draft som vanlig oppdatering. Feil metadata, feil APK-navn, URL fra annet prosjekt eller manglende APK skal avvises.
+
+Fysisk Android-test av DownloadManager og installasjon krever en tilkoblet telefon og er ikke erstattet av parser-/publiseringstester.
+
+---
+
+# Regresjonstest ved oppdatering til 0.4
+
+## Start med dagens funksjon
+
+1. Installer over 0.3 uten å slette data. Kontroller eksisterende kontakter, aktivering, tillatelser, anropsfiltrering og batteriunntak.
+2. Før du aktiverer nye regler: test ekte anrop i lydløsmodus, Ikke forstyrr av, app lukket og skjerm låst. Bekreft den samme ringetonen og vibreringen som før.
+3. Test besvart, avvist og innringer legger på. Begge varslinger skal stoppe. «Stopp ekstra lyd nå» og femsekundersknappen prøves også.
+4. Først når dette består, prøv de nye reglene nedenfor. Ved regresjon kan «Tilbakestill nye regler» gjenopprette standardoppførselen uten å slette kontakter. 0.3-APK/kildearkiv beholdes, men Android kan kreve egne nedgraderingssteg; vanlig oppdatering anbefales fremfor avinstallering.
+
+## Nye regler på telefonen
+
+- Velg to anrop innen tre minutter. Første uten ekstra lyd; andre med ekstra lyd. Tredje skal være første i nytt par. Test utenfor vinduet og med to ulike numre.
+- Kontroller at Android ikke registrerer ett anrop som to. Duplikathendelser skal ikke stoppe aktiv lyd.
+- Prøv en aktiv stilleperiode, en deaktivert periode, flere perioder og en periode over midnatt. Bekreft at et førsteanrop i stilleperioden ikke gir et prioritert neste anrop utenfor perioden.
+- Sett én kontakt til første anrop og «Tillatt hele døgnet», en annen til to anrop og egne stilleperioder. Prøv global arv for ringemodus, intervall og tidsplan hver for seg.
+- Sett en kontakt på pause; slå den på igjen; rediger navn/nummer; avbryt redigering; forsøk duplikatnummer; slett en periode som brukes av en kontakt.
+- Slå på manuell overstyring av stilleperioder og slå den av igjen. Bekreft synlig status i oversikten.
+- Prøv etter omstart og første opplåsing, og etter at Android gjenskaper appens prosess. Gamle anrop fra forrige oppstart skal ikke telle.
+- Kontroller at den vanlige telefonappen alltid får anropet uendret.
+
+Automatiske tester erstatter ikke disse testene på fysisk telefon. Fyll inn modell, Android-versjon, batterivalg, tidspunkt og bestått/feilet i egen testregistrering.
+
+---
+
+# Testplan – fysisk godkjenning før fase 3
+
+Brukeren har bekreftet hørbar lyd i lydløsmodus med 0.1 og manglende lyd med Ikke forstyrr. Øvrige betingelser er ikke oppgitt. Senere logg fra 0.2 viser feil før lydtjenesten starter, med en tilsvarende tidligere feil i 0.1. Versjon 0.3 og resten av matrisen må verifiseres på nytt. Ikke forstyrr prioriteres senere. Automatiske resultater føres i VERIFISERING.md. Simulator eller grønt bygg er ikke bevis på hørbar alarmlyd på en telefon.
+
+## Utstyr og registrering
+
+Bruk en mottaker med én aktiv SIM, særlig OnePlus med fysisk lydløsbryter, og en annen telefon som innringer. Noter modell, Android-/OxygenOS-versjon, appversjon, SIM-oppsett, alarmvolum, DND-regler, valgt screeningrolle og batteribegrensning. Test både et lagret og et ulagret innringernummer. Ikke legg reelle telefonnumre i en delt testrapport.
+
+Registrer for hver test: **bestått / feilet / ikke utført**, faktisk hørbarhet, om systemets ordinære ringetone også høres, stopptid og lokal diagnose. Målet er stopp straks ved besvart/avvist/avsluttet anrop; mål forsinkelsen på enheten. Reservekontrollen er 500 ms, men systemets leveringsforsinkelse kommer i tillegg. 90-sekundersvakten er et siste vern og kan avbryte et svært langt ringende anrop.
+
+## Feilsøking etter oppdatering til 0.3
+
+1. Installer oppdateringen uten å slette data. Kontroller nødkontakter, av/på og valgt screeningrolle.
+2. Trykk «Tillat oppstart ved anrop», godkjenn systemdialogen og kontroller at batteriunntaket vises som gitt. Prøv også å avslå: appen skal vise at unntaket fortsatt mangler.
+3. Test lyd/vibrering med knappen. Utfør så et ekte anrop med appen lukket, låst skjerm, lydløs på og Ikke forstyrr av.
+4. Testloggen skal skille mellom forespurt tjenestestart og at tjenesten faktisk kjører. Ved feil skal den skille foreground-start, tilgang og tidsavbrudd. Ikke hevde hørbarhet ut fra loggen alene.
+5. Besvar, avvis og la innringeren legge på. Kontroller at både lyd og vibrering stopper.
+6. Prøv med utilgjengelig ringetone: vibrering skal fortsatt forsøkes og stoppe ved anropsslutt eller sikkerhetsgrensen. Ingen gjentatt lydstart etter manuell stopp.
+7. Hvis bakgrunnsstart fortsatt feiler med batteriunntak gitt, noter den presise nye feilmeldingen og telefonens produsentspesifikke bakgrunnsvalg. Ikke legg til flere funksjoner før dette er avklart.
+
+## Kontroller for kontaktvalg og ringetone fra 0.2
+
+- Installer som oppdatering uten å slette appdata. Kontroller at tidligere nummer og aktivering beholdes.
+- Velg to forskjellige personer fra kontaktvelgeren; begge skal ligge i listen og kunne utløse ekstra ringetone ved separate anrop.
+- Velg to numre fra samme kontakt. Begge skal kunne prioriteres. Samme nummer valgt på nytt skal ikke lage duplikat.
+- Avbryt kontaktvelgeren: eksisterende liste skal være uendret. Prøv også kontaktvalg uten tillatelse og manglende kontaktapp; appen skal håndtere feil.
+- Fjern én kontakt: øvrige beholdes og det fjernede nummeret gir ingen ekstra lyd. Fjern siste kontakt: funksjonen slås av og det gamle 0.1-nummeret gjenoppstår ikke etter omstart.
+- Endre telefonens standardringetone. Neste lydtest/anrop skal bruke det nye valget, gjennom alarmvolumet.
+- Bekreft pulserende vibrering i lydløsmodus. Besvar, avvis, la innringeren legge på og trykk Stopp: både lyd og vibrering skal avsluttes. Femsekunderstesten stopper begge.
+- Test manglende/taus standardringetone og enhet uten vibrator. Feil skal håndteres uten hengende avspilling.
+
+## Fase 2: øvrig matrise
+
+| Test | Forventet resultat |
+| --- | --- |
+| Normal ringemodus, DND av | Bare ordinær ringetone |
+| Vibrasjon | Ekstra alarmlyd fra valgt nummer dersom enheten tillater det |
+| Lydløs via systemmeny | Samme som over |
+| OnePlus fysisk lydløsbryter | Faktisk hørbarhet registreres; ingen antakelse om støtte |
+| DND med alarmer tillatt | Ekstra lyd forsøkes; noter eventuell dobbeltlyd |
+| DND med alarmer blokkert / ingen avbrudd | Begrensning vises; appen endrer ikke DND |
+| Alarmvolum null | Ingen garanti for lyd; volum null vises og endres ikke |
+| Lydtest i fem sekunder | Hørbar lyd og automatisk stopp; testen gjør ikke ekte anropstest overflødig |
+| Innringer i kontaktlisten, kontakttillatelse gitt | Screening og matching virker |
+| Kontakttillatelse avslått | Begrensning vises; kontaktanrop kan utebli |
+| Ukjent/skjult nummer | Ingen ekstra lyd; ingen falske treff |
+| Annet nummer med like sluttsifre | Ingen ekstra lyd |
+| Utgående anrop til nødkontakten | Ingen ekstra lyd |
+| Funksjon slått av / ingen valgt kontakt | Ingen ekstra lyd |
+| Besvar mens ekstra lyd spiller | Ekstra lyd stopper |
+| Avvis mens ekstra lyd spiller | Ekstra lyd stopper |
+| Innringer legger på | Ekstra lyd stopper |
+| Anrop besvares svært raskt | Ingen hengende lyd eller forsinket oppstart |
+| Ingen RINGING innen fem sekunder | Ingen lyd, tjenesten avslutter |
+| Ringetid over 90 sekunder | Sikkerhetsstopp |
+| Andre innkommende anrop og samtale venter | Ingen gammel hengende lyd; prioritering av andre anrop er ikke støttet |
+| To aktive SIM | Tydelig diagnose, ingen anropslyd fra prototypen |
+| Bytt/fjern SIM under testen | Lyden stopper |
+| Trekk tilbake telefonstatus/rolle | Lyden stopper; nye anrop gir ikke ekstra lyd |
+| Lydfil mangler eller kan ikke dekodes | Fast feilmelding, ingen hengende tjeneste |
+| Trykk «Stopp ekstra lyd nå» | Lyden stopper; ingen ny start fra foreldet arbeid |
+| Appens grensesnitt lukket | Screening og eventuell bakgrunnsstart prøves; registrer faktisk resultat |
+| Låst skjerm / skjerm av | Samme funksjon og stopp som med åpen skjerm |
+| Etter omstart og første opplåsing | Innstillinger bevart; systemet leverer ny screening uten appstart hvis tillatt |
+| Etter omstart før første opplåsing | Ikke støttet: credential-lagring og Direct Boot er ikke implementert |
+| Etter tvangsstopp | Ikke pålitelig før appen åpnes igjen; begrensning dokumenteres |
+| Lang hvile / Doze / batterisparing | Test reelt anrop, ikke bare lydtestknappen |
+| Batterioptimalisering aktiv / manuelt unntak | Sammenlign FGS-start; noter behov for OnePlus-spesifikke valg |
+| Bluetooth, hodetelefoner og tilkoblet bil | Registrer faktisk lydruting; ingen tvungen høyttalerruting implementert |
+| Personvern | Ingen numre/navn i logg/varsler; ingen nettverkstillatelse i APK |
+| Hvileforbruk | Ingen egen kontinuerlig tjeneste, lytter eller polling mellom anrop |
+
+Test på API 29/30 for gammel statuslytter og API 31+ for ny callback. API 34, 35 og 36 må inngå i kompatibilitetsmatrisen før støtte oppgis. Android 17/API 37 testes separat med standard lydbegrensninger; bruk `dumpsys audio` og `AudioHardening`-oppføringer ved stille feil. Utviklerkommandoen `adb shell cmd audio set-enable-hardening enable` er en ekstra streng test, ikke en løsning. Gjenopprett enhetens testoppsett etterpå.
+
+## Godkjenningsport
+
+Fortsett til fase 3 først når valgt telefon gir hørbar lyd ved ekte valgt innringer i lydløsmodus, også med grensesnitt lukket og skjerm låst, og alle tre avslutninger stopper lyden uten å endre globale lydinnstillinger. Gjenta minst fem ganger per avslutning. Dokumenter eventuelle nødvendige batterivalg. Ved feil må bakgrunnsstart, lydruting, DND og produsentbegrensninger avklares først.
+
+## Fase 3–6: status etter versjon 0.4
+
+To-anropsregler, stilleperioder, individuelle regler og kontaktredigering er nå implementert og har automatiske tester. Den følgende listen brukes også som fysisk akseptansetest. Individuelle lydvalg, valgfri vibrering og egen avspillingsstyrke er fortsatt ikke implementert fordi lydkjernen er låst:
+
+- To anrop: første er stille; andre innen 3/5/10/15 minutter kvalifiserer; etter vinduet starter ny periode; ulike numre telles separat; duplikathendelser telles én gang; nullstilling etter treff; endret systemtid påvirker ikke monotont intervall; omstart rydder midlertidige registreringer.
+- Stilleperioder: start inklusiv/slutt eksklusiv, ukedager, midnatt, overlapp, individuell plan/ignorering, manuell overstyring, sommertid og vintertid. Anrop i stilleperioden skal ikke bidra til et senere par.
+- Individuelle regler: uavhengig arv for modus, intervall og plan; deaktivert kontakt; flere nummer per kontakt uten sammenblanding i gjentaksregler; individuell ringetone; redigering.
+- Lyd: valgt fil, varig URI-lesetilgang, slettet fil, valgfri vibrering, avspillingsforsterkning og alarmvolum uten permanent systemendring.
+- Full UI: kontaktvelger, tilgjengelighet, store skrifter, mørk/lys, diagnostikk, sletting av lokale data og bekreftet kompatibilitetsstatus.
