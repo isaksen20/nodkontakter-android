@@ -35,3 +35,11 @@ Ingen nye Android-tillatelser eller biblioteker er lagt til. Det er ingen endrin
 Ingen telefon er koblet til utviklingsmiljøet. Androids ringetone-/dokumentvelgere, import, faktisk avspilling og vibrering, relativ lydstyrke og ekte anrop må prøves på telefonen. Første test etter oppdatering skal ha ingen egen standard, 100 % volum og vibrering på, slik at dagens oppførsel kontrolleres før nye valg aktiveres. Deretter testes standardtone, kontakttone, arv, vibrering av, lavere volum og alle stoppmåter. Se TESTPLAN.md og LYD-0.6.md.
 
 Dette er fortsatt prosjektets eksisterende utviklingssignering. Ikke forstyrr, flere aktive SIM og samtale venter har ikke fått utvidet støtte. Den praktiske betydningen av alarmvolum/andre lydregler er den samme som før.
+
+## Etter publisering
+
+Release v0.6 er publisert som ordinær Latest-utgivelse på GitHub med APK, update.json og SHA256SUMS. Den offentlige APK-en ble lastet ned uten innlogging, og er byte-identisk med det lokale verifiserte bygget. Størrelse, SHA-256 og signeringssertifikat er kontrollert.
+
+Appens faktiske kompilerte oppdateringsparser ble kjørt mot de offentlige release- og metadatafilene. Den gjenkjenner kode 6 som nyere enn kode 5 og tilbyr ikke kode 6 til seg selv.
+
+[GitHub Actions 47561789916](https://github.com/isaksen20/nodkontakter-android/actions/runs/47561789916) fullførte med **success**: kjerneregresjon, enhetstester, APK-bygg og Lint besto også på GitHubs separate Ubuntu-miljø. Denne rapportoppdateringen endrer ingen appkode. Fysisk test av velgere og faktisk lyd/vibrering gjenstår som beskrevet ovenfor.
