@@ -33,3 +33,13 @@ Ingen fysisk telefon er tilkoblet under utviklingen. Oppdateringskontrollens And
 Appen verifiserer metadataformat, APK-navn/størrelse og prosjektets HTTPS-adresser før nedlasting. APK-filen leses ikke tilbake fra DownloadManager for egen SHA-256-kontroll. Androids installasjon krever samme signering ved oppdatering, og publiseringsskriptet kontrollerer at riktig nøkkel brukes. Dette er fortsatt prosjektets eksisterende utviklingssignering.
 
 GitHub Actions er satt opp for samme bygg og tester uten signeringsnøkler. API, offentlige nedlastingslenker og workflow-status kontrolleres også etter at prosjekt og release er publisert.
+
+## Kontroll av offentlig utgivelse
+
+Prosjektet er offentlig på `https://github.com/isaksen20/nodkontakter-android`; GitHub identifiserer lisensen som Apache-2.0. Release v0.5 er publisert som ordinær Latest-utgave med nodkontakter-0.5.apk, update.json og SHA256SUMS.
+
+Den offentlige latest-API-en og metadatafilen ble hentet uten innlogging. APK-en ble lastet ned fra den offentlige release-lenken: størrelse, SHA-256 og samtlige byte er identiske med lokalt kontrollert APK. Signaturen til den nedlastede filen ble også verifisert mot tidligere sertifikat.
+
+Appens faktiske, kompilerte GitHubReleaseParser ble kjørt på JVM mot de faktiske offentlige API-/metadatafilene. Den aksepterte utgivelsen og vurderte kode 5 som nyere enn kode 4, samtidig som kode 5 ikke tilbyr oppdatering til seg selv. Androids DownloadManager og installasjon på fysisk telefon er fortsatt ikke testet her.
+
+GitHub Actions-kjøring `47558181645` fullførte med **success**: [Android checks](https://github.com/isaksen20/nodkontakter-android/actions/runs/47558181645). Bygg, kjerneregresjon, enhetstester og Lint besto også på GitHubs separate Ubuntu-miljø, uten tilgang til den private signeringsnøkkelen. Denne dokumentasjonsoppdateringen endrer ingen appkode.
