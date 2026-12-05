@@ -65,7 +65,8 @@ class IncomingCallScreeningService : CallScreeningService() {
                     }
                     app.log(if (status.backgroundStartExempt()) "Lydtjeneste: starter med batteriunntak." else "Lydtjeneste: batteriunntak mangler; bakgrunnsstart kan avvises.")
                     startForegroundService(Intent(this@IncomingCallScreeningService, RingingService::class.java)
-                        .putExtra(RingingService.GENERATION, generation))
+                        .putExtra(RingingService.GENERATION, generation)
+                        .putExtra(RingingService.SOUND_CONTACT, number?.let { PhoneNumberNormalizer().normalize(it, settings.region) }))
                 }
             } catch (_: TimeoutCancellationException) {
                 app.log("Anropsbehandling tok for lang tid; lydtjenesten ble ikke startet.")

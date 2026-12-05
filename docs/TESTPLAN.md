@@ -1,3 +1,22 @@
+# Lydregresjon og nye valg i 0.6
+
+1. Oppdater over 0.5 uten å slette appdata. Uten endringer skal telefonens ringetone, 100 % av gjeldende alarmvolum og vibrering på være valgt. Kontroller gamle kontakter, regler og batteriunntak.
+2. Test ekte anrop i lydløsmodus med appen lukket og skjermen låst. Besvar, avvis og la innringeren legge på i separate tester; både lyd og vibrering skal stoppe.
+3. Endre telefonens ringetone når appen ikke har egen standard. Neste test/anrop skal følge den nye telefonringetonen.
+4. Velg egen standard fra ringetonevelger og deretter dokumentvelger. Avbryt begge velgere uten endring. Prøv utilgjengelig/ugyldig fil og fil over 20 MB; tidligere valg skal beholdes.
+5. Fjern egen standard og bekreft at telefonens ringetone brukes igjen. Ingen taus standard eller tilfeldig alarmlyd skal erstatte den.
+6. Legg egen tone på én kontakt; en annen skal arve globalt valg. Velg telefonens ringetone eksplisitt på en kontakt mens globalt valg er en egen lyd. Test alle tre.
+7. Test kontaktens lyd fra kontaktdialogen. Endre nummer og bekreft at valgt tone følger med. Fjern kontakten og kontroller at andre valg beholdes.
+8. Slå vibrering av/på og test både med knappen og ekte anrop. Normal telefonvibrering skal ikke endres av appen.
+9. Prøv 0, 50 og 100 % lydstyrke. Systemets alarmvolum skal være likt før/under/etter. 0 % og vibrering av skal gi ingen ekstra varsling. Systemalarm på null skal fremdeles hindre hørbar lyd.
+10. Prøv etter omstart og første opplåsing. Flytt/slett den opprinnelige lydfilen; den private kopien skal fortsatt spille.
+11. Simuler bortfalt privat lydfil eller dekoderfeil. Telefonens ringetone skal prøves én gang med samme valgt styrke. Stopp under forberedelse/reserve skal hindre forsinket gjenoppstart.
+12. Prøv femsekundersgrensen og manuell stopp. Gjenta med valgt egen tone, dempet lyd og bare vibrering.
+
+Ingen fysisk telefon er koblet til utviklingsmiljøet, så disse testene må bekreftes på enheten. Enhetstestene dekker kodek, arv og livssyklus, ikke faktisk hørbarhet.
+
+---
+
 # Oppdateringstest for 0.5
 
 - Installer 0.5 over eksisterende APK. Kontakter, regler, batteriunntak og signering skal være beholdt. Test ekte anrop i lydløsmodus før og etter.

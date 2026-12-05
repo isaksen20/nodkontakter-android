@@ -22,12 +22,15 @@ class RingingService : Service() {
     companion object {
         const val TEST = "test"
         const val GENERATION = "generation"
+        const val SOUND_CONTACT = "sound_contact"
         private const val CHANNEL = "emergency_playback"
         private const val NOTIFICATION = 1
     }
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private lateinit var player: EmergencyRingtonePlayer
     private lateinit var vibration: EmergencyVibrationPlayer
+    private lateinit var configuredPlayer: ConfiguredRingtonePlayer
+    private var soundContact: String? = null
     private var manager: TelephonyManager? = null
     private var callback: TelephonyCallback? = null
     private var legacy: PhoneStateListener? = null
@@ -41,7 +44,7 @@ class RingingService : Service() {
     private var wakeLock: PowerManager.WakeLock? = null
     private val app get() = application as EmergencyApplication
 
-    override fun onCreate() { super.onCreate(); player = EmergencyRingtonePlayer(this); vibration = EmergencyVibrationPlayer(this) }
+    override fun onCreate() { super.onCreate(); player = EmergencyRingtonePlayer(this); vibration = EmergencyVibrationPlayer(this); configuredPlayer = ConfiguredRingtonePlayer(this) }
     override fun onBind(intent: Intent?) = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -50,6 +53,7 @@ class RingingService : Service() {
         started = true
         test = intent?.getBooleanExtra(TEST, false) == true
         generation = intent?.getLongExtra(GENERATION, -1) ?: -1
+        soundContact = intent?.getStringExtra(SOUND_CONTACT)
         try {
             showNotification()
             app.log("Lydtjenesten er startet; venter på bekreftet telefonstatus.")
@@ -149,13 +153,19 @@ class RingingService : Service() {
     private fun play() {
         if (playing) return
         playing = true
-        if (vibration.start()) app.log("Vibrering startet; faktisk vibrering må bekreftes på telefonen.")
-        else app.log("Vibrering kunne ikke startes; forsøker ringetone likevel.")
-        player.start({
-            if (!finished) app.log("Telefonens ringetone startet på alarmkanalen.")
-        }, {
+        val profile = app.audioSettings.snapshot().resolve(soundContact)
+        if (profile.vibration) {
+            if (vibration.start()) app.log("Vibrering startet; faktisk vibrering må bekreftes på telefonen.")
+            else app.log("Vibrering kunne ikke startes; forsøker ringetone likevel.")
+        }
+        val onStarted = { if (!finished) app.log("Valgt ringetone startet på alarmkanalen."); Unit }
+        val onFailure = {
             if (!finished) app.log("Ringetonen kunne ikke spilles av. Vibreringen fortsetter hvis den startet. Kontroller telefonens ringetonevalg.")
-        })
+            Unit
+        }
+        if (profile.usesOriginalPlayer) player.start(onStarted, onFailure)
+        else configuredPlayer.start(profile, app.audioSettings.file(profile.tone), onStarted,
+            { app.log("Egen ringetone feilet; prøver telefonens ringetone med valgt lydstyrke.") }, onFailure)
     }
 
     private fun showNotification() {
@@ -185,6 +195,7 @@ class RingingService : Service() {
         wakeLock = null
         vibration.stop()
         player.stop()
+        configuredPlayer.stop()
         callback?.let { if (Build.VERSION.SDK_INT >= 31) runCatching { manager?.unregisterTelephonyCallback(it) } }
         legacy?.let { runCatching { manager?.listen(it, PhoneStateListener.LISTEN_NONE) } }
         callback = null; legacy = null

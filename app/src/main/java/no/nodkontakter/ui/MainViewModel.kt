@@ -10,6 +10,7 @@ import no.nodkontakter.BuildConfig
 import no.nodkontakter.updates.*
 import kotlinx.coroutines.Job
 import android.provider.Settings
+import android.media.RingtoneManager
 import android.provider.ContactsContract.CommonDataKinds.Phone
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -37,6 +38,41 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val diagnostics = MutableStateFlow("")
     val message = MutableStateFlow("")
     val backgroundExempt = MutableStateFlow(false)
+    val audioSettings = app.audioSettings.settings
+    val soundImporting = MutableStateFlow(false)
+    fun chooseSystemTone(number: String? = null, inherit: Boolean = false) {
+        stop()
+        viewModelScope.launch {
+            runCatching { app.audioSettings.selectTone(number, if (inherit) null else ToneSelection()) }
+                .onFailure { message.value = "Ringetonevalget kunne ikke lagres." }
+        }
+    }
+    fun importRingtone(uri: Uri, number: String? = null) {
+        if (RingtoneManager.isDefault(uri)) { chooseSystemTone(number); return }
+        if (soundImporting.value) return
+        stop(); soundImporting.value = true
+        viewModelScope.launch {
+            try {
+                if (number != null && app.repository.settings.first().contacts.none { it.number == number }) {
+                    message.value = "Kontakten finnes ikke lenger."; return@launch
+                }
+                app.audioSettings.importTone(uri, number)
+                message.value = "Ringetone lagret på telefonen. Bruk lydtesten for å prøve den."
+            } catch (cancelled: CancellationException) { throw cancelled }
+              catch (_: Exception) { message.value = "Kunne ikke lese lydfilen. Velg en annen ringetone eller en lydfil på maks. 20 MB." }
+            finally { soundImporting.value = false }
+        }
+    }
+    fun setVibration(enabled: Boolean) {
+        stop()
+        viewModelScope.launch { runCatching { app.audioSettings.update { it.copy(vibration = enabled) } }
+            .onFailure { message.value = "Vibreringsvalget kunne ikke lagres." } }
+    }
+    fun setAudioVolume(percent: Int) {
+        stop()
+        viewModelScope.launch { runCatching { app.audioSettings.update { it.copy(volumePercent = percent.coerceIn(0, 100)) } }
+            .onFailure { message.value = "Lydstyrken kunne ikke lagres." } }
+    }
     private val updateRepository = GitHubUpdateRepository(app)
     private var updateJob: Job? = null
     private val cachedUpdate = updateRepository.cached()?.takeIf { it.isNewerThan(BuildConfig.VERSION_CODE) }
@@ -127,7 +163,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun removeContact(number: String) {
         stop()
         viewModelScope.launch {
-            runCatching { app.repository.removeContact(number) }
+            runCatching {
+                app.repository.removeContact(number)
+                app.audioSettings.update { it.copy(contactTones = it.contactTones - number) }
+            }
                 .onFailure { message.value = "Kontakten kunne ikke fjernes." }
         }
     }
@@ -170,7 +209,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         if (number == null) { message.value = "Skriv et gyldig telefonnummer."; return }
         stop()
         viewModelScope.launch {
-            runCatching { app.repository.editContact(oldNumber, number, name.trim(), rule) }
+            runCatching {
+                app.repository.editContact(oldNumber, number, name.trim(), rule)
+                app.audioSettings.update { it.renameContact(oldNumber, number) }
+            }
                 .onFailure { message.value = "Kontakten kunne ikke endres. Nummeret kan allerede være registrert." }
         }
     }
@@ -182,9 +224,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 .onFailure { message.value = "Reglene kunne ikke nullstilles." }
         }
     }
-    fun test() {
+    fun test() = testContactSound(null)
+    fun testContactSound(number: String?) {
         stop()
-        runCatching { app.startForegroundService(Intent(app, RingingService::class.java).putExtra(RingingService.TEST, true)) }
+        runCatching { app.startForegroundService(Intent(app, RingingService::class.java).putExtra(RingingService.TEST, true)
+            .putExtra(RingingService.SOUND_CONTACT, number)) }
             .onFailure { message.value = "Android avviste lydtesten. Se diagnostikk." }
     }
     // Explicit service Intents are matched by component, not object identity.

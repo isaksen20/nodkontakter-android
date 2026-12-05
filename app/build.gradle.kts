@@ -13,8 +13,8 @@ android {
         applicationId = "no.nodkontakter"
         minSdk = 29
         targetSdk = 36
-        versionCode = 5
-        versionName = "0.5"
+        versionCode = 6
+        versionName = "0.6"
     }
     buildFeatures { compose = true; buildConfig = true }
     // Preserve compatibility with installed APKs without putting a private key in Git.
@@ -44,13 +44,21 @@ dependencies {
 
 val verifyStableCore by tasks.registering {
     group = "verification"
-    description = "Refuse changes to the audio and platform core established in version 0.3"
+    description = "Verify the original core and the authorized 0.6 audio extension"
     val baseline = rootProject.file("docs/CORE-0.3-SHA256.properties")
     inputs.file(baseline)
     val hashes = Properties().apply { baseline.inputStream().use { load(it) } }
-    inputs.files(hashes.stringPropertyNames().map { rootProject.file(it) })
+    val audioBaseline = rootProject.file("docs/CORE-AUDIO-0.6-SHA256.properties")
+    inputs.file(audioBaseline)
+    val audioHashes = Properties().apply { audioBaseline.inputStream().use { load(it) } }
+    check(audioHashes.stringPropertyNames().intersect(hashes.stringPropertyNames()) ==
+        setOf("app/src/main/java/no/nodkontakter/audio/RingingService.kt")) {
+        "Only the explicitly extended RingingService may override the original core baseline"
+    }
+    inputs.files((hashes.stringPropertyNames() + audioHashes.stringPropertyNames()).map { rootProject.file(it) })
     doLast {
-        hashes.stringPropertyNames().forEach { path ->
+        val expected = Properties().apply { putAll(hashes); putAll(audioHashes) }
+        expected.stringPropertyNames().forEach { path ->
             val bytes = if (path == "app/src/main/AndroidManifest.xml") {
                 // Only the one network permission requested for GitHub updates is allowed.
                 rootProject.file(path).readText().replace(
@@ -59,7 +67,7 @@ val verifyStableCore by tasks.registering {
             } else rootProject.file(path).readBytes()
             val current = MessageDigest.getInstance("SHA-256")
                 .digest(bytes).joinToString("") { "%02x".format(it) }
-            check(current == hashes.getProperty(path)) { "Protected 0.3 core changed: $path" }
+            check(current == expected.getProperty(path)) { "Protected core changed: $path" }
         }
     }
 }

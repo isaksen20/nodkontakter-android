@@ -6,11 +6,22 @@ En lokal, norsk Android-app for prioriterte anrop i lydløsmodus. Kotlin, Jetpac
 
 **[Last ned nyeste APK](https://github.com/isaksen20/nodkontakter-android/releases/latest)** · [Kildekode](https://github.com/isaksen20/nodkontakter-android) · [Apache-2.0-lisens](LICENSE)
 
-Installer **0.5 én gang** over eksisterende versjon. Tidligere versjoner har ingen oppdateringssjekk. Ikke avinstaller først: da slettes lokale kontakter og regler. Samme signeringssertifikat beholdes, slik at eksisterende installasjoner kan oppdateres.
+Installer **0.5 eller nyere én gang** over eksisterende versjon. Tidligere versjoner har ingen oppdateringssjekk. Ikke avinstaller først: da slettes lokale kontakter og regler. Samme signeringssertifikat beholdes, slik at eksisterende installasjoner kan oppdateres.
 
 Fra 0.5 sjekker appen automatisk GitHub når den åpnes, maksimalt én vellykket sjekk per døgn. Under **Innstillinger → Appoppdateringer** kan du sjekke manuelt eller slå av automatisk sjekk. Nye versjoner viser **Last ned**. Åpne den ferdige Android-nedlastingen og bekreft installasjonen. Telefonen kan be deg tillate installasjon fra den aktuelle nedlastingsappen. Dette er ingen stille eller automatisk installasjon.
 
 Oppdateringssjekken sender ingen kontakter, telefonnumre eller innstillinger. GitHub mottar vanlig nettverksinformasjon som IP-adresse og appens User-Agent. Ingen konto eller API-nøkkel trengs. Anropsfunksjonen fungerer uten internett, også hvis oppdateringssjekken feiler. Ingen oppdateringsjobb vekker telefonen i bakgrunnen.
+
+## Nytt i 0.6 – lydvalg
+
+- Velg en egen standardringetone fra telefonens ringetonevelger eller en lydfil.
+- Uten egen standardringetone brukes alltid telefonens valgte ringetone, som før. Dette er fortsatt standard ved oppdatering.
+- Velg egen ringetone per nødkontakt under **Nødkontakter → Ringetone og lydtest**. Kontakten kan følge appens standard eller bruke telefonens ringetone direkte.
+- Slå appens ekstra vibrering av/på.
+- Still appens lydstyrke fra 0 til 100 %. Dette er demping av appens avspilling innenfor telefonens gjeldende alarmvolum, uten å endre systemvolum. 100 % og vibrering på er standard som før.
+- Valgte filer kopieres til privat lagring (maks. 20 MB per lydfil) og beholdes ved appoppdatering. Appen trenger ingen ny fil-/medietillatelse.
+
+Hvis en egen tone blir utilgjengelig eller ikke kan spilles, prøves telefonens ringetone med den samme valgte lydstyrken. Ingen alarmtone erstatter telefonens ringetone. Valgene gjelder appens ekstra varsling; vanlig ringing i telefonappen endres ikke.
 
 ## Nytt i 0.5
 
@@ -33,9 +44,9 @@ To-anropsregler og stilleperioder styrer bare appens ekstra lyd. Den vanlige tel
 
 ## Lydfunksjonen fra 0.3 er beskyttet
 
-De tre lydfilene, ringestatusporten, den opprinnelige nummerregelen og systemdiagnostikken er **byte for byte identiske med 0.3**. Manifestkontrollen tillater fra 0.5 bare den ene ekstra `INTERNET`-linjen og beskytter resten. Telefonens ringetone, alarmkanal, vibreringsmønster, bakgrunnstjeneste, batteridialog, stoppmekanismer og sikkerhetstidsgrenser er beholdt.
+Den opprinnelige ringetonespilleren, vibreringsspilleren, ringestatusporten, den opprinnelige nummerregelen og systemdiagnostikken er **byte for byte identiske med 0.3**. De brukes fortsatt når lydvalgene står på standard. Foreground-start, telefonovervåking, stopp og tidsgrenser er beholdt. Fra 0.6 har RingingService en avgrenset utvidelse for de uttrykkelig ønskede lydvalgene, med en egen kontrollsum. Manifestkontrollen tillater bare INTERNET-linjen fra 0.5 og beskytter resten.
 
-`verifyStableCore` kontrollerer SHA-256 mot `docs/CORE-0.3-SHA256.properties` før bygging. Både debug- og release-APK-bygg krever også enhetstester og Android Lint. Ingen nye produksjonsavhengigheter er lagt til. `org.json` brukes bare som JVM-testavhengighet; appen bruker Androids innebygde JSON-støtte. En egen regresjonstest sammenligner den nye regelmotorens standardoppførsel med den opprinnelige regelen over 32 kombinasjoner.
+`verifyStableCore` kontrollerer SHA-256 mot `docs/CORE-0.3-SHA256.properties` og den gjennomgåtte lydutvidelsen i `docs/CORE-AUDIO-0.6-SHA256.properties` før bygging. Både debug- og release-APK-bygg krever også enhetstester og Android Lint. Ingen nye produksjonsavhengigheter er lagt til. `org.json` brukes bare som JVM-testavhengighet; appen bruker Androids innebygde JSON-støtte. En egen regresjonstest sammenligner den nye regelmotorens standardoppførsel med den opprinnelige regelen over 32 kombinasjoner.
 
 Dette verner mot endringer i koden; det er ingen garanti mot Android-/produsentbegrensninger eller endrede telefoninnstillinger. Lyd ved ekte anrop må også prøves på telefonen etter oppdatering.
 
@@ -53,7 +64,7 @@ Dette verner mot endringer i koden; det er ingen garanti mot Android-/produsentb
 
 Én aktiv SIM kreves. Skjulte numre, VoIP og samtale venter er ikke støttet. Ikke forstyrr er fortsatt nedprioritert etter brukerens ønske og kan hindre lyd og vibrering. Android 17 er eksperimentell og ikke fysisk verifisert. Etter omstart kreves første opplåsing; etter tvangsstopp kan det kreves at appen åpnes igjen.
 
-Lydkjernen er med vilje låst: det er fortsatt telefonens vanlige ringetone og pulserende vibrering. Individuell ringetone, egen avspillingsstyrke og valgfri vibrering er ikke lagt til i denne versjonen, siden det ville kreve endring av den beskyttede lydkjernen. Alarmvolumet justeres av brukeren i telefonens lydinnstillinger.
+Appen kan bare dempe sin egen avspilling i forhold til gjeldende alarmvolum. Systemets alarmvolum på null gir derfor fortsatt ingen lyd, uansett appens prosentvalg. Vibrering kan også begrenses av telefonens egne regler.
 
 ## Bygg og verifiser
 
@@ -71,6 +82,7 @@ APK genereres i `app/build/outputs/apk/debug/app-debug.apk`. Test- og lintresult
 
 ## Dokumentasjon og struktur
 
+- [Lydvalg og regresjonsvern i 0.6](docs/LYD-0.6.md)
 - [Oppdateringer og publisering](docs/OPPDATERINGER.md)
 - [Verifisering og praktiske grenser](docs/VERIFISERING.md)
 - [Testplan for telefonen](docs/TESTPLAN.md)
@@ -80,7 +92,7 @@ APK genereres i `app/build/outputs/apk/debug/app-debug.apk`. Test- og lintresult
 - [Tredjepart](docs/TREDJEPART.md)
 - [Opprinnelig prosjektbeskrivelse](docs/PROSJEKTBESKRIVELSE.md)
 
-`domain/` inneholder testbar Kotlin-logikk for nummermatching, regler, stilleperioder, gjentatte anrop og lagringsformat. `data/` lagrer kontakter, regler og tidsbegrensede anropsmarkører i DataStore. `telecom/` beholder systemets tillatende screening og vurderer regler før eksisterende lydtjeneste. `audio/` er uendret fra 0.3. `ui/` inneholder de fire sidene og redigeringsdialogene.
+`domain/` inneholder testbar Kotlin-logikk for nummermatching, regler, stilleperioder, gjentatte anrop og lagringsformat. `data/` lagrer kontakter, regler og tidsbegrensede anropsmarkører i DataStore. `telecom/` beholder systemets tillatende screening og vurderer regler før eksisterende lydtjeneste. `audio/` beholder de to opprinnelige spillerne og har fra 0.6 en valgfri konfigurerbar spiller med testbar livssykluskontroll. `ui/` inneholder de fire sidene og redigeringsdialogene.
 
 ## Bidra
 

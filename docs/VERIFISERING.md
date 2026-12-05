@@ -1,45 +1,37 @@
-# Verifisering – 0.5, 5. desember 2026
+# Verifisering – versjon 0.6
 
 ## Resultat før publisering
 
-**66 enhetstester bestått, 0 feil. APK-bygg, kjerneregresjonskontroll og Android Lint bestått.** Dette omfatter de 54 tidligere testene og 12 nye tester for GitHub-utgivelser, metadata og oppdateringsavgjørelser.
+**92 enhetstester bestått, 0 feil. APK-bygg, kjernetest og Android Lint bestått.** Dette er de tidligere 66 testene, 15 tester for lydvalg/kodek/arv og 11 tester for spillerlivssyklus og reserve.
 
-Testene sjekker nyere/samme/eldre versjonskode, 0.10 mot 0.9, draft/prerelease, feil prosjekt/HTTP-adresse, manglende eller dupliserte APK-er, feil tag, størrelse og SHA-256-felt, ugyldig JSON/skjema/versjonskode og høyere minSdk. Testene bruker lokale eksempler og trenger ikke nettverk.
+De nye testene dekker:
 
-## Bevaring av anropsfunksjonen
+- Uten nye lydinnstillinger brukes telefonens ringetone, 100 % av gjeldende alarmvolum og vibrering på.
+- Kontaktarv, eksplisitt valg av telefonens tone, fjerning av standard/overstyring og flytting ved endret nummer.
+- Lagrede valg etter prosessgjenskaping, norske tegn, skadde lyddata og ugyldige filnavn.
+- Av/på for vibrering, 0/50/100 % spillerforsterkning, gyldige volumgrenser og eksplisitt full stillhet.
+- Venting på klargjøring, maksimalt én reserve til telefonens ringetone, beholdt lydstyrke ved reserve, tidsavbrudd, stopp under klargjøring og reserve, gamle callbacks etter stopp og overgang til ny avspillingssesjon.
 
-Lydavspiller, vibrering, RingingService, ringestatusport, opprinnelig nummerregel og SystemStatus er byte-identiske med kontrollsummene fra 0.3. Anropsfiltrering, regelmotor og lagringskode er ikke endret i 0.5. Manifestet har kun fått INTERNET. Kjernetesten normaliserer akkurat denne ene linjen før sammenligning; øvrige manifestendringer avvises fortsatt.
+## Vern av eksisterende funksjon
 
-Oppdateringskoden brukes fra ViewModel for det åpne grensesnittet. Den kalles ikke av screening eller lydtjeneste og endrer ingen kontakt-/regeldata. Ingen nye produksjonsbiblioteker er lagt til. JSON-java er kun en JVM-testavhengighet.
+EmergencyRingtonePlayer og EmergencyVibrationPlayer er uendret fra 0.3. Standardprofilen velger fortsatt originalspilleren. RingingGate, IncomingCallRule, SystemStatus og manifestet (med det tidligere tillatte INTERNET-unntaket) har fremdeles de opprinnelige kontrollsummene.
 
-## Signering
+RingingService er uttrykkelig utvidet for lydvalgene brukeren ba om. Foreground-start/tidsgrenser, registerMonitor, onState, showNotification og finish ble sammenlignet mot v0.5 og er uendret bortsett fra innlesing av et privat kontaktfelt i Intent. play velger profil, og cleanup stopper i tillegg den valgfrie spilleren. Anropsfiltrering har bare fått dette ekstra kontaktfeltet; prioritering og startbetingelser er beholdt.
 
-Standard debug-keystore på maskinen var endret siden APK-ene i november. Den opprinnelige nøkkelen ble funnet i en eksisterende lokal kopi, sertifikatet ble kontrollert mot tidligere APK, og nøkkelen ble sikret lokalt med filrettigheter for brukeren. Ingen nøkkel er tatt inn i Git eller overført til GitHub.
+Den gjennomgåtte lydutvidelsen er låst i CORE-AUDIO-0.6-SHA256.properties. Byggekontrollen nekter å overstyre andre filer i den gamle baselinen enn RingingService. Negativ kontroll med en midlertidig ekstra kommentar i tjenesten ble avvist; originalfilen ble gjenopprettet, og kontrollen besto igjen.
 
-`prepare-release.py` verifiserer APK-signaturen og krever sertifikatet i release/signing-certificate.sha256 før opplasting. Den faktiske APK-versjonen kontrolleres også mot byggkonfigurasjonen. Den nye APK-en er verifisert med samme sertifikat som 0.1–0.4.
+Ingen nye Android-tillatelser eller biblioteker er lagt til. Det er ingen endring av global ringemodus, systemringetone, alarmvolum eller Ikke forstyrr. Lydfiler kopieres til privat lagring og lastes ikke opp.
 
-## Utgivelsesfiler
+## Artefakt og signering
 
-- APK: `nodkontakter-0.5.apk`, 27250001 byte.
-- Versjonskode: 5; visningsversjon: 0.5; minSdk: 29.
-- SHA-256: `ddae920c427f8df18bc6341eeb6e83e9707eb6fffc8d35489efb17bda53a70f7`.
-- `update.json` og `SHA256SUMS` genereres sammen med APK-en.
-- Bare kildekode, dokumentasjon, arbeidsflyt og offentlig sertifikatfingeravtrykk tas inn i Git. APK-er leveres som release-assets. Nøkler, lokal SDK-sti, cacher og tidligere kildearkiver ignoreres.
+- APK: nodkontakter-0.6.apk, 27176373 byte.
+- Versjonskode 6, versjonsnavn 0.6, minSdk 29.
+- SHA-256: `157897bc35efe53d9b9d6a4b6c92e2cc23dcf8a2d0e4f967d65999d2e0f75ccb`.
+- Signaturen er verifisert med samme sertifikat som tidligere utgivelser. Publiseringsskriptet kontrollerer dette før opplasting.
+- update.json bruker samme format som oppdateringssjekken i 0.5, slik at eksisterende brukere kan finne 0.6 i appen.
 
-## Praktiske grenser
+## Gjenstående fysisk test
 
-Ingen fysisk telefon er tilkoblet under utviklingen. Oppdateringskontrollens Android-UI, DownloadManager og faktisk installasjon må prøves på telefonen. Parser- og signaturkontroller erstatter ikke fysisk oppdatering og regresjonstest med ekte anrop.
+Ingen telefon er koblet til utviklingsmiljøet. Androids ringetone-/dokumentvelgere, import, faktisk avspilling og vibrering, relativ lydstyrke og ekte anrop må prøves på telefonen. Første test etter oppdatering skal ha ingen egen standard, 100 % volum og vibrering på, slik at dagens oppførsel kontrolleres før nye valg aktiveres. Deretter testes standardtone, kontakttone, arv, vibrering av, lavere volum og alle stoppmåter. Se TESTPLAN.md og LYD-0.6.md.
 
-Appen verifiserer metadataformat, APK-navn/størrelse og prosjektets HTTPS-adresser før nedlasting. APK-filen leses ikke tilbake fra DownloadManager for egen SHA-256-kontroll. Androids installasjon krever samme signering ved oppdatering, og publiseringsskriptet kontrollerer at riktig nøkkel brukes. Dette er fortsatt prosjektets eksisterende utviklingssignering.
-
-GitHub Actions er satt opp for samme bygg og tester uten signeringsnøkler. API, offentlige nedlastingslenker og workflow-status kontrolleres også etter at prosjekt og release er publisert.
-
-## Kontroll av offentlig utgivelse
-
-Prosjektet er offentlig på `https://github.com/isaksen20/nodkontakter-android`; GitHub identifiserer lisensen som Apache-2.0. Release v0.5 er publisert som ordinær Latest-utgave med nodkontakter-0.5.apk, update.json og SHA256SUMS.
-
-Den offentlige latest-API-en og metadatafilen ble hentet uten innlogging. APK-en ble lastet ned fra den offentlige release-lenken: størrelse, SHA-256 og samtlige byte er identiske med lokalt kontrollert APK. Signaturen til den nedlastede filen ble også verifisert mot tidligere sertifikat.
-
-Appens faktiske, kompilerte GitHubReleaseParser ble kjørt på JVM mot de faktiske offentlige API-/metadatafilene. Den aksepterte utgivelsen og vurderte kode 5 som nyere enn kode 4, samtidig som kode 5 ikke tilbyr oppdatering til seg selv. Androids DownloadManager og installasjon på fysisk telefon er fortsatt ikke testet her.
-
-GitHub Actions-kjøring `47558181645` fullførte med **success**: [Android checks](https://github.com/isaksen20/nodkontakter-android/actions/runs/47558181645). Bygg, kjerneregresjon, enhetstester og Lint besto også på GitHubs separate Ubuntu-miljø, uten tilgang til den private signeringsnøkkelen. Denne dokumentasjonsoppdateringen endrer ingen appkode.
+Dette er fortsatt prosjektets eksisterende utviklingssignering. Ikke forstyrr, flere aktive SIM og samtale venter har ikke fått utvidet støtte. Den praktiske betydningen av alarmvolum/andre lydregler er den samme som før.

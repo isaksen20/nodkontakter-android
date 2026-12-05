@@ -2,6 +2,7 @@ package no.nodkontakter.ui
 
 import android.Manifest
 import android.app.DownloadManager
+import android.media.RingtoneManager
 import no.nodkontakter.BuildConfig
 import no.nodkontakter.updates.UpdateSource
 import android.app.role.RoleManager
@@ -54,6 +55,8 @@ class MainActivity : ComponentActivity() {
         val message by vm.message.collectAsStateWithLifecycle()
         val backgroundExempt by vm.backgroundExempt.collectAsStateWithLifecycle()
         val updates by vm.updates.collectAsStateWithLifecycle()
+        val audio by vm.audioSettings.collectAsStateWithLifecycle()
+        val importingTone by vm.soundImporting.collectAsStateWithLifecycle()
         var page by rememberSaveable { mutableIntStateOf(0) }
         var number by rememberSaveable { mutableStateOf("") }
         var region by rememberSaveable { mutableStateOf("NO") }
@@ -63,6 +66,32 @@ class MainActivity : ComponentActivity() {
         var deleteContact by remember { mutableStateOf<EmergencyContact?>(null) }
         var deletePeriod by remember { mutableStateOf<QuietPeriod?>(null) }
         var resetDialog by rememberSaveable { mutableStateOf(false) }
+        var soundContact by remember { mutableStateOf<EmergencyContact?>(null) }
+        var toneTarget by rememberSaveable { mutableStateOf<String?>(null) }
+        val tonePicker = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == RESULT_OK) {
+                @Suppress("DEPRECATION")
+                val uri = if (Build.VERSION.SDK_INT >= 33) result.data?.getParcelableExtra(RingtoneManager.EXTRA_RINGTONE_PICKED_URI, Uri::class.java)
+                    else result.data?.getParcelableExtra<Uri>(RingtoneManager.EXTRA_RINGTONE_PICKED_URI)
+                if (uri == null || RingtoneManager.isDefault(uri)) vm.chooseSystemTone(toneTarget)
+                else vm.importRingtone(uri, toneTarget)
+            }
+        }
+        val audioFilePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            if (uri != null) vm.importRingtone(uri, toneTarget)
+        }
+        fun pickTone(number: String?, file: Boolean = false) {
+            toneTarget = number
+            runCatching {
+                if (file) audioFilePicker.launch(arrayOf("audio/*"))
+                else tonePicker.launch(Intent(RingtoneManager.ACTION_RINGTONE_PICKER)
+                    .putExtra(RingtoneManager.EXTRA_RINGTONE_TYPE, RingtoneManager.TYPE_RINGTONE)
+                    .putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_DEFAULT, true)
+                    .putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_SILENT, false)
+                    .putExtra(RingtoneManager.EXTRA_RINGTONE_DEFAULT_URI, RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE))
+                    .putExtra(RingtoneManager.EXTRA_RINGTONE_EXISTING_URI, RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE)))
+            }.onFailure { vm.message.value = "Ringetonevelgeren kunne ikke åpnes. Prøv Velg lydfil." }
+        }
         val permissions = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { vm.refresh() }
         val role = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { vm.refresh() }
         val backgroundSettings = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { vm.refresh() }
@@ -110,7 +139,7 @@ class MainActivity : ComponentActivity() {
                     if (settings.configurationError) Text("Reglene kunne ikke leses. Funksjonen er satt på pause. Du kan tilbakestille nye regler i Innstillinger.", color = MaterialTheme.colorScheme.error)
                     if (!backgroundExempt) BackgroundCard { requestBackground() }
                     else Text("✓ Batteriunntak gitt for oppstart ved anrop")
-                    Text("Telefonens ringetone og pulserende vibrering. Det er fortsatt alarmvolumet som bestemmer lydstyrken.")
+                    Text("${audio.defaultTone.name} · ${audio.volumePercent} % · Vibrering ${if (audio.vibration) "på" else "av"}")
                     Button(onClick = vm::test, modifier = Modifier.fillMaxWidth()) { Text("Test lyd og vibrering · 5 sekunder") }
                     OutlinedButton(onClick = vm::stop, modifier = Modifier.fillMaxWidth()) { Text("Stopp ekstra lyd nå") }
                     Text("Tillatelser og systemstatus", style = MaterialTheme.typography.titleMedium)
@@ -128,6 +157,8 @@ class MainActivity : ComponentActivity() {
                                 Text(modeLabel(mode) + if (mode == RingMode.SECOND_CALL) " · ${rule.minutes ?: settings.rules.global.minutes} minutter" else "")
                                 val periods = settings.rules.periodsFor(contact.number)
                                 Text(if (periods.isEmpty()) "Ingen stilleperioder" else periods.joinToString { it.name }, style = MaterialTheme.typography.bodySmall)
+                                Text("Ringetone: ${audio.contactTones[contact.number]?.name ?: "Bruk standard"}", style = MaterialTheme.typography.bodySmall)
+                                OutlinedButton(onClick = { soundContact = contact }) { Text("Ringetone og lydtest") }
                                 Row {
                                     TextButton(onClick = { editingContact = contact }) { Text("Rediger og velg regler") }
                                     TextButton(onClick = { deleteContact = contact }) { Text("Fjern") }
@@ -174,8 +205,8 @@ class MainActivity : ComponentActivity() {
                     OutlinedButton(onClick = { editingPeriod = null; periodDialog = true }) { Text("Legg til stilleperiode") }
                     HorizontalDivider()
                     Text("Lyd", style = MaterialTheme.typography.titleLarge)
-                    Text("Telefonens vanlige ringetone og vibrering beholdes. Appen endrer ikke telefonens ringevolum, alarmvolum eller Ikke forstyrr.")
-                    Button(onClick = vm::test) { Text("Test lyd og vibrering") }
+                    AudioControls(audio, importingTone, { pickTone(null) }, { pickTone(null, true) },
+                        { vm.chooseSystemTone() }, vm::setVibration, vm::setAudioVolume, vm::test)
                     OutlinedButton(onClick = { runCatching { startActivity(Intent(Settings.ACTION_SOUND_SETTINGS)) } }) { Text("Telefonens lydinnstillinger") }
                     Text("Ingen bakgrunnstjeneste kjører mellom anrop. Flere aktive SIM, samtale venter og skjult nummer støttes fortsatt ikke. Ikke forstyrr er ikke prioritert i denne versjonen.", style = MaterialTheme.typography.bodySmall)
                     TextButton(onClick = { resetDialog = true }) { Text("Tilbakestill nye regler") }
@@ -215,6 +246,12 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+        soundContact?.let { contact -> ContactToneDialog(contact, audio, importingTone,
+            { soundContact = null; pickTone(contact.number) },
+            { soundContact = null; pickTone(contact.number, true) },
+            { vm.chooseSystemTone(contact.number, inherit = true); soundContact = null },
+            { vm.chooseSystemTone(contact.number); soundContact = null },
+            { vm.testContactSound(contact.number) }, { soundContact = null }) }
         editingContact?.let { contact -> ContactEditor(contact, settings.rules, settings.region,
             onDismiss = { editingContact = null }, onSave = { raw, name, rule ->
                 vm.renameContact(contact.number, raw, name, settings.region, rule); editingContact = null

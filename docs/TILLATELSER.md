@@ -32,3 +32,7 @@ Ingen nye Android-tillatelser eller avhengigheter er lagt til; manifestet er ide
 Kontakter, anropsdata og innstillinger lastes ikke opp. GitHub ser vanlig tilkoblingsinformasjon som IP-adresse og User-Agent. Ved trykk på Last ned får Androids DownloadManager APK-URL-en og lagrer filen i Nedlastinger. Ingen egen installasjonstillatelse eller stille installasjon er lagt til; brukeren åpner nedlastingen og bekrefter Androids installasjon.
 
 Oppdateringsvalget, sist sjekket tidspunkt og bufrede offentlige metadata ligger separat fra kontakt- og regeldata. Den eksisterende anropsfunksjonen trenger fortsatt ikke nettverk.
+
+## Versjon 0.6 – valgfrie lydinnstillinger
+
+Ingen nye Android-tillatelser er lagt til. Ringetonevelger/dokumentvelger gir tilgang til den valgte kilden, som kopieres til privat lagring. Appen laster ikke opp lydfiler. Lydinnstillinger og UUID-navngitte lydkopier beholdes ved vanlig oppdatering og slettes ved avinstallering eller sletting av appdata. Ubrukte kopier ryddes ved endrede valg. SharedPreferences for lyd er omfattet av de samme eksisterende backup-unntakene som øvrige private data.

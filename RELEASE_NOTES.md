@@ -1,11 +1,12 @@
-Nødkontakter 0.5
+Nødkontakter 0.6
 
-- Automatisk oppdateringssjekk mot dette prosjektets GitHub Releases når appen åpnes, maksimalt én vellykket sjekk per døgn.
-- Manuell «Sjekk etter oppdateringer» og «Last ned»-knapp under Innstillinger. Nye versjoner vises også på Oversikt.
-- Nedlastingen håndteres av Android. Åpne den ferdige nedlastingen og bekreft installasjonen. Automatisk sjekk kan slås av.
-- Prosjektet er åpen kildekode under Apache-2.0.
-- Anropsregistrering, lyd, vibrering, regler og batteriunntak er uendret. Kontakter og innstillinger sendes ikke til GitHub.
+- Velg egen standardringetone inne i appen, eller behold telefonens valgte ringetone. Ingen egen standard betyr telefonens ringetone, som før.
+- Egen ringetone per nødkontakt. Hver kontakt kan arve appens standard eller bruke telefonens ringetone direkte.
+- Slå appens ekstra vibrering av/på.
+- Juster appens lydstyrke fra 0 til 100 % av gjeldende alarmvolum. Systemvolumet endres ikke.
+- Valgte lydfiler lagres privat på telefonen og beholdes ved oppdatering. Ingen nye tillatelser.
+- Defekt egen ringetone prøver telefonens ringetone som reserve med uendret valgt lydstyrke.
 
-Installer denne versjonen én gang over eksisterende app. Tidligere versjoner har ingen oppdateringssjekk. Fremtidige versjoner kan deretter finnes fra appen.
+Dagens oppførsel er standard: telefonens ringetone, 100 % av gjeldende alarmvolum og vibrering på. Anropsregler, bakgrunnsstart, telefonovervåking og sikkerhetsstopp er beholdt. Alle eksisterende kontakter og innstillinger beholdes ved oppdatering.
 
-APK-en bruker samme signeringssertifikat som tidligere versjoner for å kunne oppdateres uten å slette appdata. Det er fortsatt prosjektets eksisterende utviklingssignering. Praktisk kontroll av nedlasting/installasjon på fysisk telefon gjenstår.
+92 enhetstester består, inkludert arv av lydvalg, lagring og stopp/forsinkede avspillingshendelser. Fysisk test av ringetonevelger, avspilling og vibrering må fortsatt gjøres på telefonen.
