@@ -20,7 +20,9 @@ object RulesCodec {
     }
     private fun DataInputStream.count(max: Int = 1000): Int = readInt().also { require(it in 0..max) }
     fun encode(config: RuleConfiguration): String = pack {
-        writeInt(1)
+        // Preserve the exact v1 format unless a contact owns a daily window.
+        val version = if (config.contacts.values.any { it.dailyQuiet != null }) 2 else 1
+        writeInt(version)
         writeUTF(config.global.mode.name); writeInt(config.global.minutes)
         writeBoolean(config.global.quietEnabled); writeBoolean(config.global.ignoreQuiet)
         writeInt(config.periods.size)
@@ -34,10 +36,14 @@ object RulesCodec {
             writeUTF(number); writeBoolean(rule.enabled); writeUTF(rule.mode?.name ?: "")
             writeInt(rule.minutes ?: 0); writeUTF(rule.quietPolicy.name)
             writeInt(rule.quietIds.size); rule.quietIds.sorted().forEach { writeUTF(it) }
+            if (version >= 2) {
+                writeBoolean(rule.dailyQuiet != null)
+                rule.dailyQuiet?.let { writeInt(it.start.toSecondOfDay()); writeInt(it.end.toSecondOfDay()) }
+            }
         }
     }
     fun decode(value: String): RuleConfiguration = unpack(value) {
-        require(readInt() == 1)
+        val version = readInt().also { require(it in 1..2) }
         val mode = RingMode.valueOf(readUTF())
         val minutes = readInt().also { require(it in repeatIntervals) }
         val global = GlobalRules(mode, minutes, readBoolean(), readBoolean())
@@ -55,7 +61,9 @@ object RulesCodec {
             val enabled = readBoolean(); val contactMode = readUTF().takeIf(String::isNotEmpty)?.let(RingMode::valueOf)
             val interval = readInt().let { if (it == 0) null else it.also { v -> require(v in repeatIntervals) } }
             val policy = QuietPolicy.valueOf(readUTF()); val ids = List(count(128)) { readUTF() }.toSet()
-            number to ContactRules(enabled, contactMode, interval, policy, ids)
+            val daily = if (version >= 2 && readBoolean()) DailyQuietPeriod(
+                LocalTime.ofSecondOfDay(readInt().toLong()), LocalTime.ofSecondOfDay(readInt().toLong())) else null
+            number to ContactRules(enabled, contactMode, interval, policy, ids, daily)
         }.toMap()
         RuleConfiguration(global, contacts, periods)
     }

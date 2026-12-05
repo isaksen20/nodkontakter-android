@@ -17,8 +17,14 @@ data class ContactRules(
     val mode: RingMode? = null,
     val minutes: Int? = null,
     val quietPolicy: QuietPolicy = QuietPolicy.GLOBAL,
-    val quietIds: Set<String> = emptySet()
+    val quietIds: Set<String> = emptySet(),
+    val dailyQuiet: DailyQuietPeriod? = null
 )
+/** An optional daily window owned by one contact, independent of shared schedule selection. */
+data class DailyQuietPeriod(val start: LocalTime, val end: LocalTime) {
+    init { require(start.second == 0 && start.nano == 0 && end.second == 0 && end.nano == 0) }
+    fun asPeriod() = QuietPeriod("contact-daily", "Egen stilleperiode · $start–$end", DayOfWeek.entries.toSet(), start, end)
+}
 data class QuietPeriod(
     val id: String,
     val name: String,
@@ -35,11 +41,12 @@ data class RuleConfiguration(
     fun periodsFor(number: String): List<QuietPeriod> {
         if (global.ignoreQuiet) return emptyList()
         val contact = contacts[number] ?: ContactRules()
-        return when (contact.quietPolicy) {
+        val shared = when (contact.quietPolicy) {
             QuietPolicy.NONE -> emptyList()
             QuietPolicy.GLOBAL -> if (global.quietEnabled) periods else emptyList()
             QuietPolicy.SELECTED -> periods.filter { it.id in contact.quietIds }
         }.filter { it.enabled }
+        return shared + listOfNotNull(contact.dailyQuiet?.asPeriod())
     }
     val usesLegacyDefaults: Boolean get() = this == RuleConfiguration()
 }

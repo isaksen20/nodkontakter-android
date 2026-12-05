@@ -56,3 +56,13 @@ Skadde nye regeldata slår av prioritert ringelyd i den eksponerte tilstanden, i
 Det er ikke lagt til egen ringetone per kontakt, valgbar vibrering eller egen avspillingsstyrke. Disse punktene fra opprinnelig beskrivelse ville krevd endringer i lydkjernen som brukeren ba om å bevare. Telefonens valgte ringetone, fast vibrering og eksisterende alarmvolum brukes fortsatt.
 
 Ikke forstyrr, flere aktive SIM, samtale venter, VoIP, før første opplåsing og produsentspesifikke begrensninger har samme status som før. Ingen fysisk telefon var koblet til under denne utviklingen; kodevernet og testene kan ikke erstatte praktisk regresjonstest på brukerens enhet.
+
+## Tillegg i 0.8 – kontaktens eget daglige tidsrom
+
+`ContactRules.dailyQuiet` er et valgfritt fra–til-vindu for én kontakt. Det opprettes ingen delt periode i Innstillinger; andre kontakter kan ikke arve vinduet. `periodsFor` kombinerer eksisterende delte perioder med kontaktens eget vindu, og den uendrede regelmotoren/tidsmotoren vurderer dem med samme regler for midnatt, sommertid og gjentatte anrop. Det valgte tidsrommet gjelder hver dag. Ved samme fra/til gjelder det hele døgnet.
+
+Den manuelle `ignoreQuiet`-overstyringen fortsetter å overstyre alle stilleperioder, også det egne vinduet. Redigeringen viser en advarsel når denne er på. Valget som tidligere het «Tillatt hele døgnet» heter nå «Ingen andre stilleperioder» fordi det bare gjelder de delte periodene; kontaktens eget vindu er et separat valg.
+
+Det eksisterende v1-formatet er byte-identisk når ingen kontakt har et eget vindu. Når et vindu lagres, brukes v2 i den samme lokale regelnøkkelen, med klokkeslett på minuttnivå per kontakt. Begge formatene leses. En fixture produsert med faktisk kompilerte klasser fra publisert 0.7 kontrollerer at eksisterende globale valg, kontaktvalg og perioder beholdes, og gir nøyaktig samme v1-byte ved lagring uten endring. V2 bevarer også null-vindu for andre kontakter. Tilbakeinstallasjon av eldre appversjoner med v2-data er ikke støttet; vanlig oppgradering er støttet.
+
+Ingen endring i anropsscreening, lyd-/vibreringsspillere, stoppmekanismer eller selve tidsvurderingen. Kontaktens regler følger med ved eksisterende atomiske nummerendring, og slettes sammen med kontakten. Anropet blokkeres ikke; telefonappens normale lyd følger fortsatt systemets innstillinger.

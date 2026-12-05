@@ -46,3 +46,7 @@ WorkManager 2.10.1 legger til `ACCESS_NETWORK_STATE` og `RECEIVE_BOOT_COMPLETED`
 `POST_NOTIFICATIONS` brukes også til vanlige oppdateringsvarsler. Egen kanal «Appoppdateringer» følger Androids varselinnstillinger; den bruker ikke alarmkanalen for lydavspilling. Tillatelse kan gis fra Appoppdateringer. Avslag hindrer ikke anropslogikk eller manuell oppdateringssjekk.
 
 En ikke-eksportert FileProvider deler bare APK-kopier under privat `files/updates/`, med midlertidig lesetilgang ved brukerinitiert installasjon. Mottakeren for DownloadManager er eksportert for systemnedlasteren, men aksepterer bare den privat lagrede nedlastings-ID-en, velger aldri filbane fra en ekstern avsender og åpner ingen aktivitet. Installasjonsvarselet kontrollerer også et tilfeldig token. APK-en kontrolleres før deling. Se OPPDATERINGER.md.
+
+## Versjon 0.8 – eget tidsrom per kontakt
+
+Ingen nye tillatelser, avhengigheter, nettverksforespørsler eller bakgrunnsjobber. Kontaktens valgfrie daglige fra–til-tider lagres sammen med øvrige kontaktregler i privat DataStore. Tidene vurderes ved innkommende anrop; ingen alarmjobb planlegges. Ingen tidsplaner lastes opp. Ringetone- og oppdateringsfunksjonen er beholdt.

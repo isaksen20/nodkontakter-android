@@ -57,3 +57,11 @@ Ingen fysisk telefon eller emulator er tilkoblet her. Androids varselvisning, ru
 Offentlig v0.7 er publisert fra commit `5a81ad9`. Release-API, `update.json`, `SHA256SUMS` og APK er hentet tilbake uten innlogging og sammenlignet med de lokale utgivelsesfilene. APK-en er 28 650 034 byte, SHA-256 `3f7b29aa9fbf64155ea64f36f56f272d4d2f32117f107d6e59f681081ed0a5ed`, og har det samme opprinnelige signeringssertifikatet. Den faktisk kompilerte produksjonsparseren godtar de offentlige metadataene: 0.6 tilbys oppdatering, 0.7 tilbys ikke samme versjon på nytt. Den faktiske produksjonskontrollen av størrelse/SHA-256 godtar hele APK-en hentet fra GitHub. Dette tester publiseringskontrakten og filkontrollen, ikke Androids faktiske installasjonsdialog.
 
 GitHub Actions for utgivelsescommitten består også: [Android checks 47564939073](https://github.com/isaksen20/nodkontakter-android/actions/runs/47564939073), inkludert beskyttet kjerne, enhetstester, APK-bygg og Lint på en ren runner.
+
+## Versjon 0.8 – kontaktens eget tidsrom
+
+`ContactRules` har fått et valgfritt daglig fra–til-vindu. Kontaktredigeringen har egen bryter og Androids 24-timers klokkevelger. Det eksisterende oppslaget av stilleperioder legger bare til kontaktens eget vindu; den eksisterende regelmotoren, tidsmotoren, anropsscreening, lyd-/vibreringskode og manifest er uendret fra 0.7. Standard er ingen nytt tidsrom. Eksisterende manuell overstyring gjelder fortsatt og forklares i redigeringen.
+
+Lokal `scripts/verify.sh` består med 121 tester, ingen Lint-feil og godkjente kontrollsummer. Tolv nye tester dekker separate kontaktvinduer, dag/natt, start/slutt, alle ukedager, like klokkeslett, kombinasjon med delte perioder, manuell overstyring, to-anropsregelen etter stilleperioden, fjerning av eget tidsrom, vedvarende lagring og gamle regeldata. Fixture `rules-0.7-v1.txt` er laget med de faktisk kompilerte produksjonsklassene fra publisert 0.7 før det nye bygget og viser at gamle data leses og gjenlagres med samme bytes når egne vinduer ikke brukes. V2-data leses tilbake med øvrige kontaktvalg intakte.
+
+Ingen fysisk telefon er koblet til. Klokkevelger, redigering/lagring i Android og ekte anrop med låst skjerm er ikke fysisk verifisert her; se TESTPLAN.md. Ingen nye tillatelser eller avhengigheter er innført.

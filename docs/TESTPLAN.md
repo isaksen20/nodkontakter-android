@@ -153,3 +153,12 @@ To-anropsregler, stilleperioder, individuelle regler og kontaktredigering er nå
 7. Slå av automatisk sjekk og varsler hver for seg; manuell sjekk skal fortsatt fungere. Anropsvarsling må fungere uavhengig av nett og oppdateringsfeil.
 
 Bakgrunnsvarsling kan først observeres i normal bruk når en nyere versjon enn den installerte er publisert. Ingen testversjon med høyere versjonskode publiseres kun for å utløse varselet.
+
+## Kontaktens eget stille tidsrom fra 0.8
+
+1. Oppdater over tidligere versjon. Ingen kontakt skal ha fått et eget tidsrom automatisk; gamle navn, numre, lydvalg og regler skal være beholdt.
+2. På kontakt A: Rediger og velg regler → Eget tidsrom uten ekstra lyd. Velg et tidsrom som gjelder nå, og lagre. Åpne redigeringen igjen og kontroller klokkeslettene.
+3. Med telefonen lydløs og DND av: ring fra A og fra en annen aktiv kontakt B uten stilleperiode. A skal komme frem uten ekstra lyd/vibrering, B skal fortsatt varsles som før. Gjenta med låst skjerm og appen lukket.
+4. Kontroller ved periodens start og slutt: start er med, slutt er ikke med. Prøv 22:00–07:00 over midnatt, og like klokkeslett for hele døgnet.
+5. Slå av eget tidsrom og lagre; A skal igjen følge sine øvrige regler. Prøv også med to-anropsregelen: anrop under stilleperioden skal ikke telle som første anrop etter slutt.
+6. Kontroller at eksisterende globale/valgte perioder fortsatt gjelder i tillegg. Manuell overstyring i Innstillinger skal fortsatt overstyre alle perioder; kontaktredigeringen skal forklare dette når den er på.

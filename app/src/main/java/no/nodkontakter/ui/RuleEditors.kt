@@ -1,5 +1,7 @@
 package no.nodkontakter.ui
 
+import android.app.TimePickerDialog
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -55,6 +57,10 @@ internal fun ContactEditor(contact: EmergencyContact, configuration: RuleConfigu
     var name by remember(contact.number) { mutableStateOf(contact.name) }
     var number by remember(contact.number) { mutableStateOf(contact.number) }
     var rule by remember(contact.number) { mutableStateOf(configuration.contacts[contact.number] ?: ContactRules()) }
+    val context = LocalContext.current
+    var dailyQuietEnabled by remember(contact.number) { mutableStateOf(rule.dailyQuiet != null) }
+    var dailyStart by remember(contact.number) { mutableStateOf(rule.dailyQuiet?.start ?: LocalTime.of(22, 0)) }
+    var dailyEnd by remember(contact.number) { mutableStateOf(rule.dailyQuiet?.end ?: LocalTime.of(7, 0)) }
     var error by remember { mutableStateOf("") }
     AlertDialog(onDismissRequest = onDismiss, title = { Text("Rediger nødkontakt") }, text = {
         Column(Modifier.heightIn(max = 480.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -66,10 +72,36 @@ internal fun ContactEditor(contact: EmergencyContact, configuration: RuleConfigu
                 RingMode.entries.map { it to modeLabel(it) }) { rule = rule.copy(mode = it) }
             RuleChoice("Intervall", rule.minutes, listOf(null to "Bruk standard (${configuration.global.minutes} minutter)") +
                 repeatIntervals.sorted().map { it to "$it minutter" }) { rule = rule.copy(minutes = it) }
-            RuleChoice("Stilleperioder", rule.quietPolicy, listOf(
+            HorizontalDivider()
+            Text("Stilleperiode for denne kontakten", style = MaterialTheme.typography.titleSmall)
+            ToggleRow("Eget tidsrom uten ekstra lyd", dailyQuietEnabled, { dailyQuietEnabled = it },
+                "Gjelder hver dag, bare denne nødkontakten.")
+            if (dailyQuietEnabled) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedButton(onClick = {
+                        TimePickerDialog(context, { _, hour, minute -> dailyStart = LocalTime.of(hour, minute) },
+                            dailyStart.hour, dailyStart.minute, true).show()
+                    }, modifier = Modifier.weight(1f)) { Text("Fra $dailyStart") }
+                    OutlinedButton(onClick = {
+                        TimePickerDialog(context, { _, hour, minute -> dailyEnd = LocalTime.of(hour, minute) },
+                            dailyEnd.hour, dailyEnd.minute, true).show()
+                    }, modifier = Modifier.weight(1f)) { Text("Til $dailyEnd") }
+                }
+                Text("Appens ekstra lyd og vibrering er av i dette tidsrommet. Anropet kommer fortsatt frem i telefonappen.",
+                    style = MaterialTheme.typography.bodySmall)
+                Text(when {
+                    dailyStart == dailyEnd -> "Like klokkeslett betyr stille hele døgnet."
+                    dailyEnd < dailyStart -> "Tidsrommet varer til neste morgen."
+                    else -> "Lyden er av fra og med $dailyStart til $dailyEnd."
+                }, style = MaterialTheme.typography.bodySmall)
+                if (configuration.global.ignoreQuiet) Text("Stilleperioder er overstyrt i Innstillinger. Slå av overstyringen for at dette tidsrommet skal gjelde.",
+                    color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+            }
+            HorizontalDivider()
+            RuleChoice("Andre stilleperioder", rule.quietPolicy, listOf(
                 QuietPolicy.GLOBAL to "Bruk globale stilleperioder",
                 QuietPolicy.SELECTED to "Velg egne stilleperioder",
-                QuietPolicy.NONE to "Tillatt hele døgnet"
+                QuietPolicy.NONE to "Ingen andre stilleperioder"
             )) { rule = rule.copy(quietPolicy = it) }
             if (rule.quietPolicy == QuietPolicy.SELECTED) {
                 if (configuration.periods.isEmpty()) Text("Opprett stilleperioder i Innstillinger først.")
@@ -81,14 +113,14 @@ internal fun ContactEditor(contact: EmergencyContact, configuration: RuleConfigu
                         Column { Text(period.name + if (period.enabled) "" else " (av)"); Text(periodLabel(period), style = MaterialTheme.typography.bodySmall) }
                     }
                 }
-                if (rule.quietIds.isEmpty()) Text("Ingen perioder valgt: kontakten har ingen stilleperiode.", style = MaterialTheme.typography.bodySmall)
+                if (rule.quietIds.isEmpty()) Text("Ingen andre perioder valgt.", style = MaterialTheme.typography.bodySmall)
             }
             if (error.isNotEmpty()) Text(error, color = MaterialTheme.colorScheme.error)
         }
     }, confirmButton = {
         TextButton(onClick = {
             if (PhoneNumberNormalizer().normalize(number, region) == null) error = "Skriv et gyldig telefonnummer."
-            else onSave(number, name, rule)
+            else onSave(number, name, rule.copy(dailyQuiet = if (dailyQuietEnabled) DailyQuietPeriod(dailyStart, dailyEnd) else null))
         }) { Text("Lagre") }
     }, dismissButton = { TextButton(onClick = onDismiss) { Text("Avbryt") } })
 }

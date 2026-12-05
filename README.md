@@ -14,6 +14,14 @@ Trykk **Last ned**. Når nedlastingen er kontrollert, åpnes Androids pakkeinsta
 
 Oppdateringssjekken sender ingen kontakter, telefonnumre eller innstillinger. GitHub mottar vanlig nettverksinformasjon som IP-adresse og appens User-Agent. Ingen konto eller API-nøkkel trengs. Anropsfunksjonen fungerer uten internett, også hvis oppdateringssjekken feiler.
 
+## Nytt i 0.8 – eget stille tidsrom per kontakt
+
+Åpne **Nødkontakter → Rediger og velg regler → Stilleperiode for denne kontakten**. Slå på **Eget tidsrom uten ekstra lyd** og velg **Fra** og **Til** med klokkevelgeren. Trykk **Lagre**.
+
+Tidsrommet gjelder hver dag, bare den kontakten. Eksempel: 22:00–07:00 varer til neste morgen. Start er inkludert, slutt er ikke inkludert; like klokkeslett betyr hele døgnet. Telefonens lokale tidssone brukes. Slå av bryteren og lagre for å fjerne tidsrommet. Gamle kontakter får ingen ny stilleperiode automatisk.
+
+Appens ekstra lyd og vibrering holdes av i tidsrommet; anropet kommer fortsatt frem. Telefonappens vanlige ringing følger telefonens lydinnstillinger. Eksisterende globale/valgte stilleperioder kan fortsatt gjelde i tillegg, under **Andre stilleperioder**. **Ingen andre stilleperioder** slår bare av de delte periodene, mens kontaktens eget tidsrom beholdes. Den eksisterende manuelle overstyringen av alle stilleperioder gjelder også her, og vises med en forklaring i redigeringen når den er på.
+
 ## Nytt i 0.7 – oppdateringsvarsler
 
 - Periodisk sjekk med WorkManager, også når appen sjelden åpnes. Ingen permanent oppdateringstjeneste.

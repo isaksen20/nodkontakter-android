@@ -1,13 +1,12 @@
-Nødkontakter 0.7
+Nødkontakter 0.8
 
-- Sjekker GitHub i bakgrunnen omtrent én gang per døgn, når nett og batteri tillater det. Android kan utsette sjekken.
-- Varsler om en ny versjon. Trykk for å åpne Innstillinger ferdig rullet til nedlastingskortet.
-- Last ned åpner Androids pakkeinstallasjon etter at APK-en er ferdig lastet ned og kontrollert, så lenge appen er i forgrunnen.
-- Hvis appen er i bakgrunnen, vises «Klar til installasjon». Trykk på varselet for å fortsette.
-- Første gang kan Android be om å tillate installasjon fra Nødkontakter. Selve installasjonen må alltid bekreftes.
-- Filstørrelse, SHA-256, pakkenavn, versjon og signeringssertifikat kontrolleres før installasjon.
-- Automatisk sjekk kan slås av. Oppdateringsvarsler krever at varsler er tillatt.
+- Hver nødkontakt kan få et eget daglig tidsrom uten appens ekstra ringelyd og vibrering.
+- Åpne Nødkontakter → Rediger og velg regler, slå på Eget tidsrom uten ekstra lyd, velg Fra og Til og lagre.
+- Tidsrom over midnatt støttes, for eksempel 22:00–07:00. Like klokkeslett betyr hele døgnet.
+- Tidsrommet gjelder bare den aktuelle kontakten, uavhengig av de andre kontaktene.
+- Eksisterende globale og valgte stilleperioder kan fortsatt gjelde i tillegg. Den manuelle overstyringen av alle stilleperioder beholdes.
+- Gamle kontakter og regler beholdes uendret. Ingen nye tidsrom aktiveres automatisk.
 
-Alle anropsregler, ringetoner, lydstyrke og vibrering er beholdt fra 0.6. Kontakter og innstillinger beholdes ved vanlig oppdatering; ikke avinstaller først.
+Anropet kommer fortsatt frem i telefonappen. Denne funksjonen styrer appens ekstra lyd og vibrering. Ringetoner, lydstyrke, bakgrunnsstart og oppdateringsvarsler er beholdt.
 
-Bygg, enhetstester, Android Lint og kontrollsummer for anrops-/lydkjernen kontrolleres før publisering. Varsler, navigasjon og Androids installasjonsdialog må også testes på en fysisk telefon.
+121 enhetstester dekker også kontaktisolasjon, klokkeslettgrenser, midnatt, lagring og import av faktiske regeldata fra 0.7. Androids klokkevelger og ekte anrop må også prøves på telefonen.
