@@ -8,9 +8,20 @@ En lokal, norsk Android-app for prioriterte anrop i lydløsmodus. Kotlin, Jetpac
 
 Installer **0.5 eller nyere én gang** over eksisterende versjon. Tidligere versjoner har ingen oppdateringssjekk. Ikke avinstaller først: da slettes lokale kontakter og regler. Samme signeringssertifikat beholdes, slik at eksisterende installasjoner kan oppdateres.
 
-Fra 0.5 sjekker appen automatisk GitHub når den åpnes, maksimalt én vellykket sjekk per døgn. Under **Innstillinger → Appoppdateringer** kan du sjekke manuelt eller slå av automatisk sjekk. Nye versjoner viser **Last ned**. Åpne den ferdige Android-nedlastingen og bekreft installasjonen. Telefonen kan be deg tillate installasjon fra den aktuelle nedlastingsappen. Dette er ingen stille eller automatisk installasjon.
+Fra **0.7** sjekker appen også i bakgrunnen omtrent én gang per døgn, når nett og batteri tillater det. Android kan utsette sjekken. Nye versjoner gir et vanlig varsel som følger telefonens varselinnstillinger. Trykk på varselet for å åpne **Innstillinger → Appoppdateringer**, ferdig rullet til nedlastingskortet. Automatisk sjekk kan slås av; manuell sjekk er alltid tilgjengelig.
 
-Oppdateringssjekken sender ingen kontakter, telefonnumre eller innstillinger. GitHub mottar vanlig nettverksinformasjon som IP-adresse og appens User-Agent. Ingen konto eller API-nøkkel trengs. Anropsfunksjonen fungerer uten internett, også hvis oppdateringssjekken feiler. Ingen oppdateringsjobb vekker telefonen i bakgrunnen.
+Trykk **Last ned**. Når nedlastingen er kontrollert, åpnes Androids pakkeinstallasjon hvis appen fortsatt er åpen. Forlater du appen, får du i stedet «Klar til installasjon»; trykk for å fortsette. Første gang må du eventuelt tillate installasjon fra Nødkontakter. Android ber alltid om bekreftelse. Avbrutt installasjon åpnes ikke på nytt automatisk; bruk **Installer** når du er klar.
+
+Oppdateringssjekken sender ingen kontakter, telefonnumre eller innstillinger. GitHub mottar vanlig nettverksinformasjon som IP-adresse og appens User-Agent. Ingen konto eller API-nøkkel trengs. Anropsfunksjonen fungerer uten internett, også hvis oppdateringssjekken feiler.
+
+## Nytt i 0.7 – oppdateringsvarsler
+
+- Periodisk sjekk med WorkManager, også når appen sjelden åpnes. Ingen permanent oppdateringstjeneste.
+- Ett varsel per ny, kompatibel versjon. Varsler må være tillatt i Android.
+- Varsel åpner Innstillinger ved nedlastingskortet, også når appen allerede er åpen.
+- DownloadManager henter APK-en. Appen kontrollerer størrelse, SHA-256, pakkenavn, versjonskode og samme signeringssertifikat før den deler en privat kopi med pakkeinstallasjonen.
+- Nedlastingsstatus beholdes etter at prosessen avsluttes. Mislykkede nedlastinger kan prøves igjen.
+- Eksisterende anropsregler og alle lydfiler er uendret fra 0.6; nye manifesttillegg har en egen kontrollsum.
 
 ## Nytt i 0.6 – lydvalg
 
@@ -44,9 +55,9 @@ To-anropsregler og stilleperioder styrer bare appens ekstra lyd. Den vanlige tel
 
 ## Lydfunksjonen fra 0.3 er beskyttet
 
-Den opprinnelige ringetonespilleren, vibreringsspilleren, ringestatusporten, den opprinnelige nummerregelen og systemdiagnostikken er **byte for byte identiske med 0.3**. De brukes fortsatt når lydvalgene står på standard. Foreground-start, telefonovervåking, stopp og tidsgrenser er beholdt. Fra 0.6 har RingingService en avgrenset utvidelse for de uttrykkelig ønskede lydvalgene, med en egen kontrollsum. Manifestkontrollen tillater bare INTERNET-linjen fra 0.5 og beskytter resten.
+Den opprinnelige ringetonespilleren, vibreringsspilleren, ringestatusporten, den opprinnelige nummerregelen og systemdiagnostikken er **byte for byte identiske med 0.3**. De brukes fortsatt når lydvalgene står på standard. Foreground-start, telefonovervåking, stopp og tidsgrenser er beholdt. Fra 0.6 har RingingService en avgrenset utvidelse for de uttrykkelig ønskede lydvalgene, med en egen kontrollsum. Manifestet fra 0.7 inkluderer de uttrykkelig ønskede oppdateringstillatelsene, mottakerne og FileProvider, med en egen fullstendig kontrollsum. Anropstjenestene er uendret.
 
-`verifyStableCore` kontrollerer SHA-256 mot `docs/CORE-0.3-SHA256.properties` og den gjennomgåtte lydutvidelsen i `docs/CORE-AUDIO-0.6-SHA256.properties` før bygging. Både debug- og release-APK-bygg krever også enhetstester og Android Lint. Ingen nye produksjonsavhengigheter er lagt til. `org.json` brukes bare som JVM-testavhengighet; appen bruker Androids innebygde JSON-støtte. En egen regresjonstest sammenligner den nye regelmotorens standardoppførsel med den opprinnelige regelen over 32 kombinasjoner.
+`verifyStableCore` kontrollerer SHA-256 mot `docs/CORE-0.3-SHA256.properties` , den gjennomgåtte lydutvidelsen i `docs/CORE-AUDIO-0.6-SHA256.properties` og oppdateringsmanifestet i `docs/CORE-UPDATES-0.7-SHA256.properties` før bygging. Både debug- og release-APK-bygg krever også enhetstester og Android Lint. WorkManager 2.10.1 er lagt til for bakgrunnssjekk; øvrige direkte avhengigheter er beholdt. `org.json` brukes bare som JVM-testavhengighet; appen bruker Androids innebygde JSON-støtte. En egen regresjonstest sammenligner den nye regelmotorens standardoppførsel med den opprinnelige regelen over 32 kombinasjoner.
 
 Dette verner mot endringer i koden; det er ingen garanti mot Android-/produsentbegrensninger eller endrede telefoninnstillinger. Lyd ved ekte anrop må også prøves på telefonen etter oppdatering.
 

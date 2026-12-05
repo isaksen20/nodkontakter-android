@@ -12,7 +12,7 @@ import java.net.URL
 import java.util.UUID
 import javax.net.ssl.HttpsURLConnection
 
-/** Used by the visible UI only; never constructed by call screening or the audio service. */
+/** Independent of call screening and the audio service. */
 class GitHubUpdateRepository(private val context: Context) {
     private val preferences = context.getSharedPreferences("github_updates", Context.MODE_PRIVATE)
     var automatic: Boolean
@@ -69,13 +69,24 @@ class GitHubUpdateRepository(private val context: Context) {
         } finally { connection.disconnect() }
     }
     suspend fun download(update: AppUpdate): Long = withContext(Dispatchers.IO) {
-        val unique = UUID.randomUUID().toString().take(8)
+        UpdateFlow.validate(update)
+        val store = (context.applicationContext as no.nodkontakter.EmergencyApplication).updateDownloads
+        val previous = store.current()
+        val token = UUID.randomUUID().toString()
+        val unique = token.take(8)
         val request = DownloadManager.Request(Uri.parse(update.apkUrl))
             .setTitle("Nødkontakter ${update.versionName}")
-            .setDescription("Åpne nedlastingen når den er ferdig for å installere oppdateringen.")
+            .setDescription("Oppdateringen kontrolleres før installasjon.")
             .setMimeType("application/vnd.android.package-archive")
             .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
             .setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, "nodkontakter-${update.versionName}-$unique.apk")
-        context.getSystemService(DownloadManager::class.java).enqueue(request)
+        val manager = context.getSystemService(DownloadManager::class.java)
+        val id = manager.enqueue(request)
+        try { store.save(PendingUpdateDownload(id, update, token)) }
+        catch (failure: Exception) { manager.remove(id); throw failure }
+        UpdateNotifications.cancelAll(context)
+        previous?.let { manager.remove(it.id); store.file(it).delete() }
+        UpdateScheduler.verify(context)
+        id
     }
 }

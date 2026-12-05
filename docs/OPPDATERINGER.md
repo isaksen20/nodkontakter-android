@@ -4,9 +4,17 @@ Prosjekt: https://github.com/isaksen20/nodkontakter-android
 
 ## For brukeren
 
-Installer 0.5 én gang fra GitHub Releases. Under Innstillinger finnes automatisk sjekk, manuell sjekk og Last ned når en nyere versjon er publisert. Automatisk sjekk skjer bare når appens grensesnitt åpnes, normalt én gang per døgn. Det kjøres ingen WorkManager-jobb eller ny bakgrunnstjeneste.
+Installer 0.7 én gang over eksisterende versjon. Kontakter og innstillinger beholdes. Under Innstillinger finnes automatisk sjekk, manuell sjekk og Last ned når en nyere versjon er publisert.
 
-Last ned ber Androids DownloadManager hente APK-en. Når den er ferdig, åpner brukeren filen og godkjenner installasjonen. Dette kan kreve at brukeren tillater installasjon fra nedlastingsappen. Appen ber ikke om stille installasjon eller root. Ingen konto trengs.
+Automatisk sjekk foregår både ved appåpning og med en unik WorkManager-jobb omtrent hver 24. time. Bakgrunnsjobben krever tilkoblet nett og batteri som ikke er lavt. Tidspunktet er ikke eksakt: Android/Doze/produsent kan utsette kjøringen. Etter tvangsstopp må appen åpnes igjen. WorkManager gjenoppretter planlagt arbeid etter omstart; MY_PACKAGE_REPLACED sørger også for planlegging etter appoppdatering. Ingen permanent oppdateringstjeneste kjøres.
+
+En ny, kompatibel versjon gir ett vanlig varsel per versjonskode, når varsler er tillatt. Varslet åpner Innstillinger ved nedlastingskortet. Hvis tillatelsen eller kanalen er slått av, merkes versjonen ikke som varslet; den kan varsles etter at varsler tillates. Slå av automatisk sjekk for å avbryte den periodiske jobben og fjerne varsel om ny versjon. Nedlasting krever alltid et trykk fra brukeren.
+
+Last ned starter Androids DownloadManager. Nedlastings-ID, validerte metadata og et tilfeldig token beholdes privat ved prosessdød. En mottaker håndterer bare appens aktuelle nedlastings-ID og starter en verifiseringsjobb. UI-et følger også fremdriften mens det er synlig. Feil kan prøves på nytt.
+
+Etter kontroll åpnes pakkeinstallasjonen automatisk **én gang**, hvis brukeren startet nedlastingen og appen fortsatt er i forgrunnen. I bakgrunnen åpnes ingen aktivitet; i stedet vises et «Klar til installasjon»-varsel som brukeren trykker på. Det peker på den private, kontrollerte nedlastingen, med ID og tilfeldig token. Brukeren kan også velge Installer i appen. Rotasjon/bakgrunn og avbrutt installasjon gir ingen automatisk installasjonsløkke.
+
+Android kan først be om «Tillat fra denne kilden» for Nødkontakter. Ved godkjenning fortsetter appen til pakkeinstallasjonen; ved avslag vises Installer for et nytt bevisst forsøk. Selve installasjonen må alltid bekreftes i Android. Ingen stille installasjon, root eller konto.
 
 ## Protokoll
 
@@ -17,9 +25,13 @@ Last ned ber Androids DownloadManager hente APK-en. Når den er ferdig, åpner b
 5. Krev at APK finnes i samme utgivelse med nøyaktig forventet navn, størrelse og prosjektets HTTPS-adresse.
 6. Start nedlastingen først etter brukerens trykk.
 
-SHA-256 leveres for manuell/integrasjonsteknisk kontroll av utgivelsen. Appen leser og validerer metadatafeltet, men leser ikke tilbake hele filen fra DownloadManager for egen hashkontroll. Ved oppdateringsinstallasjon er det Androids signaturkontroll som krever samme appsignering. Publiseringsskriptet verifiserer denne signeringen før opplasting. Nettverks- og metadatafeil stopper ikke den eksisterende anropsfunksjonen.
+Filen kopieres fra appens DownloadManager-URI til privat `files/updates/` med løpende kontroll av nøyaktig lengde og SHA-256. APK-ens pakkenavn, heltallsversjon, minimums-Android og signeringssertifikat kontrolleres mot installert app og metadata. Ufullstendige, endrede eller feil signerte filer tilbys ikke til installasjon. Den private kopien kontrolleres på nytt før åpning og deles med Android via en begrenset FileProvider og midlertidig lesetilgang. Ingen ekstern filbane fra et Intent brukes. Androids pakkeinstallasjon gjør også sin egen signaturkontroll.
+
+Publiseringsskriptet verifiserer det opprinnelige signeringssertifikatet før opplasting. Nettverks- og metadatafeil stopper ikke anropsfunksjonen. Lastet APK finnes også i Nedlastinger; appens private kopi ryddes når oppdateringen er installert eller en ny nedlasting erstatter den. Ved avinstallering slettes privat lagring; offentlige nedlastinger kan brukeren slette i Nedlastinger.
 
 Kilder: [GitHub Releases API](https://docs.github.com/en/rest/releases/releases), [GitHub API-rategrenser](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api).
+
+Android-kilder: [Periodisk WorkManager-arbeid](https://developer.android.com/develop/background-work/background-tasks/persistent-work/getting-started/define-work), [begrensninger på aktivitetsstart fra bakgrunnen](https://developer.android.com/guide/components/activities/background-starts), [FileProvider](https://developer.android.com/reference/androidx/core/content/FileProvider), [installasjon fra denne kilden](https://developer.android.com/reference/android/content/pm/PackageManager#canRequestPackageInstalls()).
 
 ## For utgiver
 
@@ -29,7 +41,7 @@ Bygget bruker `NODKONTAKTER_KEYSTORE` dersom satt, ellers privat fil under `~/.l
 
 Ved ny utgivelse:
 
-1. Øk både `versionCode` og `versionName` i app/build.gradle.kts. Bruk for eksempel kode 6, navn 0.6.
+1. Øk både `versionCode` og `versionName` i app/build.gradle.kts. Bruk for eksempel kode 7, navn 0.7.
 2. Oppdater RELEASE_NOTES.md. Commit endringene på main.
 3. Ha JDK 17, Android SDK, Python 3 og innlogget GitHub CLI tilgjengelig. Sett JAVA_HOME og ANDROID_HOME ved behov.
 4. Kjør `scripts/publish-release.sh`.

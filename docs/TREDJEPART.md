@@ -12,6 +12,7 @@ Bygget bruker følgende hovedavhengigheter:
 | AndroidX Compose BOM | 2025.04.01 | Apache-2.0; https://developer.android.com/jetpack/androidx |
 | AndroidX Activity | 1.10.1 | Apache-2.0; samme kilde |
 | AndroidX Lifecycle | 2.9.0 | Apache-2.0; samme kilde |
+| AndroidX WorkManager | 2.10.1 | Apache-2.0; https://developer.android.com/jetpack/androidx/releases/work |
 | AndroidX DataStore | 1.1.4 | Apache-2.0; samme kilde |
 | libphonenumber | 9.0.3 | Apache-2.0; https://github.com/google/libphonenumber |
 | JUnit, kun tester | 4.13.2 | EPL-1.0; https://github.com/junit-team/junit4 |

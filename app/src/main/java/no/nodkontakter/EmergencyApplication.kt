@@ -7,6 +7,14 @@ import no.nodkontakter.data.AudioSettingsRepository
 import no.nodkontakter.domain.CallEventRegistry
 
 class EmergencyApplication : Application() {
+    val updateDownloads by lazy { no.nodkontakter.updates.UpdateDownloadStore(this) }
+    val updateCoordinator by lazy { no.nodkontakter.updates.UpdateDownloadCoordinator(this, updateDownloads) }
+    override fun onCreate() {
+        super.onCreate()
+        scope.launch(Dispatchers.Default) {
+            runCatching { no.nodkontakter.updates.UpdateScheduler.sync(this@EmergencyApplication) }
+        }
+    }
     val callEvents = CallEventRegistry()
     val audioSettings by lazy { AudioSettingsRepository(this) }
     val repository by lazy { EmergencyRepository(this) }

@@ -13,8 +13,8 @@ android {
         applicationId = "no.nodkontakter"
         minSdk = 29
         targetSdk = 36
-        versionCode = 6
-        versionName = "0.6"
+        versionCode = 7
+        versionName = "0.7"
     }
     buildFeatures { compose = true; buildConfig = true }
     // Preserve compatibility with installed APKs without putting a private key in Git.
@@ -36,6 +36,7 @@ dependencies {
     implementation("androidx.compose.ui:ui")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.9.0")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.9.0")
+    implementation("androidx.work:work-runtime-ktx:2.10.1")
     implementation("androidx.datastore:datastore-preferences:1.1.4")
     implementation("com.googlecode.libphonenumber:libphonenumber:9.0.3")
     testImplementation("junit:junit:4.13.2")
@@ -44,7 +45,7 @@ dependencies {
 
 val verifyStableCore by tasks.registering {
     group = "verification"
-    description = "Verify the original core and the authorized 0.6 audio extension"
+    description = "Verify the original core, authorized 0.6 audio extension and 0.7 update manifest"
     val baseline = rootProject.file("docs/CORE-0.3-SHA256.properties")
     inputs.file(baseline)
     val hashes = Properties().apply { baseline.inputStream().use { load(it) } }
@@ -55,16 +56,15 @@ val verifyStableCore by tasks.registering {
         setOf("app/src/main/java/no/nodkontakter/audio/RingingService.kt")) {
         "Only the explicitly extended RingingService may override the original core baseline"
     }
+    val updateBaseline = rootProject.file("docs/CORE-UPDATES-0.7-SHA256.properties")
+    inputs.file(updateBaseline)
+    val updateHashes = Properties().apply { updateBaseline.inputStream().use { load(it) } }
+    check(updateHashes.stringPropertyNames() == setOf("app/src/main/AndroidManifest.xml"))
     inputs.files((hashes.stringPropertyNames() + audioHashes.stringPropertyNames()).map { rootProject.file(it) })
     doLast {
-        val expected = Properties().apply { putAll(hashes); putAll(audioHashes) }
+        val expected = Properties().apply { putAll(hashes); putAll(audioHashes); putAll(updateHashes) }
         expected.stringPropertyNames().forEach { path ->
-            val bytes = if (path == "app/src/main/AndroidManifest.xml") {
-                // Only the one network permission requested for GitHub updates is allowed.
-                rootProject.file(path).readText().replace(
-                    "    <uses-permission android:name=\"android.permission.INTERNET\" />\n", ""
-                ).toByteArray(Charsets.UTF_8)
-            } else rootProject.file(path).readBytes()
+            val bytes = rootProject.file(path).readBytes()
             val current = MessageDigest.getInstance("SHA-256")
                 .digest(bytes).joinToString("") { "%02x".format(it) }
             check(current == expected.getProperty(path)) { "Protected core changed: $path" }

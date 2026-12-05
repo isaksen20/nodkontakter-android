@@ -73,6 +73,39 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch { runCatching { app.audioSettings.update { it.copy(volumePercent = percent.coerceIn(0, 100)) } }
             .onFailure { message.value = "Lydstyrken kunne ikke lagres." } }
     }
+    val updateDownload = app.updateDownloads.state
+    val autoInstallRequest = MutableStateFlow(0L)
+    private val autoInstall = AutoInstallSession()
+    val updateUiResumed = MutableStateFlow(false)
+    private var monitorJob: Job? = null
+    var installFlowActive = false
+        set(value) { field = value; UpdateUiVisibility.installing = value }
+    fun updateVisibility(resumed: Boolean) {
+        UpdateUiVisibility.resumed = resumed
+        updateUiResumed.value = resumed
+        autoInstall.visibility(resumed)
+        monitorJob?.cancel()
+        if (resumed) {
+            monitorJob = viewModelScope.launch {
+                do {
+                    runCatching { app.updateCoordinator.reconcile() }
+                    delay(1000)
+                } while (app.updateDownloads.current()?.stage in setOf(DownloadStage.DOWNLOADING, DownloadStage.VERIFYING))
+            }
+        } else if (!installFlowActive) {
+            viewModelScope.launch(Dispatchers.IO) { runCatching { UpdateNotifications.ready(app, app.updateDownloads) } }
+        }
+    }
+    fun requestInstallFromNotification(id: Long, token: String?) {
+        if (UpdateFlow.validInstallTap(app.updateDownloads.current(), id, token)) {
+            autoInstall.request(id); autoInstallRequest.value++
+        }
+    }
+    fun consumeAutoInstall() = autoInstall.consume(app.updateDownloads.current())
+    fun notifyUpdateReady() {
+        app.scope.launch(Dispatchers.IO) { runCatching { UpdateNotifications.ready(app, app.updateDownloads) } }
+    }
+    suspend fun verifiedUpdate(id: Long) = app.updateCoordinator.verifiedFile(id)
     private val updateRepository = GitHubUpdateRepository(app)
     private var updateJob: Job? = null
     private val cachedUpdate = updateRepository.cached()?.takeIf { it.isNewerThan(BuildConfig.VERSION_CODE) }
@@ -85,9 +118,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         updateJob = viewModelScope.launch {
             try {
                 val latest = updateRepository.fetch()
+                UpdateNotifications.available(app, latest, updateRepository.automatic)
                 val newer = latest?.takeIf { it.isNewerThan(BuildConfig.VERSION_CODE) }
                 updates.value = updates.value.copy(checking = false, update = newer,
-                    downloadEnqueued = updates.value.downloadEnqueued && updates.value.update?.versionCode == newer?.versionCode,
                     message = when {
                         latest == null -> "Ingen publisert oppdatering funnet ennå."
                         newer == null -> "Du har nyeste versjon (${BuildConfig.VERSION_NAME})."
@@ -106,6 +139,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun automaticUpdates(enabled: Boolean) {
         updateRepository.automatic = enabled
         updates.value = updates.value.copy(automatic = enabled)
+        viewModelScope.launch(Dispatchers.Default) { runCatching { UpdateScheduler.sync(app) } }
         if (enabled) checkUpdates()
     }
     fun downloadUpdate() {
@@ -114,14 +148,17 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         updates.value = updates.value.copy(downloading = true)
         viewModelScope.launch {
             try {
-                updateRepository.download(update)
-                updates.value = updates.value.copy(downloading = false, downloadEnqueued = true,
-                    message = "Nedlasting startet. Åpne den ferdige nedlastingen for å installere. Android ber deg bekrefte installasjonen.")
+                val id = updateRepository.download(update)
+                if (updateUiResumed.value) { autoInstall.request(id); autoInstallRequest.value++ }
+                updateVisibility(updateUiResumed.value)
+                updates.value = updates.value.copy(downloading = false,
+                    message = "Nedlasting startet. Pakkeinstallasjonen åpnes når filen er kontrollert. Android ber deg bekrefte installasjonen.")
             } catch (cancelled: CancellationException) { throw cancelled }
               catch (_: Exception) { updates.value = updates.value.copy(downloading = false, message = "Nedlastingen kunne ikke startes. Prøv igjen eller åpne GitHub.") }
         }
     }
     fun refresh() {
+        UpdateNotifications.available(app, updateRepository.cached(), updateRepository.automatic)
         checkUpdates()
         val status = SystemStatus(app)
         diagnostics.value = status.diagnostics()

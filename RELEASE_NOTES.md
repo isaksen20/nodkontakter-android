@@ -1,12 +1,13 @@
-Nødkontakter 0.6
+Nødkontakter 0.7
 
-- Velg egen standardringetone inne i appen, eller behold telefonens valgte ringetone. Ingen egen standard betyr telefonens ringetone, som før.
-- Egen ringetone per nødkontakt. Hver kontakt kan arve appens standard eller bruke telefonens ringetone direkte.
-- Slå appens ekstra vibrering av/på.
-- Juster appens lydstyrke fra 0 til 100 % av gjeldende alarmvolum. Systemvolumet endres ikke.
-- Valgte lydfiler lagres privat på telefonen og beholdes ved oppdatering. Ingen nye tillatelser.
-- Defekt egen ringetone prøver telefonens ringetone som reserve med uendret valgt lydstyrke.
+- Sjekker GitHub i bakgrunnen omtrent én gang per døgn, når nett og batteri tillater det. Android kan utsette sjekken.
+- Varsler om en ny versjon. Trykk for å åpne Innstillinger ferdig rullet til nedlastingskortet.
+- Last ned åpner Androids pakkeinstallasjon etter at APK-en er ferdig lastet ned og kontrollert, så lenge appen er i forgrunnen.
+- Hvis appen er i bakgrunnen, vises «Klar til installasjon». Trykk på varselet for å fortsette.
+- Første gang kan Android be om å tillate installasjon fra Nødkontakter. Selve installasjonen må alltid bekreftes.
+- Filstørrelse, SHA-256, pakkenavn, versjon og signeringssertifikat kontrolleres før installasjon.
+- Automatisk sjekk kan slås av. Oppdateringsvarsler krever at varsler er tillatt.
 
-Dagens oppførsel er standard: telefonens ringetone, 100 % av gjeldende alarmvolum og vibrering på. Anropsregler, bakgrunnsstart, telefonovervåking og sikkerhetsstopp er beholdt. Alle eksisterende kontakter og innstillinger beholdes ved oppdatering.
+Alle anropsregler, ringetoner, lydstyrke og vibrering er beholdt fra 0.6. Kontakter og innstillinger beholdes ved vanlig oppdatering; ikke avinstaller først.
 
-92 enhetstester består, inkludert arv av lydvalg, lagring og stopp/forsinkede avspillingshendelser. Fysisk test av ringetonevelger, avspilling og vibrering må fortsatt gjøres på telefonen.
+Bygg, enhetstester, Android Lint og kontrollsummer for anrops-/lydkjernen kontrolleres før publisering. Varsler, navigasjon og Androids installasjonsdialog må også testes på en fysisk telefon.

@@ -141,3 +141,15 @@ To-anropsregler, stilleperioder, individuelle regler og kontaktredigering er nå
 - Individuelle regler: uavhengig arv for modus, intervall og plan; deaktivert kontakt; flere nummer per kontakt uten sammenblanding i gjentaksregler; individuell ringetone; redigering.
 - Lyd: valgt fil, varig URI-lesetilgang, slettet fil, valgfri vibrering, avspillingsforsterkning og alarmvolum uten permanent systemendring.
 - Full UI: kontaktvelger, tilgjengelighet, store skrifter, mørk/lys, diagnostikk, sletting av lokale data og bekreftet kompatibilitetsstatus.
+
+## Oppdateringsflyt fra 0.7
+
+1. Installer 0.7 over 0.6 og kontroller beholdte kontakter, regler, ringetoner og vibrering. Gjenta ekte anrop i lydløsmodus med låst skjerm; DND av.
+2. Tillat varsler og automatisk sjekk. Med en senere kompatibel release: kontroller ett varsel per versjon også uten appåpning. Android kan utsette døgnjobben. Test også nett av/på, omstart og lavt batteri.
+3. Trykk varsel fra lukket og allerede åpen app. Innstillinger skal vises med nedlastingskortet synlig.
+4. Trykk Last ned og behold appen åpen. Etter kontroll skal Androids tillatelse for installasjon fra Nødkontakter vises ved behov, deretter pakkeinstallasjon. Godkjenn/avslå kildetillatelse hver for seg. Avslag og Avbryt skal ikke åpne dialogen om igjen automatisk.
+5. Start ny nedlasting, gå til hjemskjerm/lås telefonen. Pakkeinstallasjonen skal ikke åpnes over andre apper. Trykk «Klar til installasjon» for å fortsette. Gjenta etter at appens prosess er avsluttet under nedlasting.
+6. Avbryt nett/nedlasting; prøv Last ned igjen. Endret/ufullstendig APK må aldri tilbys til installasjon. Installer-knappen kan brukes etter avbrutt pakkeinstallasjon.
+7. Slå av automatisk sjekk og varsler hver for seg; manuell sjekk skal fortsatt fungere. Anropsvarsling må fungere uavhengig av nett og oppdateringsfeil.
+
+Bakgrunnsvarsling kan først observeres i normal bruk når en nyere versjon enn den installerte er publisert. Ingen testversjon med høyere versjonskode publiseres kun for å utløse varselet.

@@ -13,7 +13,7 @@
 | `WAKE_LOCK` | Holde CPU våken for stoppbehandling kun mens lydtjenesten kjører, høyst 91 sekunder | Manifesttillatelse; tidsbegrenset og slippes ved stopp |
 | `BIND_SCREENING_SERVICE` | Sikrer at bare systemet binder til screeningtjenesten | Krav på tjenesten, ikke en tilgang appen ber brukeren om |
 
-Ingen `READ_CALL_LOG`, internett, mikrofon, opptak, automatisk anropsbesvaring, eksakte alarmer, overlegg, DND-endring eller automatisk batteriunntak.
+Ingen `READ_CALL_LOG`, mikrofon, opptak, automatisk anropsbesvaring, eksakte alarmer, overlegg, DND-endring eller automatisk batteriunntak.
 
 DataStore lagrer valgte kontaktnavn og numre i E.164, valgt land, av/på og maks. 60 logglinjer i appens private lagring. Ingen egen krypteringsnøkkel eller databasekryptering er lagt til; beskyttelsen bygger på Androids appsandkasse og enhetens kryptering. `allowBackup=false` er satt, med eksplisitte utelatelser fra skybackup og enhetsoverføring på Android 12+. Navn og nummer slettes med «Fjern» eller ved sletting av appdata. Logg kan slettes separat i appen. Ingen nummer eller navn legges i varsler eller diagnostikk. Ingen konto, server, reklame eller sporing.
 
@@ -36,3 +36,13 @@ Oppdateringsvalget, sist sjekket tidspunkt og bufrede offentlige metadata ligger
 ## Versjon 0.6 – valgfrie lydinnstillinger
 
 Ingen nye Android-tillatelser er lagt til. Ringetonevelger/dokumentvelger gir tilgang til den valgte kilden, som kopieres til privat lagring. Appen laster ikke opp lydfiler. Lydinnstillinger og UUID-navngitte lydkopier beholdes ved vanlig oppdatering og slettes ved avinstallering eller sletting av appdata. Ubrukte kopier ryddes ved endrede valg. SharedPreferences for lyd er omfattet av de samme eksisterende backup-unntakene som øvrige private data.
+
+## Versjon 0.7 – bakgrunnssjekk og pakkeinstallasjon
+
+`REQUEST_INSTALL_PACKAGES` lar appen foreslå installasjon av oppdateringen brukeren har lastet ned. Androids separate «Tillat fra denne kilden» må godkjennes av brukeren, og hver installasjon bekreftes i pakkeinstallasjonen. Appen har ingen rett til stille installasjon.
+
+WorkManager 2.10.1 legger til `ACCESS_NETWORK_STATE` og `RECEIVE_BOOT_COMPLETED` i sammenslått manifest for nettkrav og gjenoppretting av planlagt arbeid. WorkManager bruker også den eksisterende `WAKE_LOCK`-tillatelsen kortvarig under arbeid. Ingen eksakte alarmer eller ny permanent foreground-tjeneste.
+
+`POST_NOTIFICATIONS` brukes også til vanlige oppdateringsvarsler. Egen kanal «Appoppdateringer» følger Androids varselinnstillinger; den bruker ikke alarmkanalen for lydavspilling. Tillatelse kan gis fra Appoppdateringer. Avslag hindrer ikke anropslogikk eller manuell oppdateringssjekk.
+
+En ikke-eksportert FileProvider deler bare APK-kopier under privat `files/updates/`, med midlertidig lesetilgang ved brukerinitiert installasjon. Mottakeren for DownloadManager er eksportert for systemnedlasteren, men aksepterer bare den privat lagrede nedlastings-ID-en, velger aldri filbane fra en ekstern avsender og åpner ingen aktivitet. Installasjonsvarselet kontrollerer også et tilfeldig token. APK-en kontrolleres før deling. Se OPPDATERINGER.md.

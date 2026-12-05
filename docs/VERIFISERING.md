@@ -43,3 +43,13 @@ Release v0.6 er publisert som ordinær Latest-utgivelse på GitHub med APK, upda
 Appens faktiske kompilerte oppdateringsparser ble kjørt mot de offentlige release- og metadatafilene. Den gjenkjenner kode 6 som nyere enn kode 5 og tilbyr ikke kode 6 til seg selv.
 
 [GitHub Actions 47561789916](https://github.com/isaksen20/nodkontakter-android/actions/runs/47561789916) fullførte med **success**: kjerneregresjon, enhetstester, APK-bygg og Lint besto også på GitHubs separate Ubuntu-miljø. Denne rapportoppdateringen endrer ingen appkode. Fysisk test av velgere og faktisk lyd/vibrering gjenstår som beskrevet ovenfor.
+
+## Versjon 0.7 – 5. desember 2026
+
+Bakgrunnssjekk med WorkManager, oppdateringsvarsler, navigasjon til nedlastingskortet og kontrollert overlevering til Androids pakkeinstallasjon er lagt til. Ingen filer i audio/, telecom/ eller domain/ er endret fra 0.6. Eksisterende kontakt-/lydlagring og regler er uendret. Manifestet er gjennomgått som et avgrenset tillegg for oppdateringsfunksjonen og har en separat full SHA-256-baseline; de tidligere kjernereglene og lydhashene er beholdt.
+
+Lokal `scripts/verify.sh` består: 109 enhetstester (92 eksisterende + 17 nye), null feil i Android Lint, beskyttet kjerne godkjent og debug-APK bygget. De nye testene dekker kompatibilitet og deduplisering av varsler, nedlastings-ID/token, lagring etter prosessrestart, installasjon én gang i forgrunnen, kansellering ved bakgrunn, eksakt størrelse, endret/trunkert APK, avbrutt kontroll og pakke-/versjons-/signeringsidentitet.
+
+Sammenslått manifest er kontrollert: WorkManager tilføyer nettstatus, omstartsrettighet og AndroidX sin interne signaturtillatelse. Ingen ny mikrofon-, anropslogg-, lagrings- eller eksakt-alarmtillatelse. FileProvider er ikke eksportert og deler kun den begrensede private APK-mappen. Mottakeren starter arbeid, aldri en aktivitet.
+
+Ingen fysisk telefon eller emulator er tilkoblet her. Androids varselvisning, rulling til kortet, pakkeinstallasjon, kildetillatelse, bakgrunnskjøring og reelle anrop er derfor ikke fysisk verifisert. Testplanen beskriver disse sjekkene. Bygg/test av koden erstatter ikke test av Androids dialoger og telefonprodusentens bakgrunnsregler.
