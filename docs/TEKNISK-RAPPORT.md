@@ -103,3 +103,17 @@ Kilder: [FGS-begrensninger og unntak](https://developer.android.com/develop/back
 Den separate Kotlin-regelmotoren for to anrop, stilleperioder og individuelle kontaktregler er nå implementert. Nytt grensesnitt har oversikt, kontakter, innstillinger og diagnostikk. Det legges ikke til nye tillatelser eller avhengigheter. De tre lydfilene, den opprinnelige nummerregelen, ringestatusporten, systemstatus og manifestet beholdes eksakt som i 0.3 og kontrolleres automatisk ved bygging.
 
 Detaljert prioritet, migrering, lagringsformat, avgrensninger og sommertidspolicy finnes i [REGLER-0.4.md](REGLER-0.4.md). Faktisk telefonregresjon må fremdeles bekreftes, og det påstås ikke at Android-begrensninger kan testes bort.
+
+## Versjon 1.0 – språk og navngiving
+
+Språkvalget lagres i separate private SharedPreferences (`language`), med valg `system` eller en av tolv støttede språkidentifikatorer. `LanguagePolicy` er ren Kotlin og bestemmer språkvariant, engelsk reserve og navn ut fra systemspråket. Bokmål, nynorsk og `no` velger bokmål i grensesnittet. Kinesiske systemvarianter velger forenklet kinesisk; portugisiske varianter velger den portugisiske ressursen med europeisk ordvalg.
+
+Appens manifestetikett er `@string/app_name`. Applikasjonskonteksten beholder systemspråket: norske systemvarianter har Nødkontakter, alle øvrige ressurser har Emergency contacts. Bare Activity-konteksten og tekstressursene pakkes med valgt grensesnittspråk. Dermed påvirker ikke appens språkvalg navnet på startskjermen. Språk velges inne i appen på alle støttede Android-versjoner; det legges ikke til en separat språkinnstilling i Androids appinformasjon.
+
+Førstegangsvalget bruker eksplisitt engelske ressurser og viser native språknavn. En egen fullført-markør hindrer gjentatt veiviser. Eksisterende DataStore-fil identifiserer tidligere brukte installasjoner, slik at oppgradering beholder data uten førstegangsdialog. Språkbytte lagres før Activity gjenskapes, og skriver ikke til kontakt-, regel- eller lydlagringen. Ukedagsnavn slås opp på nytt etter språkbytte.
+
+`AppStrings` håndterer både Compose-tekst og bakgrunnsvarsler med en hurtigbufret ressurskontekst. Gamle diagnostikk-/loggmeldinger beholdes i opprinnelig lagringsformat og oversettes ved visning gjennom den genererte, begrensede `LegacyMessages`-adapteren. Kun kjente appmeldinger sendes dit; kontaktnavn, brukerdefinerte periodenavn og filnavn beholdes. Dette unngår endringer i anropsscreening, SystemStatus og eksisterende lydlogger. I RingingService er bare fire varseltekster gjort språkavhengige.
+
+Kildene i scripts/localization er en gjennomgåbar liste med opprinnelige meldinger, engelsk og nummererte oversettelser. generate.py lager vanlige Android-ressurser og adapteren. check.py sjekker alle språk, manglende/tomme nøkler, formateringsfelt, appnavn og byte-identisk regenerering i en midlertidig mappe. Den kjøres fra verify.sh og GitHub Actions. Det brukes ingen ekstern oversettelsestjeneste ved kjøring av appen.
+
+Kilder: [Android-ressurser og språk](https://developer.android.com/training/basics/supporting-devices/languages), [Androids språkvalg per app](https://developer.android.com/guide/topics/resources/app-languages).

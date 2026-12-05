@@ -162,3 +162,15 @@ Bakgrunnsvarsling kan først observeres i normal bruk når en nyere versjon enn 
 4. Kontroller ved periodens start og slutt: start er med, slutt er ikke med. Prøv 22:00–07:00 over midnatt, og like klokkeslett for hele døgnet.
 5. Slå av eget tidsrom og lagre; A skal igjen følge sine øvrige regler. Prøv også med to-anropsregelen: anrop under stilleperioden skal ikke telle som første anrop etter slutt.
 6. Kontroller at eksisterende globale/valgte perioder fortsatt gjelder i tillegg. Manuell overstyring i Innstillinger skal fortsatt overstyre alle perioder; kontaktredigeringen skal forklare dette når den er på.
+
+## Språk og appnavn i 1.0
+
+1. Nyinstallasjon: språkvelgeren skal vises på engelsk, også med norsk systemspråk. Norske telefoner skal ha norsk bokmål forhåndsvalgt. Velg språk, trykk Continue, lukk og åpne appen; valget skal huskes. Ikke bruk avinstallering på en telefon med kontakter som skal beholdes.
+2. Oppgradering over 0.8: kontakter, regler, egne stilleperioder og lydvalg skal beholdes uten ny førstegangsveiviser. Norske systemvarianter skal gi norsk som utgangspunkt; andre støttede systemer følger sitt språk. Ustøttede språk bruker engelsk.
+3. Prøv alle tolv språk under Innstillinger → Språk. Gå gjennom faner, kontaktredigering, ukedager, egne klokkeslett, ringetonevalg, feilmeldinger og oppdateringskort. Lange tyske/finske tekster må kunne rulles og må ikke skjule knappene; kinesiske/japanske tegn må vises riktig.
+4. Norsk systemspråk + engelsk grensesnitt: startskjermen og appoverskriften skal hete Nødkontakter. Engelsk systemspråk + norsk grensesnitt: navnet skal være Emergency contacts. Gjenta etter endring av systemspråk og appomstart. Kontroller også nynorsk/no-systemvarianter.
+5. Test språkbytte tilbake til Følg telefonens språk, inklusive ukedagsnavn etter flere bytter. Navn brukeren har skrevet for kontakter og stilleperioder skal ikke oversettes eller endres.
+6. Utløs lydtest på valgt språk: varseltekst skal følge grensesnittspråket, uten endret lyd/vibrering. Gjenta reelt nødkontaktanrop i lydløsmodus med DND av og låst skjerm, og kontroller stopp ved svar/avvisning/avslutning.
+7. Kontroller at gamle diagnostikklogger vises på valgt språk og at prototype ikke vises i aktive skjermer, varsler eller systemets appnavn. Oppdateringsvarsler og pakkeinstallasjon skal fortsatt fungere som før.
+
+Brukeren har rapportert fungerende anropsvarsling på to Samsung-telefoner, OnePlus og Google Pixel. Modell-, Android- og APK-versjoner er ikke oppgitt. Dette er ikke en ny fysisk gjennomgang av samtlige oversettelser eller 1.0-grensesnittet.

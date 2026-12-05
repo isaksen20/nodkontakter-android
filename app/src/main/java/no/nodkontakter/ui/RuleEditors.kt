@@ -1,5 +1,8 @@
 package no.nodkontakter.ui
 
+import no.nodkontakter.R
+import no.nodkontakter.language.*
+
 import android.app.TimePickerDialog
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.layout.*
@@ -17,8 +20,8 @@ import java.time.DayOfWeek
 import java.time.LocalTime
 import java.util.UUID
 
-internal val dayLabels = listOf("Man", "Tir", "Ons", "Tor", "Fre", "Lør", "Søn")
-internal fun modeLabel(mode: RingMode) = if (mode == RingMode.IMMEDIATE) "Ved første anrop" else "Krev to anrop"
+internal val dayLabels: List<String> get() = listOf(text(R.string.message_136), text(R.string.message_137), text(R.string.message_138), text(R.string.message_139), text(R.string.message_140), text(R.string.message_141), text(R.string.message_142))
+internal fun modeLabel(mode: RingMode) = if (mode == RingMode.IMMEDIATE) text(R.string.message_143) else text(R.string.message_144)
 internal fun periodLabel(period: QuietPeriod): String =
     period.days.sortedBy { it.value }.joinToString(" ") { dayLabels[it.value - 1] } + " · ${period.start}–${period.end}"
 
@@ -40,11 +43,11 @@ internal fun <T> RuleChoice(title: String, selected: T, choices: List<Pair<T, St
         Text(title, style = MaterialTheme.typography.labelLarge)
         Box {
             OutlinedButton(onClick = { expanded = true }, modifier = Modifier.fillMaxWidth()) {
-                Text(choices.firstOrNull { it.first == selected }?.second ?: "Velg")
+                Text(choices.firstOrNull { it.first == selected }?.second ?: text(R.string.message_146))
             }
             DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
                 choices.forEach { (value, label) ->
-                    DropdownMenuItem(text = { Text(if (value == selected) "✓ $label" else label) }, onClick = { onChange(value); expanded = false })
+                    DropdownMenuItem(text = { Text(if (value == selected) "✓ ${label}" else label) }, onClick = { onChange(value); expanded = false })
                 }
             }
         }
@@ -62,67 +65,67 @@ internal fun ContactEditor(contact: EmergencyContact, configuration: RuleConfigu
     var dailyStart by remember(contact.number) { mutableStateOf(rule.dailyQuiet?.start ?: LocalTime.of(22, 0)) }
     var dailyEnd by remember(contact.number) { mutableStateOf(rule.dailyQuiet?.end ?: LocalTime.of(7, 0)) }
     var error by remember { mutableStateOf("") }
-    AlertDialog(onDismissRequest = onDismiss, title = { Text("Rediger nødkontakt") }, text = {
+    AlertDialog(onDismissRequest = onDismiss, title = { Text(text(R.string.message_148)) }, text = {
         Column(Modifier.heightIn(max = 480.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            OutlinedTextField(name, { name = it }, label = { Text("Navn") }, singleLine = true)
-            OutlinedTextField(number, { number = it }, label = { Text("Telefonnummer") }, singleLine = true,
+            OutlinedTextField(name, { name = it }, label = { Text(text(R.string.message_149)) }, singleLine = true)
+            OutlinedTextField(number, { number = it }, label = { Text(text(R.string.message_150)) }, singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone))
-            ToggleRow("Kontakt aktiv", rule.enabled, { rule = rule.copy(enabled = it) })
-            RuleChoice("Ringeregel", rule.mode, listOf(null to "Bruk standard (${modeLabel(configuration.global.mode).lowercase()})") +
+            ToggleRow(text(R.string.message_151), rule.enabled, { rule = rule.copy(enabled = it) })
+            RuleChoice(text(R.string.message_152), rule.mode, listOf(null to text(R.string.message_153, modeLabel(configuration.global.mode).lowercase())) +
                 RingMode.entries.map { it to modeLabel(it) }) { rule = rule.copy(mode = it) }
-            RuleChoice("Intervall", rule.minutes, listOf(null to "Bruk standard (${configuration.global.minutes} minutter)") +
-                repeatIntervals.sorted().map { it to "$it minutter" }) { rule = rule.copy(minutes = it) }
+            RuleChoice(text(R.string.message_154), rule.minutes, listOf(null to text(R.string.message_155, configuration.global.minutes)) +
+                repeatIntervals.sorted().map { it to text(R.string.message_061, it) }) { rule = rule.copy(minutes = it) }
             HorizontalDivider()
-            Text("Stilleperiode for denne kontakten", style = MaterialTheme.typography.titleSmall)
-            ToggleRow("Eget tidsrom uten ekstra lyd", dailyQuietEnabled, { dailyQuietEnabled = it },
-                "Gjelder hver dag, bare denne nødkontakten.")
+            Text(text(R.string.message_156), style = MaterialTheme.typography.titleSmall)
+            ToggleRow(text(R.string.message_157), dailyQuietEnabled, { dailyQuietEnabled = it },
+                text(R.string.message_158))
             if (dailyQuietEnabled) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton(onClick = {
                         TimePickerDialog(context, { _, hour, minute -> dailyStart = LocalTime.of(hour, minute) },
                             dailyStart.hour, dailyStart.minute, true).show()
-                    }, modifier = Modifier.weight(1f)) { Text("Fra $dailyStart") }
+                    }, modifier = Modifier.weight(1f)) { Text(text(R.string.message_159, dailyStart)) }
                     OutlinedButton(onClick = {
                         TimePickerDialog(context, { _, hour, minute -> dailyEnd = LocalTime.of(hour, minute) },
                             dailyEnd.hour, dailyEnd.minute, true).show()
-                    }, modifier = Modifier.weight(1f)) { Text("Til $dailyEnd") }
+                    }, modifier = Modifier.weight(1f)) { Text(text(R.string.message_160, dailyEnd)) }
                 }
-                Text("Appens ekstra lyd og vibrering er av i dette tidsrommet. Anropet kommer fortsatt frem i telefonappen.",
+                Text(text(R.string.message_161),
                     style = MaterialTheme.typography.bodySmall)
                 Text(when {
-                    dailyStart == dailyEnd -> "Like klokkeslett betyr stille hele døgnet."
-                    dailyEnd < dailyStart -> "Tidsrommet varer til neste morgen."
-                    else -> "Lyden er av fra og med $dailyStart til $dailyEnd."
+                    dailyStart == dailyEnd -> text(R.string.message_162)
+                    dailyEnd < dailyStart -> text(R.string.message_163)
+                    else -> text(R.string.message_164, dailyStart, dailyEnd)
                 }, style = MaterialTheme.typography.bodySmall)
-                if (configuration.global.ignoreQuiet) Text("Stilleperioder er overstyrt i Innstillinger. Slå av overstyringen for at dette tidsrommet skal gjelde.",
+                if (configuration.global.ignoreQuiet) Text(text(R.string.message_165),
                     color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
             }
             HorizontalDivider()
-            RuleChoice("Andre stilleperioder", rule.quietPolicy, listOf(
-                QuietPolicy.GLOBAL to "Bruk globale stilleperioder",
-                QuietPolicy.SELECTED to "Velg egne stilleperioder",
-                QuietPolicy.NONE to "Ingen andre stilleperioder"
+            RuleChoice(text(R.string.message_166), rule.quietPolicy, listOf(
+                QuietPolicy.GLOBAL to text(R.string.message_167),
+                QuietPolicy.SELECTED to text(R.string.message_168),
+                QuietPolicy.NONE to text(R.string.message_169)
             )) { rule = rule.copy(quietPolicy = it) }
             if (rule.quietPolicy == QuietPolicy.SELECTED) {
-                if (configuration.periods.isEmpty()) Text("Opprett stilleperioder i Innstillinger først.")
+                if (configuration.periods.isEmpty()) Text(text(R.string.message_170))
                 configuration.periods.forEach { period ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Checkbox(period.id in rule.quietIds, { chosen ->
                             rule = rule.copy(quietIds = if (chosen) rule.quietIds + period.id else rule.quietIds - period.id)
                         })
-                        Column { Text(period.name + if (period.enabled) "" else " (av)"); Text(periodLabel(period), style = MaterialTheme.typography.bodySmall) }
+                        Column { Text(period.name + if (period.enabled) "" else text(R.string.message_171)); Text(periodLabel(period), style = MaterialTheme.typography.bodySmall) }
                     }
                 }
-                if (rule.quietIds.isEmpty()) Text("Ingen andre perioder valgt.", style = MaterialTheme.typography.bodySmall)
+                if (rule.quietIds.isEmpty()) Text(text(R.string.message_172), style = MaterialTheme.typography.bodySmall)
             }
             if (error.isNotEmpty()) Text(error, color = MaterialTheme.colorScheme.error)
         }
     }, confirmButton = {
         TextButton(onClick = {
-            if (PhoneNumberNormalizer().normalize(number, region) == null) error = "Skriv et gyldig telefonnummer."
+            if (PhoneNumberNormalizer().normalize(number, region) == null) error = text(R.string.message_130)
             else onSave(number, name, rule.copy(dailyQuiet = if (dailyQuietEnabled) DailyQuietPeriod(dailyStart, dailyEnd) else null))
-        }) { Text("Lagre") }
-    }, dismissButton = { TextButton(onClick = onDismiss) { Text("Avbryt") } })
+        }) { Text(text(R.string.message_173)) }
+    }, dismissButton = { TextButton(onClick = onDismiss) { Text(text(R.string.message_102)) } })
 }
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -139,26 +142,26 @@ internal fun QuietPeriodEditor(period: QuietPeriod?, onDismiss: () -> Unit, onSa
         val parts = value.trim().split(':'); require(parts.size == 2)
         LocalTime.of(parts[0].toInt(), parts[1].toInt())
     }.getOrNull()
-    AlertDialog(onDismissRequest = onDismiss, title = { Text(if (period == null) "Ny stilleperiode" else "Rediger stilleperiode") }, text = {
+    AlertDialog(onDismissRequest = onDismiss, title = { Text(if (period == null) text(R.string.message_174) else text(R.string.message_175)) }, text = {
         Column(Modifier.heightIn(max = 460.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            OutlinedTextField(name, { name = it }, label = { Text("Navn, for eksempel Natt") }, singleLine = true)
-            ToggleRow("Aktiv", enabled, { enabled = it })
-            OutlinedTextField(start, { start = it }, label = { Text("Fra, TT:MM") }, singleLine = true)
-            OutlinedTextField(end, { end = it }, label = { Text("Til, TT:MM") }, singleLine = true)
-            Text("Ukedager når perioden starter", style = MaterialTheme.typography.labelLarge)
+            OutlinedTextField(name, { name = it }, label = { Text(text(R.string.message_176)) }, singleLine = true)
+            ToggleRow(text(R.string.message_177), enabled, { enabled = it })
+            OutlinedTextField(start, { start = it }, label = { Text(text(R.string.message_178)) }, singleLine = true)
+            OutlinedTextField(end, { end = it }, label = { Text(text(R.string.message_179)) }, singleLine = true)
+            Text(text(R.string.message_180), style = MaterialTheme.typography.labelLarge)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 DayOfWeek.entries.forEach { day ->
                     FilterChip(day in days, onClick = { days = if (day in days) days - day else days + day }, label = { Text(dayLabels[day.value - 1]) })
                 }
             }
-            Text("22:00–06:00 varer til neste morgen. Like klokkeslett betyr 24 timer. Telefonens lokale tidssone brukes.", style = MaterialTheme.typography.bodySmall)
+            Text(text(R.string.message_181), style = MaterialTheme.typography.bodySmall)
             if (error.isNotEmpty()) Text(error, color = MaterialTheme.colorScheme.error)
         }
     }, confirmButton = {
         TextButton(onClick = {
             val from = parseClock(start); val until = parseClock(end)
-            if (from == null || until == null || days.isEmpty()) error = "Velg minst én dag og gyldige klokkeslett."
-            else onSave(QuietPeriod(id, name.trim().ifBlank { "Stilleperiode" }, days, from, until, enabled))
-        }) { Text("Lagre") }
-    }, dismissButton = { TextButton(onClick = onDismiss) { Text("Avbryt") } })
+            if (from == null || until == null || days.isEmpty()) error = text(R.string.message_182)
+            else onSave(QuietPeriod(id, name.trim().ifBlank { text(R.string.message_183) }, days, from, until, enabled))
+        }) { Text(text(R.string.message_173)) }
+    }, dismissButton = { TextButton(onClick = onDismiss) { Text(text(R.string.message_102)) } })
 }

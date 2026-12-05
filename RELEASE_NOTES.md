@@ -1,12 +1,12 @@
-Nødkontakter 0.8
+Emergency contacts 1.0 / Nødkontakter 1.0
 
-- Hver nødkontakt kan få et eget daglig tidsrom uten appens ekstra ringelyd og vibrering.
-- Åpne Nødkontakter → Rediger og velg regler, slå på Eget tidsrom uten ekstra lyd, velg Fra og Til og lagre.
-- Tidsrom over midnatt støttes, for eksempel 22:00–07:00. Like klokkeslett betyr hele døgnet.
-- Tidsrommet gjelder bare den aktuelle kontakten, uavhengig av de andre kontaktene.
-- Eksisterende globale og valgte stilleperioder kan fortsatt gjelde i tillegg. Den manuelle overstyringen av alle stilleperioder beholdes.
-- Gamle kontakter og regler beholdes uendret. Ingen nye tidsrom aktiveres automatisk.
+- Language selection: Norwegian Bokmål, English, German, Spanish, Swedish, Danish, Finnish, Icelandic, Portuguese, Simplified Chinese, Japanese and French.
+- Fresh installs start with an English language picker. Change the interface language later in Settings → Language.
+- The app name follows the phone's system language: Nødkontakter on Norwegian phones, Emergency contacts otherwise. The interface language is independent of the app name.
+- Updated screen text, notifications, status messages and diagnostic log display. No network connection is needed for translations.
+- Removed the prototype label and moved to version 1.0.
+- Existing contacts, rules, quiet hours, ringtones, vibration and volume settings are kept. Install over the old version; do not uninstall first.
 
-Anropet kommer fortsatt frem i telefonappen. Denne funksjonen styrer appens ekstra lyd og vibrering. Ringetoner, lydstyrke, bakgrunnsstart og oppdateringsvarsler er beholdt.
+The user reports successful call alerts on two Samsung phones, OnePlus and Google Pixel. The call/audio logic is preserved; only four notification texts in the protected audio service are localized.
 
-121 enhetstester dekker også kontaktisolasjon, klokkeslettgrenser, midnatt, lagring og import av faktiske regeldata fra 0.7. Androids klokkevelger og ekte anrop må også prøves på telefonen.
+134 unit tests pass, along with translation completeness/format checks, protected-core verification, APK build and Android Lint. New language screens and native dialogs still need review on physical phones. Translations have not been professionally language-reviewed.

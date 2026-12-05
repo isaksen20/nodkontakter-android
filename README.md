@@ -1,6 +1,6 @@
-# Nødkontakter for Android
+# Emergency contacts / Nødkontakter
 
-En lokal, norsk Android-app for prioriterte anrop i lydløsmodus. Kotlin, Jetpack Compose og Material 3. Minimum Android 10, compileSdk/targetSdk 36. Ingen konto, reklame eller opplasting av kontakter. Nett brukes bare til valgfrie oppdateringssjekker og nedlasting fra GitHub.
+En lokal Android-app med 12 språk for prioriterte anrop i lydløsmodus. Kotlin, Jetpack Compose og Material 3. Minimum Android 10, compileSdk/targetSdk 36. Ingen konto, reklame eller opplasting av kontakter. Nett brukes bare til valgfrie oppdateringssjekker og nedlasting fra GitHub.
 
 ## Last ned og oppdater
 
@@ -13,6 +13,16 @@ Fra **0.7** sjekker appen også i bakgrunnen omtrent én gang per døgn, når ne
 Trykk **Last ned**. Når nedlastingen er kontrollert, åpnes Androids pakkeinstallasjon hvis appen fortsatt er åpen. Forlater du appen, får du i stedet «Klar til installasjon»; trykk for å fortsette. Første gang må du eventuelt tillate installasjon fra Nødkontakter. Android ber alltid om bekreftelse. Avbrutt installasjon åpnes ikke på nytt automatisk; bruk **Installer** når du er klar.
 
 Oppdateringssjekken sender ingen kontakter, telefonnumre eller innstillinger. GitHub mottar vanlig nettverksinformasjon som IP-adresse og appens User-Agent. Ingen konto eller API-nøkkel trengs. Anropsfunksjonen fungerer uten internett, også hvis oppdateringssjekken feiler.
+
+## Nytt i 1.0 – språk og appnavn
+
+Appnavnet følger **telefonens systemspråk**: **Nødkontakter** på norsk (bokmål/nynorsk/no), ellers **Emergency contacts**. Språket inne i appen velges separat under **Innstillinger → Språk**.
+
+Ved nyinstallasjon vises en språkvelger **på engelsk**, med språkene skrevet på sine egne språk. Telefonens språk er forhåndsvalgt hvis det støttes. Valget må bekreftes med Continue. Eksisterende installasjoner beholder data og får ikke en ny førstegangsveiviser. Uten et eget språkvalg følger grensesnittet telefonens språk, med engelsk som reserve og norsk bokmål for norske språkvarianter.
+
+Språk: norsk bokmål, engelsk, tysk, spansk, svensk, dansk, finsk, islandsk, portugisisk, forenklet kinesisk, japansk og fransk. Portugisisk bruker europeisk ordvalg; kinesisk bruker forenklede tegn. Språkvalget er innebygd og fungerer uten nett. Det endrer ikke kontakter, navn brukeren har skrevet, ringetoner eller regler. Appens navn i startskjermen følger fortsatt systemspråket, selv om grensesnittet har et annet språk.
+
+Prototype-merket er fjernet i 1.0. Brukeren har rapportert fungerende anropsvarsling på **to Samsung-telefoner, OnePlus og Google Pixel**. Dette er rapporterte brukertester; eksakte modeller, Android-versjoner og APK-versjoner er ikke oppgitt. Ny språkvisning må også gjennomgås på telefonene.
 
 ## Nytt i 0.8 – eget stille tidsrom per kontakt
 
@@ -63,7 +73,7 @@ To-anropsregler og stilleperioder styrer bare appens ekstra lyd. Den vanlige tel
 
 ## Lydfunksjonen fra 0.3 er beskyttet
 
-Den opprinnelige ringetonespilleren, vibreringsspilleren, ringestatusporten, den opprinnelige nummerregelen og systemdiagnostikken er **byte for byte identiske med 0.3**. De brukes fortsatt når lydvalgene står på standard. Foreground-start, telefonovervåking, stopp og tidsgrenser er beholdt. Fra 0.6 har RingingService en avgrenset utvidelse for de uttrykkelig ønskede lydvalgene, med en egen kontrollsum. Manifestet fra 0.7 inkluderer de uttrykkelig ønskede oppdateringstillatelsene, mottakerne og FileProvider, med en egen fullstendig kontrollsum. Anropstjenestene er uendret.
+Den opprinnelige ringetonespilleren, vibreringsspilleren, ringestatusporten, den opprinnelige nummerregelen og systemdiagnostikken er **byte for byte identiske med 0.3**. De brukes fortsatt når lydvalgene står på standard. Foreground-start, telefonovervåking, stopp og tidsgrenser er beholdt. Fra 0.6 har RingingService en avgrenset utvidelse for de uttrykkelig ønskede lydvalgene, med en egen kontrollsum. Manifestet fra 0.7 inkluderer oppdateringstillatelser, mottakere og FileProvider, med egen kontrollsum. Fra 1.0 normaliserer kontrollen bare appnavn-referansen og fire eksplisitte oversettelser i lydtjenestens varsel tilbake til det opprinnelige innholdet før hashkontroll. Anropslogikk og øvrig lydkode er uendret.
 
 `verifyStableCore` kontrollerer SHA-256 mot `docs/CORE-0.3-SHA256.properties` , den gjennomgåtte lydutvidelsen i `docs/CORE-AUDIO-0.6-SHA256.properties` og oppdateringsmanifestet i `docs/CORE-UPDATES-0.7-SHA256.properties` før bygging. Både debug- og release-APK-bygg krever også enhetstester og Android Lint. WorkManager 2.10.1 er lagt til for bakgrunnssjekk; øvrige direkte avhengigheter er beholdt. `org.json` brukes bare som JVM-testavhengighet; appen bruker Androids innebygde JSON-støtte. En egen regresjonstest sammenligner den nye regelmotorens standardoppførsel med den opprinnelige regelen over 32 kombinasjoner.
 
@@ -115,6 +125,6 @@ APK genereres i `app/build/outputs/apk/debug/app-debug.apk`. Test- og lintresult
 
 ## Bidra
 
-Issues og pull requests er velkomne. Kjør `scripts/verify.sh` før innsending. Endringer i anrops-/lydkjernen krever særskilt gjennomgang og fysisk regresjonstest; fjern ikke kontrollsummene bare for å få et grønt bygg. GitHub Actions kjører bygg, kjernetest, enhetstester og Lint uten tilgang til signeringsnøkkelen.
+Issues og pull requests er velkomne. Kjør `scripts/verify.sh` før innsending. Dette kontrollerer også at oversettelser er fullstendige, at formateringsfeltene stemmer, og at ressursene samsvarer med oversettelseskildene i `scripts/localization/`. Etter endrede oversettelser: kjør `python3 scripts/localization/generate.py`. Endringer i anrops-/lydkjernen krever særskilt gjennomgang og fysisk regresjonstest; fjern ikke kontrollsummene bare for å få et grønt bygg. GitHub Actions kjører bygg, kjernetest, enhetstester og Lint uten tilgang til signeringsnøkkelen.
 
 Ved egen bygging brukes en lokal debug-nøkkel hvis originalnøkkelen ikke er tilgjengelig. En slik APK kan ikke oppdatere en offisiell installasjon og skal ikke publiseres som offisiell utgave. Forker som distribuerer egne APK-er må også endre `UpdateSource` til sitt eget prosjekt.

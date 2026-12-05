@@ -1,0 +1,273 @@
+0|Toque predefinido
+1|Sem um toque próprio, é usado o do telemóvel. Os contactos sem toque próprio seguem esta opção.
+2|Escolher toque
+3|Escolher ficheiro de áudio
+4|Remover toque próprio – usar o do telemóvel
+5|A guardar toque …
+6|Vibração
+7|Aplica-se aos avisos adicionais dos contactos de emergência
+8|Volume da aplicação: %1$s %
+9|100 % usa o volume atual dos alarmes. Um valor inferior só reduz o som da aplicação. O volume do sistema não muda; alarme a zero continua sem som.
+10|Som e vibração dos avisos adicionais estão desativados.
+11|Testar som e vibração · 5 segundos
+12|Toque de %1$s
+13|A usar predefinição: %1$s
+14|Vibração e volume seguem as definições de áudio gerais.
+15|Escolher toque próprio
+16|Usar o toque predefinido da aplicação
+17|Usar o toque do telemóvel
+18|Testar som do contacto
+19|Fechar
+20|A instalação ainda não está autorizada. Toque em Instalar para tentar novamente.
+21|Atualização
+22|Não foi possível abrir a instalação. Tente novamente ou volte a transferir a atualização.
+24|Não foi possível abrir a escolha de toques. Experimente Escolher ficheiro de áudio.
+25|Resumo
+26|Definições
+27|Diagnóstico
+28|Chamadas importantes, segundo as suas regras
+29|Ativado – segue as regras abaixo
+30|Ativar chamadas prioritárias
+31|%1$s ativos de %2$s contactos de emergência
+32| · %1$s minutos
+33|Os períodos silenciosos foram ignorados manualmente
+34|O silêncio aplica-se agora a %1$s contacto(s)
+35|Nenhum período silencioso ativo
+36|Não foi possível ler as regras. Os avisos estão em pausa. Reponha as regras nas Definições.
+37|✓ Exceção de bateria concedida para chamadas
+38|%1$s · %2$s % · Vibração %3$s
+39|ativada
+40|Parar som adicional agora
+41|Permissões e estado do sistema
+43|Abrir diagnóstico e configuração
+44|Qualquer número adicionado pode ter prioridade. Use o interruptor para colocar um contacto em pausa.
+45|Contacto de emergência
+46|Sem períodos silenciosos
+47|Toque: %1$s
+48|Usar predefinição
+49|Toque e teste de som
+50|Editar contacto e regras
+51|Remover
+52|Ainda sem contactos de emergência. Adicione o primeiro abaixo.
+53|Adicionar dos contactos
+54|Ou introduzir um número
+55|País para números nacionais (NO = Noruega)
+56|Adicionar número
+57|Regras predefinidas
+58|Aplica-se a contactos sem regras próprias.
+59|Deixar tocar
+60|Intervalo entre duas chamadas
+61|%1$s minutos
+62|Esta regra controla apenas o som adicional. A aplicação Telefone pode continuar a tocar normalmente, incluindo para chamadas repetidas do Android.
+63|Períodos silenciosos
+64|Períodos silenciosos globais
+65|Ignorar todos os períodos silenciosos
+66|Exceção manual até a desativar
+67|Editar
+68|Eliminar
+69|Nenhum período criado. O agendamento está desativado por predefinição.
+70|Adicionar período silencioso
+71|Som
+72|Definições de som do telemóvel
+73|Não há serviço permanente de chamadas. Vários SIM ativos, chamada em espera e números ocultos não são suportados. Não incomodar pode bloquear avisos.
+74|Repor regras
+75|Atualizações da aplicação
+76|Procurar atualizações automaticamente
+77|Verifica também em segundo plano cerca de uma vez por dia, com internet e bateria suficiente. O Android pode adiar a verificação.
+78|Permita notificações para saber de novas versões.
+79|Permitir avisos de atualizações
+80|O Android pede confirmação da instalação. Se sair durante a transferência, recebe um aviso quando a atualização estiver pronta.
+81|Só são obtidas informações de versão do GitHub. Contactos e definições ficam no telemóvel.
+82|Atualizar estado
+83|Configuração
+84|Conceder permissões necessárias
+85|Escolher filtragem de chamadas
+86|A filtragem mantém a aplicação Telefone, mas substitui outros filtros. A permissão de contactos é necessária para o Android enviar chamadas de contactos guardados.
+87|Abrir definições de bateria
+88|Se o arranque falhar, verifique também as definições de segundo plano do fabricante. Um teste na aplicação não prova o funcionamento com o ecrã bloqueado.
+89|Registo local de testes
+90|Até 60 eventos. Não são guardados números nem nomes de contactos aqui.
+91|Limpar registo
+92|Versão %1$s · Armazenamento local · Sem conta nem anúncios
+93|Remover contacto de emergência?
+94|%1$s será removido das chamadas prioritárias.
+95|Eliminar período silencioso?
+96|%1$s será também removido dos horários individuais dos contactos.
+97|Repor regras?
+98|Todos os contactos alertam na primeira chamada sem períodos silenciosos. Contactos e áudio são mantidos.
+99|Permitir arranque nas chamadas recebidas
+100|Caso contrário, o Android pode bloquear som e vibração com a aplicação fechada. Aprove a exceção de bateria no diálogo do sistema.
+101|Confirmar
+102|Cancelar
+103|A carregar …
+104|Não foi possível guardar o toque escolhido.
+105|O contacto já não existe.
+106|Toque guardado no telemóvel. Use o teste de som para o ouvir.
+107|Não foi possível ler o áudio. Escolha outro toque ou um ficheiro até 20 MB.
+108|Não foi possível guardar a vibração.
+109|Não foi possível guardar o volume.
+110|A versão %1$s está disponível.
+111|Versão instalada: %1$s. Pode procurar atualizações abaixo.
+112|A consultar o GitHub …
+113|Ainda não foi encontrada uma atualização publicada.
+114|Tem a versão mais recente (%1$s).
+115|A nova versão requer Android API %1$s ou posterior.
+116|Não foi possível consultar o GitHub. Verifique a ligação e tente novamente. As chamadas funcionam independentemente.
+117|Transferência iniciada. A instalação abre após verificar o ficheiro. O Android pedirá confirmação.
+118|Não foi possível iniciar a transferência. Tente novamente ou abra o GitHub.
+119|Não foi possível abrir as definições do sistema. Permita atividade em segundo plano nas definições de bateria desta aplicação.
+120|Use um código de país de duas letras, como NO.
+121|Introduza um número válido, com + e indicativo de país se necessário.
+122|Contacto de emergência guardado: %1$s.
+123|Não foi possível guardar o número.
+124|Não foi possível obter um número. Tente novamente ou adicione-o manualmente.
+125|Não foi possível remover o contacto.
+126|Não foi possível ler as regras. Reponha-as nas Definições antes de ativar os avisos.
+127|Guarde um número, permita o estado do telefone e escolha a filtragem. É necessário um único SIM ativo.
+128|Não foi possível guardar a definição.
+129|Não foi possível guardar a alteração. Verifique as regras e tente novamente.
+130|Introduza um número de telefone válido.
+131|Não foi possível editar o contacto. O número pode já estar guardado.
+132|Regras repostas. Contactos, áudio e exceção de bateria mantidos.
+133|Não foi possível repor as regras.
+134|O Android recusou o teste de som. Consulte o diagnóstico.
+136|Seg
+137|Ter
+138|Qua
+139|Qui
+140|Sex
+141|Sáb
+142|Dom
+143|Na primeira chamada
+144|Exigir duas chamadas
+146|Escolher
+148|Editar contacto de emergência
+149|Nome
+150|Número de telefone
+151|Contacto ativo
+152|Regra de chamada
+153|Usar predefinição (%1$s)
+154|Intervalo
+155|Usar predefinição (%1$s minutos)
+156|Período silencioso deste contacto
+157|Horário próprio sem som adicional
+158|Todos os dias, só para este contacto.
+159|Das %1$s
+160|Às %1$s
+161|O som e a vibração adicionais ficam desligados neste horário. A chamada continua a chegar à aplicação Telefone.
+162|Horas iguais significam silêncio o dia inteiro.
+163|Este período termina na manhã seguinte.
+164|Sem som das %1$s às %2$s.
+165|Os períodos são ignorados nas Definições. Desative a exceção para este horário se aplicar.
+166|Outros períodos silenciosos
+167|Usar períodos globais
+168|Escolher períodos partilhados
+169|Sem outros períodos silenciosos
+170|Crie primeiro os períodos nas Definições.
+171| (desativado)
+172|Nenhum outro período escolhido.
+173|Guardar
+174|Novo período silencioso
+175|Editar período silencioso
+176|Nome, por exemplo Noite
+177|Ativo
+178|Das, HH:MM
+179|Às, HH:MM
+180|Dias da semana em que o período começa
+181|22:00–06:00 termina na manhã seguinte. Horas iguais significam 24 horas. É usado o fuso horário local do telemóvel.
+182|Escolha pelo menos um dia e horas válidas.
+183|Período silencioso
+185|A transferir atualização …
+186|A verificar atualização …
+187|Instalar %1$s
+188|Falha na transferência. Tente novamente.
+189|A iniciar transferência …
+190|Transferir %1$s (%2$s MB)
+191|Procurar atualizações
+192|Código-fonte e versões no GitHub
+193|Desativado
+194|Só alarmes
+195|Todas as interrupções bloqueadas – o som de alarme pode estar bloqueado
+196|Só prioridade – verifique se os alarmes são permitidos
+197|Desconhecido – verifique as definições do sistema
+198|Filtragem de chamadas: %1$s
+199|Selecionado
+200|Não selecionado
+201|Estado do telefone: %1$s
+202|Permitido
+203|Em falta
+204|Contactos guardados: %1$s
+205|Em falta – estas chamadas podem não ser recebidas
+206|Notificações: %1$s
+208|Um ativo – suportado
+209|Nenhum ou vários ativos – avisos de chamadas desativados
+210|Volume de alarme: %1$s/%2$s
+211|Não incomodar: %1$s
+212|Arranque nas chamadas: %1$s
+213|Exceção de bateria concedida
+214|Sem exceção de bateria – o Android pode bloquear som e vibração
+215|Confirme o teste ouvindo. Reprodução não garante som audível.
+216|Android 17: experimental; novas regras de áudio em segundo plano exigem testes físicos.
+217|Depois de alterar, teste toque e vibração com uma chamada real.
+219|Evento de chamada duplicado ignorado.
+220|Chamada: função desativada.
+221|Chamada: número não identificável.
+222|Chamada: nenhum contacto de emergência selecionado.
+223|Contacto de emergência: a usar toque normal.
+224|Contacto de emergência: a tentar som adicional.
+225|Contacto de emergência em pausa.
+226|Período silencioso: sem toque adicional.
+227|Primeira chamada registada; a aguardar outra no intervalo escolhido.
+228|Regra de repetição: o Android não deu identificação única; sem som adicional.
+229|Som cancelado: falta função de filtragem, estado do telefone ou SIM único ativo.
+230|Serviço de som: arranque com exceção de bateria.
+231|Serviço de som: sem exceção de bateria; o arranque pode ser recusado.
+232|Tempo de processamento excedido; serviço de som não iniciado.
+233|O Android recusou o arranque em segundo plano (ForegroundServiceStartNotAllowedException). Permita o arranque nas chamadas.
+234|O Android recusou o acesso na chamada (SecurityException). Verifique permissões.
+235|O Android recusou o arranque do serviço (IllegalStateException). Verifique atividade em segundo plano.
+236|Falha antes do início do som. Verifique a configuração e tente de novo.
+237|Paragem de segurança por limite de tempo.
+238|Novo pedido de som: reprodução anterior terminada.
+239|Serviço iniciado; a aguardar confirmação do estado do telefone.
+240|Evento antigo ou função de filtragem perdida.
+241|Som cancelado: falta estado do telefone ou SIM único ativo.
+242|Chamada em curso: chamada em espera não suportada.
+243|Estado do telefone perdido ou SIM alterado.
+244|Função desligada, nova chamada ou filtragem perdida.
+245|Sem estado de toque confirmado; som não iniciado.
+246|Definições indisponíveis; som parado.
+247|Permissão de estado do telefone revogada; som parado.
+248|Falha na monitorização do telefone; som parado.
+249|O Android recusou o serviço em primeiro plano. Permita o arranque nas chamadas.
+250|Falta permissão de som necessária (SecurityException). Verifique permissões.
+251|Falha ao iniciar som ou monitorização do telefone.
+252|Teste parado devido a chamada em curso.
+253|Toque normal utilizado.
+254|Chamada atendida, terminada ou estado desconhecido.
+255|Vibração iniciada; confirme no telemóvel.
+256|Não foi possível iniciar vibração; a tentar toque na mesma.
+257|Toque escolhido iniciado no canal de alarme.
+258|Não foi possível tocar. A vibração continua se tiver iniciado. Verifique o toque do telemóvel.
+259|Toque próprio falhou; a tentar o do telemóvel com o volume escolhido.
+260|Toque adicional
+261|A testar toque e vibração
+262|Contacto de emergência – toque adicional
+263|Toque para abrir a aplicação e parar o som.
+264|Aplicação removida das recentes; som parado.
+265|Nova versão disponível
+266|A versão %1$s está disponível. Toque para transferir.
+267|Atualização pronta a instalar
+268|Toque para instalar a versão %1$s.
+275|A atualização é verificada antes de instalar.
+276|Não foi possível verificar a transferência. Transfira novamente.
+277|Não foi possível verificar o ficheiro. Transfira novamente.
+279|Procura atualizações aproximadamente todos os dias.
+280|Toque do telemóvel
+281|Toque escolhido
+282|Horário silencioso próprio · %1$s–%2$s
+283|Nenhum evento registado.
+284|Idioma
+285|Escolher idioma
+286|Usar idioma do telemóvel
+287|Pode mudar o idioma mais tarde nas Definições.

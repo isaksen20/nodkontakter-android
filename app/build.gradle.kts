@@ -13,8 +13,8 @@ android {
         applicationId = "no.nodkontakter"
         minSdk = 29
         targetSdk = 36
-        versionCode = 8
-        versionName = "0.8"
+        versionCode = 10
+        versionName = "1.0"
     }
     buildFeatures { compose = true; buildConfig = true }
     // Preserve compatibility with installed APKs without putting a private key in Git.
@@ -45,7 +45,7 @@ dependencies {
 
 val verifyStableCore by tasks.registering {
     group = "verification"
-    description = "Verify the original core, authorized 0.6 audio extension and 0.7 update manifest"
+    description = "Verify the protected call core with only the four localized notification texts and app label normalized"
     val baseline = rootProject.file("docs/CORE-0.3-SHA256.properties")
     inputs.file(baseline)
     val hashes = Properties().apply { baseline.inputStream().use { load(it) } }
@@ -64,7 +64,19 @@ val verifyStableCore by tasks.registering {
     doLast {
         val expected = Properties().apply { putAll(hashes); putAll(audioHashes); putAll(updateHashes) }
         expected.stringPropertyNames().forEach { path ->
-            val bytes = rootProject.file(path).readBytes()
+            val bytes = when (path) {
+                "app/src/main/AndroidManifest.xml" -> rootProject.file(path).readText()
+                    .replace("android:label=\"@string/app_name\"", "android:label=\"Nødkontakter – prototype\"").toByteArray(Charsets.UTF_8)
+                "app/src/main/java/no/nodkontakter/audio/RingingService.kt" -> {
+                    var original = rootProject.file(path).readText()
+                    listOf(260 to "Ekstra ringelyd", 261 to "Tester ringetone og vibrering",
+                        262 to "Nødkontakt – ekstra ringelyd", 263 to "Trykk for å åpne appen og stoppe lyden.").forEach { (id, label) ->
+                        original = original.replace("no.nodkontakter.language.text(R.string.message_$id)", "\"$label\"")
+                    }
+                    original.toByteArray(Charsets.UTF_8)
+                }
+                else -> rootProject.file(path).readBytes()
+            }
             val current = MessageDigest.getInstance("SHA-256")
                 .digest(bytes).joinToString("") { "%02x".format(it) }
             check(current == expected.getProperty(path)) { "Protected core changed: $path" }

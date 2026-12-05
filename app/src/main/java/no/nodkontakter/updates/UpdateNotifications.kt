@@ -8,6 +8,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import no.nodkontakter.BuildConfig
 import no.nodkontakter.R
+import no.nodkontakter.language.text
 import no.nodkontakter.ui.MainActivity
 
 object UpdateNotifications {
@@ -26,7 +27,7 @@ object UpdateNotifications {
     private fun post(context: Context, id: Int, title: String, text: String, intent: Intent): Boolean {
         if (!allowed(context)) return false
         val manager = context.getSystemService(NotificationManager::class.java)
-        manager.createNotificationChannel(NotificationChannel(CHANNEL, "Appoppdateringer", NotificationManager.IMPORTANCE_DEFAULT))
+        manager.createNotificationChannel(NotificationChannel(CHANNEL, text(R.string.message_075), NotificationManager.IMPORTANCE_DEFAULT))
         val pending = PendingIntent.getActivity(context, id,
             intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
@@ -44,7 +45,7 @@ object UpdateNotifications {
         }
         if (!UpdateFlow.shouldNotify(update, BuildConfig.VERSION_CODE, Build.VERSION.SDK_INT, automatic,
                 allowed(context), prefs.getInt("version", 0))) return
-        if (post(context, AVAILABLE_ID, "Ny versjon av Nødkontakter", "Versjon ${update!!.versionName} er tilgjengelig. Trykk for å laste ned.",
+        if (post(context, AVAILABLE_ID, text(R.string.message_265), text(R.string.message_266, update!!.versionName),
                 Intent(context, MainActivity::class.java).setAction(SHOW_UPDATES))) {
             prefs.edit().putInt("version", update.versionCode).apply()
         }
@@ -52,7 +53,7 @@ object UpdateNotifications {
     @Synchronized fun ready(context: Context, store: UpdateDownloadStore) {
         val record = store.current()?.takeIf { it.stage == DownloadStage.READY && !it.readyNotified } ?: return
         if (UpdateUiVisibility.resumed || UpdateUiVisibility.installing || !UpdateFlow.eligible(record.update, BuildConfig.VERSION_CODE, Build.VERSION.SDK_INT)) return
-        if (post(context, READY_ID, "Oppdateringen er klar til installasjon", "Trykk for å installere Nødkontakter ${record.update.versionName}.",
+        if (post(context, READY_ID, text(R.string.message_267), text(R.string.message_268, record.update.versionName),
                 Intent(context, MainActivity::class.java).setAction(INSTALL_READY)
                     .putExtra(DOWNLOAD_ID, record.id).putExtra(INSTALL_TOKEN, record.token))) {
             store.change(record.id) { it.copy(readyNotified = true) }

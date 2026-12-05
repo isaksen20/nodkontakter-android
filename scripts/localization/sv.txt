@@ -1,0 +1,273 @@
+0|Standardringsignal
+1|Utan en egen standard används telefonens ringsignal. Kontakter utan egen ringsignal följer detta val.
+2|Välj ringsignal
+3|Välj ljudfil
+4|Ta bort egen standard – använd telefonens
+5|Sparar ringsignal …
+6|Vibrering
+7|Gäller appens extra aviseringar för nödkontakter
+8|Appens ljudstyrka: %1$s %
+9|100 % använder aktuell alarmvolym. Lägre värden dämpar bara appen. Systemvolymen ändras inte; alarmvolym på noll ger fortfarande inget ljud.
+10|Både ljud och vibrering för extra aviseringar är avstängda.
+11|Testa ljud och vibrering · 5 sekunder
+12|Ringsignal för %1$s
+13|Använder standard: %1$s
+14|Vibrering och ljudstyrka följer appens gemensamma ljudinställningar.
+15|Välj egen ringsignal
+16|Använd appens standardringsignal
+17|Använd telefonens ringsignal
+18|Testa kontaktens ljud
+19|Stäng
+20|Installation är inte tillåten än. Tryck på Installera för att försöka igen.
+21|Uppdatering
+22|Kunde inte öppna installationen. Försök igen eller hämta uppdateringen på nytt.
+24|Kunde inte öppna ringsignalsväljaren. Prova Välj ljudfil.
+25|Översikt
+26|Inställningar
+27|Diagnostik
+28|Viktiga samtal, på dina villkor
+29|Aktiverad – följer reglerna nedan
+30|Aktivera prioriterade samtal
+31|%1$s aktiva av %2$s nödkontakter
+32| · %1$s minuter
+33|Tysta perioder åsidosätts manuellt
+34|Tyst period gäller %1$s kontakt(er) nu
+35|Ingen tyst period är aktiv nu
+36|Reglerna kunde inte läsas. Aviseringar är pausade. Återställ reglerna i Inställningar.
+37|✓ Batteriundantag beviljat för inkommande samtal
+38|%1$s · %2$s % · Vibrering %3$s
+39|på
+40|Stoppa extra ljud nu
+41|Behörigheter och systemstatus
+43|Öppna diagnostik och konfigurering
+44|Alla tillagda nummer kan prioriteras. Använd reglaget för att pausa en kontakt.
+45|Nödkontakt
+46|Inga tysta perioder
+47|Ringsignal: %1$s
+48|Använd standard
+49|Ringsignal och ljudtest
+50|Redigera kontakt och regler
+51|Ta bort
+52|Inga nödkontakter än. Lägg till den första nedan.
+53|Lägg till från kontakter
+54|Eller ange telefonnummer
+55|Land för nationella nummer (NO = Norge)
+56|Lägg till nummer
+57|Standardregler
+58|Gäller kontakter utan egna regler.
+59|Ring igenom
+60|Intervall mellan två samtal
+61|%1$s minuter
+62|Regeln styr bara extra ljud. Telefonappen kan fortfarande ringa normalt, även genom Androids funktion för upprepade samtal.
+63|Tysta perioder
+64|Globala tysta perioder
+65|Ignorera alla tysta perioder
+66|Manuell åsidosättning tills du stänger av den
+67|Redigera
+68|Radera
+69|Inga perioder skapade. Schemaläggning är av som standard.
+70|Lägg till tyst period
+71|Ljud
+72|Telefonens ljudinställningar
+73|Ingen ständig samtalstjänst. Flera aktiva SIM, samtal väntar och dolda nummer stöds inte. Stör ej kan blockera aviseringar.
+74|Återställ regler
+75|Appuppdateringar
+76|Sök automatiskt efter uppdateringar
+77|Söker också i bakgrunden ungefär dagligen, med internet och tillräckligt batteri. Android kan skjuta upp sökningen.
+78|Tillåt aviseringar för att få besked om nya versioner.
+79|Tillåt uppdateringsaviseringar
+80|Android ber dig bekräfta installationen. Lämnar du appen under hämtningen får du en avisering när uppdateringen är klar.
+81|Bara versionsinformation hämtas från GitHub. Kontakter och inställningar stannar på telefonen.
+82|Uppdatera status
+83|Konfigurering
+84|Ge nödvändiga behörigheter
+85|Välj samtalsfiltrering
+86|Samtalsfiltrering behåller telefonappen men ersätter andra filterappar. Kontaktbehörighet krävs för att Android ska skicka samtal från sparade kontakter.
+87|Öppna batteriinställningar
+88|Kontrollera även tillverkarens bakgrundsinställningar vid startfel. Ljudtest i öppen app bevisar inte funktionen med låst skärm.
+89|Lokal testlogg
+90|Högst 60 händelser. Inga telefonnummer eller kontaktnamn sparas här.
+91|Rensa logg
+92|Version %1$s · Lokal lagring · Inget konto eller reklam
+93|Ta bort nödkontakt?
+94|%1$s tas bort från prioriterade samtal.
+95|Radera tyst period?
+96|%1$s tas också bort från kontakternas egna scheman.
+97|Återställ regler?
+98|Alla kontakter aviserar vid första samtalet utan tysta perioder. Kontakter och ljudinställningar behålls.
+99|Tillåt start vid inkommande samtal
+100|Annars kan Android blockera ljud och vibrering när appen är stängd. Godkänn batteriundantaget i systemdialogen.
+101|Bekräfta
+102|Avbryt
+103|Läser in …
+104|Kunde inte spara ringsignalsvalet.
+105|Kontakten finns inte längre.
+106|Ringsignal sparad. Använd ljudtestet för att prova den.
+107|Kunde inte läsa ljudfilen. Välj en annan ringsignal eller en fil på högst 20 MB.
+108|Kunde inte spara vibreringsvalet.
+109|Kunde inte spara ljudstyrkan.
+110|Version %1$s är tillgänglig.
+111|Installerad version %1$s. Sök efter uppdateringar nedan.
+112|Kontrollerar GitHub …
+113|Ingen publicerad uppdatering hittades än.
+114|Du har den senaste versionen (%1$s).
+115|Den nya versionen kräver Android API %1$s eller senare.
+116|Kunde inte kontrollera GitHub. Kontrollera internet och försök igen. Samtalsfunktionen är oberoende av detta.
+117|Hämtning startad. Installationen öppnas när filen har kontrollerats. Android ber dig bekräfta.
+118|Hämtningen kunde inte starta. Försök igen eller öppna GitHub.
+119|Kunde inte öppna systeminställningarna. Tillåt appens bakgrundsaktivitet i batteriinställningarna.
+120|Använd en landskod med två bokstäver, till exempel NO.
+121|Ange ett giltigt telefonnummer, med + och landskod vid behov.
+122|Nödkontakt sparad: %1$s.
+123|Kunde inte spara numret.
+124|Kunde inte hämta ett telefonnummer. Försök igen eller lägg till manuellt.
+125|Kunde inte ta bort kontakten.
+126|Reglerna kunde inte läsas. Återställ dem i Inställningar innan du aktiverar aviseringar.
+127|Spara ett nummer, ge telefonstatusbehörighet och välj samtalsfiltrering. Ett aktivt SIM krävs.
+128|Kunde inte spara inställningen.
+129|Kunde inte spara ändringen. Kontrollera reglerna och försök igen.
+130|Ange ett giltigt telefonnummer.
+131|Kunde inte ändra kontakten. Numret kan redan vara sparat.
+132|Reglerna återställda. Kontakter, ljud och batteriundantag behålls.
+133|Kunde inte återställa reglerna.
+134|Android nekade ljudtestet. Se diagnostik.
+136|Mån
+137|Tis
+138|Ons
+139|Tor
+140|Fre
+141|Lör
+142|Sön
+143|Vid första samtalet
+144|Kräv två samtal
+146|Välj
+148|Redigera nödkontakt
+149|Namn
+150|Telefonnummer
+151|Kontakt aktiv
+152|Samtalsregel
+153|Använd standard (%1$s)
+154|Intervall
+155|Använd standard (%1$s minuter)
+156|Tyst period för den här kontakten
+157|Eget tidsintervall utan extra ljud
+158|Varje dag, bara för den här kontakten.
+159|Från %1$s
+160|Till %1$s
+161|Appens extra ljud och vibrering är av under tiden. Samtalet kommer fortfarande fram i telefonappen.
+162|Samma klockslag betyder tyst hela dygnet.
+163|Perioden slutar nästa morgon.
+164|Ljudet är av från %1$s till %2$s.
+165|Tysta perioder åsidosätts i Inställningar. Stäng av åsidosättningen för att denna period ska gälla.
+166|Andra tysta perioder
+167|Använd globala tysta perioder
+168|Välj gemensamma tysta perioder
+169|Inga andra tysta perioder
+170|Skapa först tysta perioder i Inställningar.
+171| (av)
+172|Inga andra perioder valda.
+173|Spara
+174|Ny tyst period
+175|Redigera tyst period
+176|Namn, till exempel Natt
+177|Aktiv
+178|Från, TT:MM
+179|Till, TT:MM
+180|Veckodagar då perioden börjar
+181|22:00–06:00 slutar nästa morgon. Samma klockslag betyder 24 timmar. Telefonens lokala tidszon används.
+182|Välj minst en dag och giltiga klockslag.
+183|Tyst period
+185|Hämtar uppdatering …
+186|Kontrollerar uppdatering …
+187|Installera %1$s
+188|Hämtningen misslyckades. Försök igen.
+189|Startar hämtning …
+190|Hämta %1$s (%2$s MB)
+191|Sök efter uppdateringar
+192|Källkod och versioner på GitHub
+193|Av
+194|Bara alarm
+195|Alla avbrott blockerade – alarmljud kan vara spärrat
+196|Bara prioritet – kontrollera att alarm tillåts
+197|Okänt – kontrollera systeminställningarna
+198|Samtalsfiltrering: %1$s
+199|Vald
+200|Inte vald
+201|Telefonstatus: %1$s
+202|Tillåten
+203|Saknas
+204|Sparade kontakter: %1$s
+205|Saknas – sådana samtal kan utebli
+206|Aviseringar: %1$s
+208|Ett aktivt – stöds
+209|Inget eller flera aktiva – samtalsljud avstängt
+210|Alarmvolym: %1$s/%2$s
+211|Stör ej: %1$s
+212|Start vid samtal: %1$s
+213|Batteriundantag beviljat
+214|Batteriundantag saknas – Android kan blockera ljud och vibrering
+215|Bekräfta ljudtestet genom att lyssna. Uppspelning betyder inte att ljudet hörs.
+216|Android 17: experimentellt; nya bakgrundsljudregler måste testas på en telefon.
+217|Testa ringsignal och vibrering med ett riktigt samtal efter ändringar.
+219|Dubblett av samma samtal ignorerad.
+220|Samtal: funktionen är av.
+221|Samtal: numret kan inte identifieras.
+222|Samtal: ingen vald nödkontakt.
+223|Nödkontakt: normal ringsignal används.
+224|Nödkontakt: försöker extra ljud.
+225|Nödkontakten är pausad.
+226|Tyst period: ingen extra ringsignal.
+227|Första samtalet registrerat; väntar på ett nytt inom valt intervall.
+228|Upprepningsregel: Android gav ingen unik samtalsidentitet; inget extra ljud.
+229|Ljud avbrutet: roll, telefonstatus eller ett aktivt SIM saknas.
+230|Ljudtjänst: startar med batteriundantag.
+231|Ljudtjänst: batteriundantag saknas; bakgrundsstart kan nekas.
+232|Samtalsbehandling tog för lång tid; ljudtjänsten startade inte.
+233|Android nekade bakgrundsstart (ForegroundServiceStartNotAllowedException). Tillåt start vid samtal.
+234|Android nekade åtkomst under samtalsbehandling (SecurityException). Kontrollera behörigheter.
+235|Android nekade tjänstestart (IllegalStateException). Kontrollera bakgrundsaktivitet.
+236|Samtalsbehandlingen misslyckades före ljudstart. Kontrollera inställningarna och försök igen.
+237|Säkerhetsstopp vid tidsgräns.
+238|Ny ljudbegäran: tidigare uppspelning avslutad.
+239|Ljudtjänsten startad; väntar på bekräftad telefonstatus.
+240|Gammal samtalshändelse eller förlorad roll.
+241|Ljud avbrutet: telefonstatus eller ett aktivt SIM saknas.
+242|Samtal pågår: samtal väntar stöds inte.
+243|Telefonstatus förlorad eller SIM ändrat.
+244|Funktionen avstängd, nytt samtal eller förlorad roll.
+245|Ingen bekräftad ringsignalstatus; inget ljud startat.
+246|Inställningar otillgängliga; ljud avslutat.
+247|Telefonstatusbehörighet återkallad; ljud avslutat.
+248|Telefonövervakning misslyckades; ljud avslutat.
+249|Android nekade förgrundstjänsten. Tillåt start vid samtal.
+250|Ljudtjänsten saknar behörighet (SecurityException). Kontrollera behörigheter.
+251|Ljudtjänsten kunde inte starta eller registrera telefonövervakning.
+252|Ljudtest stoppat eftersom ett samtal pågår.
+253|Normal ringsignal används.
+254|Samtal besvarat, avslutat eller status okänd.
+255|Vibrering startad; bekräfta på telefonen.
+256|Vibrering kunde inte startas; försöker ringsignal ändå.
+257|Vald ringsignal startad på alarmkanalen.
+258|Ringsignalen kunde inte spelas. Vibrering fortsätter om den startade. Kontrollera telefonens ringsignal.
+259|Egen ringsignal misslyckades; försöker telefonens med vald ljudstyrka.
+260|Extra ringsignal
+261|Testar ringsignal och vibrering
+262|Nödkontakt – extra ringsignal
+263|Tryck för att öppna appen och stoppa ljudet.
+264|Appen borttagen från senaste appar; ljud stoppat.
+265|Ny version tillgänglig
+266|Version %1$s finns. Tryck för att hämta.
+267|Uppdateringen är klar att installera
+268|Tryck för att installera version %1$s.
+275|Uppdateringen kontrolleras före installation.
+276|Kunde inte kontrollera hämtningen. Hämta på nytt.
+277|Kunde inte kontrollera uppdateringsfilen. Hämta på nytt.
+279|Söker efter uppdateringar ungefär dagligen.
+280|Telefonens ringsignal
+281|Vald ringsignal
+282|Egen tyst period · %1$s–%2$s
+283|Inga händelser registrerade.
+284|Språk
+285|Välj språk
+286|Använd telefonens språk
+287|Du kan ändra språk senare i Inställningar.

@@ -11,6 +11,7 @@ class EmergencyApplication : Application() {
     val updateCoordinator by lazy { no.nodkontakter.updates.UpdateDownloadCoordinator(this, updateDownloads) }
     override fun onCreate() {
         super.onCreate()
+        no.nodkontakter.language.AppStrings.initialize(this)
         scope.launch(Dispatchers.Default) {
             runCatching { no.nodkontakter.updates.UpdateScheduler.sync(this@EmergencyApplication) }
         }

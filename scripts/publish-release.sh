@@ -18,7 +18,7 @@ fi
 git push origin HEAD:main
 git tag "$tag"
 git push origin "$tag"
-gh release create "$tag" --repo "$repository" --verify-tag --draft --title "Nødkontakter $version" \
+gh release create "$tag" --repo "$repository" --verify-tag --draft --title "Emergency contacts $version" \
     --notes-file RELEASE_NOTES.md "$assets/nodkontakter-$version.apk" "$assets/update.json" "$assets/SHA256SUMS"
 # Readers see the new release only after every required asset has been uploaded.
 gh release edit "$tag" --repo "$repository" --draft=false --latest

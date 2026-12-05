@@ -1,5 +1,8 @@
 package no.nodkontakter.ui
 
+import no.nodkontakter.R
+import no.nodkontakter.language.*
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -13,20 +16,20 @@ internal fun AudioControls(settings: AudioSettings, importing: Boolean, onPickTo
                            onPickFile: () -> Unit, onUsePhone: () -> Unit, onVibration: (Boolean) -> Unit,
                            onVolume: (Int) -> Unit, onTest: () -> Unit) {
     var volume by remember(settings.volumePercent) { mutableFloatStateOf(settings.volumePercent.toFloat()) }
-    Text("Standardringetone", style = MaterialTheme.typography.titleMedium)
-    Text(settings.defaultTone.name)
-    Text("Ingen egen standardringetone betyr at telefonens valgte ringetone brukes. Kontakter uten egen ringetone følger dette valget.", style = MaterialTheme.typography.bodySmall)
-    Button(onClick = onPickTone, enabled = !importing) { Text("Velg ringetone") }
-    OutlinedButton(onClick = onPickFile, enabled = !importing) { Text("Velg lydfil") }
-    if (settings.defaultTone.fileName != null) TextButton(onClick = onUsePhone) { Text("Fjern egen standard – bruk telefonens") }
-    if (importing) { LinearProgressIndicator(Modifier.fillMaxWidth()); Text("Lagrer ringetone …") }
-    ToggleRow("Vibrering", settings.vibration, onVibration, "Gjelder appens ekstra varsling for nødkontakter")
-    Text("Lydstyrke i appen: ${volume.roundToInt()} %", style = MaterialTheme.typography.titleMedium)
+    Text(text(R.string.message_000), style = MaterialTheme.typography.titleMedium)
+    Text(toneName(settings.defaultTone))
+    Text(text(R.string.message_001), style = MaterialTheme.typography.bodySmall)
+    Button(onClick = onPickTone, enabled = !importing) { Text(text(R.string.message_002)) }
+    OutlinedButton(onClick = onPickFile, enabled = !importing) { Text(text(R.string.message_003)) }
+    if (settings.defaultTone.fileName != null) TextButton(onClick = onUsePhone) { Text(text(R.string.message_004)) }
+    if (importing) { LinearProgressIndicator(Modifier.fillMaxWidth()); Text(text(R.string.message_005)) }
+    ToggleRow(text(R.string.message_006), settings.vibration, onVibration, text(R.string.message_007))
+    Text(text(R.string.message_008, volume.roundToInt()), style = MaterialTheme.typography.titleMedium)
     Slider(value = volume, onValueChange = { volume = it }, onValueChangeFinished = { onVolume(volume.roundToInt()) },
         valueRange = 0f..100f, steps = 19)
-    Text("100 % bruker gjeldende alarmvolum; lavere verdi demper bare appens lyd. Appen endrer ikke systemvolumet. Alarmvolum på null gir fortsatt ingen lyd.", style = MaterialTheme.typography.bodySmall)
-    if (settings.volumePercent == 0 && !settings.vibration) Text("Både lyd og vibrering er slått av for appens ekstra varsling.", color = MaterialTheme.colorScheme.error)
-    Button(onClick = onTest, enabled = !importing) { Text("Test lyd og vibrering · 5 sekunder") }
+    Text(text(R.string.message_009), style = MaterialTheme.typography.bodySmall)
+    if (settings.volumePercent == 0 && !settings.vibration) Text(text(R.string.message_010), color = MaterialTheme.colorScheme.error)
+    Button(onClick = onTest, enabled = !importing) { Text(text(R.string.message_011)) }
 }
 
 @Composable
@@ -34,16 +37,16 @@ internal fun ContactToneDialog(contact: EmergencyContact, settings: AudioSetting
                                onPickTone: () -> Unit, onPickFile: () -> Unit,
                                onInherit: () -> Unit, onUsePhone: () -> Unit, onTest: () -> Unit, onDismiss: () -> Unit) {
     val own = settings.contactTones[contact.number]
-    AlertDialog(onDismissRequest = onDismiss, title = { Text("Ringetone for ${contact.name.ifBlank { contact.number }}") },
+    AlertDialog(onDismissRequest = onDismiss, title = { Text(text(R.string.message_012, contact.name.ifBlank { contact.number })) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(if (own == null) "Bruker standard: ${settings.defaultTone.name}" else own.name)
-                Text("Vibrering og lydstyrke følger appens felles lydinnstillinger.", style = MaterialTheme.typography.bodySmall)
-                Button(onClick = onPickTone, enabled = !importing) { Text("Velg egen ringetone") }
-                OutlinedButton(onClick = onPickFile, enabled = !importing) { Text("Velg lydfil") }
-                TextButton(onClick = onInherit) { Text("Bruk appens standardringetone") }
-                TextButton(onClick = onUsePhone) { Text("Bruk telefonens ringetone") }
-                OutlinedButton(onClick = onTest, enabled = !importing) { Text("Test kontaktens lyd") }
+                Text(if (own == null) text(R.string.message_013, toneName(settings.defaultTone)) else toneName(own))
+                Text(text(R.string.message_014), style = MaterialTheme.typography.bodySmall)
+                Button(onClick = onPickTone, enabled = !importing) { Text(text(R.string.message_015)) }
+                OutlinedButton(onClick = onPickFile, enabled = !importing) { Text(text(R.string.message_003)) }
+                TextButton(onClick = onInherit) { Text(text(R.string.message_016)) }
+                TextButton(onClick = onUsePhone) { Text(text(R.string.message_017)) }
+                OutlinedButton(onClick = onTest, enabled = !importing) { Text(text(R.string.message_018)) }
             }
-        }, confirmButton = { TextButton(onClick = onDismiss) { Text("Lukk") } })
+        }, confirmButton = { TextButton(onClick = onDismiss) { Text(text(R.string.message_019)) } })
 }

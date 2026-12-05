@@ -1,0 +1,273 @@
+0|Standardringetone
+1|Uden egen standard bruges telefonens ringetone. Kontakter uden egen ringetone følger dette valg.
+2|Vælg ringetone
+3|Vælg lydfil
+4|Fjern egen standard – brug telefonens
+5|Gemmer ringetone …
+6|Vibration
+7|Gælder appens ekstra varsling for nødkontakter
+8|Lydstyrke i appen: %1$s %
+9|100 % bruger den aktuelle alarmlydstyrke. Lavere værdier dæmper kun appen. Systemlydstyrken ændres ikke; alarmlydstyrke på nul giver stadig ingen lyd.
+10|Både lyd og vibration er slået fra for ekstra varsling.
+11|Test lyd og vibration · 5 sekunder
+12|Ringetone for %1$s
+13|Bruger standard: %1$s
+14|Vibration og lydstyrke følger appens fælles lydindstillinger.
+15|Vælg egen ringetone
+16|Brug appens standardringetone
+17|Brug telefonens ringetone
+18|Test kontaktens lyd
+19|Luk
+20|Installation er ikke tilladt endnu. Tryk på Installer for at prøve igen.
+21|Opdatering
+22|Kunne ikke åbne installationen. Prøv igen eller hent opdateringen på ny.
+24|Kunne ikke åbne ringetonevælgeren. Prøv Vælg lydfil.
+25|Oversigt
+26|Indstillinger
+27|Diagnostik
+28|Vigtige opkald på dine vilkår
+29|Aktiveret – følger reglerne nedenfor
+30|Slå prioriterede opkald til
+31|%1$s aktive af %2$s nødkontakter
+32| · %1$s minutter
+33|Stilleperioder tilsidesættes manuelt
+34|Stilleperiode gælder %1$s kontakt(er) nu
+35|Ingen aktive stilleperioder nu
+36|Reglerne kunne ikke læses. Varsling er sat på pause. Nulstil reglerne i Indstillinger.
+37|✓ Batteriundtagelse givet til indgående opkald
+38|%1$s · %2$s % · Vibration %3$s
+39|til
+40|Stop ekstra lyd nu
+41|Tilladelser og systemstatus
+43|Åbn diagnostik og opsætning
+44|Alle tilføjede numre kan prioriteres. Brug kontakten til at sætte en nødkontakt på pause.
+45|Nødkontakt
+46|Ingen stilleperioder
+47|Ringetone: %1$s
+48|Brug standard
+49|Ringetone og lydtest
+50|Rediger kontakt og regler
+51|Fjern
+52|Ingen nødkontakter endnu. Tilføj den første nedenfor.
+53|Tilføj fra kontakter
+54|Eller indtast telefonnummer
+55|Land for nationale numre (NO = Norge)
+56|Tilføj nummer
+57|Standardregler
+58|Gælder kontakter uden egne regler.
+59|Ring igennem
+60|Interval mellem to opkald
+61|%1$s minutter
+62|Reglen styrer kun ekstra lyd. Telefonappen kan stadig ringe normalt, også gennem Androids funktion for gentagne opkald.
+63|Stilleperioder
+64|Globale stilleperioder
+65|Ignorer alle stilleperioder
+66|Manuel tilsidesættelse indtil du slår den fra
+67|Rediger
+68|Slet
+69|Ingen perioder oprettet. Tidsstyring er som standard slået fra.
+70|Tilføj stilleperiode
+71|Lyd
+72|Telefonens lydindstillinger
+73|Ingen permanent opkaldstjeneste. Flere aktive SIM, ventende opkald og skjulte numre understøttes ikke. Forstyr ikke kan blokere varsling.
+74|Nulstil regler
+75|Appopdateringer
+76|Søg automatisk efter opdateringer
+77|Søger også i baggrunden cirka dagligt med internet og nok batteri. Android kan udsætte søgningen.
+78|Tillad notifikationer for at få besked om nye versioner.
+79|Tillad opdateringsnotifikationer
+80|Android beder dig bekræfte installationen. Forlader du appen under hentning, får du en notifikation, når opdateringen er klar.
+81|Kun versionsoplysninger hentes fra GitHub. Kontakter og indstillinger bliver på telefonen.
+82|Opdater status
+83|Opsætning
+84|Giv nødvendige tilladelser
+85|Vælg opkaldsfiltrering
+86|Opkaldsfiltrering bevarer telefonappen, men erstatter andre filtre. Kontakttilladelse er nødvendig, så Android sender opkald fra gemte kontakter.
+87|Åbn batteriindstillinger
+88|Ved startfejl skal du også kontrollere producentens baggrundsindstillinger. En lydtest i åben app beviser ikke funktionen med låst skærm.
+89|Lokal testlog
+90|Højst 60 hændelser. Ingen telefonnumre eller kontaktnavne gemmes her.
+91|Slet log
+92|Version %1$s · Lokal lagring · Ingen konto eller reklamer
+93|Fjern nødkontakt?
+94|%1$s fjernes fra prioriterede opkald.
+95|Slet stilleperiode?
+96|%1$s fjernes også fra kontakternes egne tidsplaner.
+97|Nulstil regler?
+98|Alle kontakter varsler ved første opkald uden stilleperioder. Kontakter og lydindstillinger bevares.
+99|Tillad start ved indgående opkald
+100|Ellers kan Android blokere lyd og vibration, når appen er lukket. Godkend batteriundtagelsen i systemdialogen.
+101|Bekræft
+102|Annuller
+103|Indlæser …
+104|Kunne ikke gemme ringetonevalget.
+105|Kontakten findes ikke længere.
+106|Ringetone gemt. Brug lydtesten for at prøve den.
+107|Kunne ikke læse lydfilen. Vælg en anden ringetone eller en fil på højst 20 MB.
+108|Kunne ikke gemme vibrationsvalget.
+109|Kunne ikke gemme lydstyrken.
+110|Version %1$s er tilgængelig.
+111|Installeret version %1$s. Søg efter opdateringer nedenfor.
+112|Kontrollerer GitHub …
+113|Ingen offentliggjort opdatering fundet endnu.
+114|Du har den nyeste version (%1$s).
+115|Den nye version kræver Android API %1$s eller nyere.
+116|Kunne ikke kontrollere GitHub. Kontroller internet og prøv igen. Opkaldsfunktionen er uafhængig af dette.
+117|Hentning startet. Installationen åbnes efter kontrol af filen. Android beder dig bekræfte.
+118|Hentningen kunne ikke startes. Prøv igen eller åbn GitHub.
+119|Kunne ikke åbne systemindstillingerne. Tillad appens baggrundsaktivitet i batteriindstillingerne.
+120|Brug en landekode med to bogstaver, f.eks. NO.
+121|Indtast et gyldigt telefonnummer, med + og landekode ved behov.
+122|Nødkontakt gemt: %1$s.
+123|Kunne ikke gemme nummeret.
+124|Kunne ikke hente et telefonnummer. Prøv igen eller tilføj manuelt.
+125|Kunne ikke fjerne kontakten.
+126|Reglerne kunne ikke læses. Nulstil dem i Indstillinger før aktivering.
+127|Gem et nummer, giv adgang til telefonstatus og vælg opkaldsfiltrering. Ét aktivt SIM kræves.
+128|Kunne ikke gemme indstillingen.
+129|Kunne ikke gemme ændringen. Kontroller reglerne og prøv igen.
+130|Indtast et gyldigt telefonnummer.
+131|Kunne ikke ændre kontakten. Nummeret kan allerede være gemt.
+132|Regler nulstillet. Kontakter, lyd og batteriundtagelse bevares.
+133|Kunne ikke nulstille reglerne.
+134|Android afviste lydtesten. Se diagnostik.
+136|Man
+137|Tir
+138|Ons
+139|Tor
+140|Fre
+141|Lør
+142|Søn
+143|Ved første opkald
+144|Kræv to opkald
+146|Vælg
+148|Rediger nødkontakt
+149|Navn
+150|Telefonnummer
+151|Kontakt aktiv
+152|Opkaldsregel
+153|Brug standard (%1$s)
+154|Interval
+155|Brug standard (%1$s minutter)
+156|Stilleperiode for denne kontakt
+157|Eget tidsrum uden ekstra lyd
+158|Hver dag, kun denne nødkontakt.
+159|Fra %1$s
+160|Til %1$s
+161|Appens ekstra lyd og vibration er slået fra i tidsrummet. Opkaldet kommer stadig frem i telefonappen.
+162|Ens klokkeslæt betyder stille hele døgnet.
+163|Tidsrummet varer til næste morgen.
+164|Lyden er slået fra fra %1$s til %2$s.
+165|Stilleperioder tilsidesættes i Indstillinger. Slå tilsidesættelsen fra, så tidsrummet gælder.
+166|Andre stilleperioder
+167|Brug globale stilleperioder
+168|Vælg fælles stilleperioder
+169|Ingen andre stilleperioder
+170|Opret først stilleperioder i Indstillinger.
+171| (fra)
+172|Ingen andre perioder valgt.
+173|Gem
+174|Ny stilleperiode
+175|Rediger stilleperiode
+176|Navn, f.eks. Nat
+177|Aktiv
+178|Fra, TT:MM
+179|Til, TT:MM
+180|Ugedage hvor perioden begynder
+181|22:00–06:00 varer til næste morgen. Ens klokkeslæt betyder 24 timer. Telefonens lokale tidszone bruges.
+182|Vælg mindst én dag og gyldige klokkeslæt.
+183|Stilleperiode
+185|Henter opdatering …
+186|Kontrollerer opdatering …
+187|Installer %1$s
+188|Hentning mislykkedes. Prøv igen.
+189|Starter hentning …
+190|Hent %1$s (%2$s MB)
+191|Søg efter opdateringer
+192|Kildekode og versioner på GitHub
+193|Fra
+194|Kun alarmer
+195|Alle afbrydelser blokeret – alarmlyd kan være spærret
+196|Kun prioritet – kontroller at alarmer tillades
+197|Ukendt – kontroller systemindstillingerne
+198|Opkaldsfiltrering: %1$s
+199|Valgt
+200|Ikke valgt
+201|Telefonstatus: %1$s
+202|Tilladt
+203|Mangler
+204|Gemte kontakter: %1$s
+205|Mangler – sådanne opkald kan udeblive
+206|Notifikationer: %1$s
+208|Ét aktivt – understøttet
+209|Ingen eller flere aktive – opkaldslyd deaktiveret
+210|Alarmlydstyrke: %1$s/%2$s
+211|Forstyr ikke: %1$s
+212|Start ved opkald: %1$s
+213|Batteriundtagelse givet
+214|Batteriundtagelse mangler – Android kan blokere lyd og vibration
+215|Bekræft lydtesten ved at lytte. Afspilning betyder ikke, at lyden kan høres.
+216|Android 17: eksperimentel; nye baggrundslydregler skal testes på en telefon.
+217|Test ringetone og vibration med et rigtigt opkald efter ændringer.
+219|Dublet af samme opkald ignoreret.
+220|Opkald: funktionen er slået fra.
+221|Opkald: nummeret kan ikke identificeres.
+222|Opkald: ingen valgt nødkontakt.
+223|Nødkontakt: normal ringetone bruges.
+224|Nødkontakt: forsøger ekstra lyd.
+225|Nødkontakten er sat på pause.
+226|Stilleperiode: ingen ekstra ringetone.
+227|Første opkald registreret; venter på et nyt inden for valgt interval.
+228|Gentagelsesregel: Android gav ingen entydig opkaldsidentitet; ingen ekstra lyd.
+229|Lyd afbrudt: rolle, telefonstatus eller ét aktivt SIM mangler.
+230|Lydtjeneste: starter med batteriundtagelse.
+231|Lydtjeneste: batteriundtagelse mangler; baggrundsstart kan afvises.
+232|Opkaldsbehandling tog for lang tid; lydtjenesten startede ikke.
+233|Android afviste baggrundsstart (ForegroundServiceStartNotAllowedException). Tillad start ved opkald.
+234|Android afviste adgang ved opkald (SecurityException). Kontroller tilladelser.
+235|Android afviste tjenestestart (IllegalStateException). Kontroller baggrundsaktivitet.
+236|Opkaldsbehandling fejlede før lydstart. Kontroller opsætning og prøv igen.
+237|Sikkerhedsstop ved tidsgrænse.
+238|Ny lydanmodning: tidligere afspilning afsluttet.
+239|Lydtjenesten startet; venter på bekræftet telefonstatus.
+240|Forældet opkaldshændelse eller mistet rolle.
+241|Lyd afbrudt: telefonstatus eller ét aktivt SIM mangler.
+242|Samtale i gang: ventende opkald understøttes ikke.
+243|Mistet telefonstatus eller ændret SIM.
+244|Funktionen slået fra, nyt opkald eller mistet rolle.
+245|Ingen bekræftet ringestatus; ingen lyd startet.
+246|Indstillinger utilgængelige; lyd afsluttet.
+247|Adgang til telefonstatus trukket tilbage; lyd afsluttet.
+248|Telefonovervågning fejlede; lyd afsluttet.
+249|Android afviste forgrundstjenesten. Tillad start ved opkald.
+250|Lydtjenesten mangler tilladelse (SecurityException). Kontroller tilladelser.
+251|Lydtjenesten kunne ikke starte eller registrere telefonovervågning.
+252|Lydtest stoppet på grund af igangværende samtale.
+253|Normal ringetone bruges.
+254|Opkald besvaret, afsluttet eller status ukendt.
+255|Vibration startet; bekræft på telefonen.
+256|Vibration kunne ikke starte; forsøger ringetone alligevel.
+257|Valgt ringetone startet på alarmkanalen.
+258|Ringetonen kunne ikke afspilles. Vibration fortsætter, hvis den startede. Kontroller telefonens ringetone.
+259|Egen ringetone fejlede; forsøger telefonens med valgt lydstyrke.
+260|Ekstra ringetone
+261|Tester ringetone og vibration
+262|Nødkontakt – ekstra ringetone
+263|Tryk for at åbne appen og stoppe lyden.
+264|App fjernet fra seneste apps; lyd stoppet.
+265|Ny version tilgængelig
+266|Version %1$s er tilgængelig. Tryk for at hente.
+267|Opdateringen er klar til installation
+268|Tryk for at installere version %1$s.
+275|Opdateringen kontrolleres før installation.
+276|Kunne ikke kontrollere hentningen. Hent på ny.
+277|Kunne ikke kontrollere opdateringsfilen. Hent på ny.
+279|Søger efter opdateringer cirka dagligt.
+280|Telefonens ringetone
+281|Valgt ringetone
+282|Egen stilleperiode · %1$s–%2$s
+283|Ingen hændelser registreret.
+284|Sprog
+285|Vælg sprog
+286|Brug telefonens sprog
+287|Du kan ændre sprog senere i Indstillinger.

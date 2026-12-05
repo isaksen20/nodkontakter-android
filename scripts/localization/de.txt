@@ -1,0 +1,273 @@
+0|Standardklingelton
+1|Ohne eigenen Standard wird der Klingelton des Telefons verwendet. Kontakte ohne eigenen Klingelton folgen dieser Auswahl.
+2|Klingelton wählen
+3|Audiodatei wählen
+4|Eigenen Standard entfernen – Telefonklingelton verwenden
+5|Klingelton wird gespeichert …
+6|Vibration
+7|Gilt für die zusätzlichen Benachrichtigungen für Notfallkontakte
+8|App-Lautstärke: %1$s %
+9|100 % entspricht der aktuellen Alarmlautstärke. Niedrigere Werte dämpfen nur die App. Die Systemlautstärke bleibt unverändert. Bei Alarmvolumen null bleibt der Ton aus.
+10|Ton und Vibration für zusätzliche Benachrichtigungen sind ausgeschaltet.
+11|Ton und Vibration testen · 5 Sekunden
+12|Klingelton für %1$s
+13|Standard wird verwendet: %1$s
+14|Vibration und Lautstärke folgen den gemeinsamen Audioeinstellungen.
+15|Eigenen Klingelton wählen
+16|Standardklingelton der App verwenden
+17|Telefonklingelton verwenden
+18|Ton des Kontakts testen
+19|Schließen
+20|Die Installation ist noch nicht erlaubt. Tippe zum erneuten Versuch auf Installieren.
+21|Update
+22|Installation konnte nicht geöffnet werden. Versuche es erneut oder lade das Update nochmals herunter.
+24|Klingeltonauswahl konnte nicht geöffnet werden. Versuche Audiodatei wählen.
+25|Übersicht
+26|Einstellungen
+27|Diagnose
+28|Wichtige Anrufe nach deinen Regeln
+29|Aktiviert – folgt den Regeln unten
+30|Für bevorzugte Anrufe aktivieren
+31|%1$s von %2$s Notfallkontakten aktiv
+32| · %1$s Minuten
+33|Ruhezeiten werden manuell übergangen
+34|Ruhezeit gilt gerade für %1$s Kontakt(e)
+35|Derzeit keine Ruhezeit aktiv
+36|Regeln konnten nicht gelesen werden. Zusätzliche Benachrichtigungen sind pausiert. Regeln in den Einstellungen zurücksetzen.
+37|✓ Akku-Ausnahme für eingehende Anrufe erteilt
+38|%1$s · %2$s % · Vibration %3$s
+39|ein
+40|Zusätzlichen Ton jetzt stoppen
+41|Berechtigungen und Systemstatus
+43|Diagnose und Einrichtung öffnen
+44|Alle hinzugefügten Nummern können bevorzugt werden. Mit dem Schalter lässt sich ein Kontakt pausieren.
+45|Notfallkontakt
+46|Keine Ruhezeiten
+47|Klingelton: %1$s
+48|Standard verwenden
+49|Klingelton und Tontest
+50|Kontakt und Regeln bearbeiten
+51|Entfernen
+52|Noch keine Notfallkontakte. Füge unten den ersten hinzu.
+53|Aus Kontakten hinzufügen
+54|Oder Telefonnummer eingeben
+55|Land für nationale Nummern (NO = Norwegen)
+56|Nummer hinzufügen
+57|Standardregeln
+58|Gilt für Kontakte ohne eigene Regeln.
+59|Durchklingeln
+60|Abstand zwischen zwei Anrufen
+61|%1$s Minuten
+62|Diese Regel steuert nur den zusätzlichen Ton. Die Telefon-App kann weiterhin normal klingeln, auch durch Androids Funktion für wiederholte Anrufe.
+63|Ruhezeiten
+64|Globale Ruhezeiten
+65|Alle Ruhezeiten ignorieren
+66|Manuelle Übersteuerung bis zum Ausschalten
+67|Bearbeiten
+68|Löschen
+69|Keine Zeiträume erstellt. Zeitsteuerung ist standardmäßig aus.
+70|Ruhezeit hinzufügen
+71|Ton
+72|Toneinstellungen des Telefons
+73|Kein dauerhafter Anrufdienst. Mehrere aktive SIMs, Anklopfen und anonyme Nummern werden nicht unterstützt. Nicht stören kann Benachrichtigungen blockieren.
+74|Regeln zurücksetzen
+75|App-Updates
+76|Automatisch nach Updates suchen
+77|Prüft auch im Hintergrund ungefähr täglich bei Internet und ausreichendem Akku. Android kann die Prüfung verzögern.
+78|Benachrichtigungen erlauben, um neue Versionen zu sehen.
+79|Update-Benachrichtigungen erlauben
+80|Android fragt nach der Installationsbestätigung. Verlässt du die App beim Download, erhältst du eine Benachrichtigung, sobald das Update bereit ist.
+81|Von GitHub werden nur Versionsdaten abgerufen. Kontakte und Einstellungen bleiben auf dem Telefon.
+82|Status aktualisieren
+83|Einrichtung
+84|Erforderliche Berechtigungen erteilen
+85|Anruffilter wählen
+86|Die Anruffilterung behält die Telefon-App bei, ersetzt aber andere Filter-Apps. Die Kontaktberechtigung ist für Anrufe gespeicherter Kontakte erforderlich.
+87|Akkueinstellungen öffnen
+88|Bei Startproblemen auch die Hintergrundeinstellungen des Herstellers prüfen. Ein Tontest in der App bestätigt keine Funktion bei gesperrtem Bildschirm.
+89|Lokales Testprotokoll
+90|Bis zu 60 Ereignisse. Keine Telefonnummern oder Kontaktnamen werden hier gespeichert.
+91|Protokoll löschen
+92|Version %1$s · Lokale Speicherung · Kein Konto oder Werbung
+93|Notfallkontakt entfernen?
+94|%1$s wird aus den bevorzugten Anrufen entfernt.
+95|Ruhezeit löschen?
+96|%1$s wird auch aus den Zeitplänen der Kontakte entfernt.
+97|Regeln zurücksetzen?
+98|Alle Kontakte melden sich beim ersten Anruf ohne Ruhezeiten. Kontakte und Audioeinstellungen bleiben erhalten.
+99|Start bei eingehenden Anrufen erlauben
+100|Sonst kann Android Ton und Vibration bei geschlossener App blockieren. Bestätige die Akku-Ausnahme im Systemdialog.
+101|Bestätigen
+102|Abbrechen
+103|Wird geladen …
+104|Klingeltonauswahl konnte nicht gespeichert werden.
+105|Der Kontakt existiert nicht mehr.
+106|Klingelton gespeichert. Probiere ihn mit dem Tontest aus.
+107|Audiodatei konnte nicht gelesen werden. Wähle einen anderen Ton oder eine Datei bis 20 MB.
+108|Vibrationseinstellung konnte nicht gespeichert werden.
+109|Lautstärke konnte nicht gespeichert werden.
+110|Version %1$s ist verfügbar.
+111|Installierte Version %1$s. Unten kannst du nach Updates suchen.
+112|GitHub wird geprüft …
+113|Noch kein veröffentlichtes Update gefunden.
+114|Du hast die neueste Version (%1$s).
+115|Die neue Version erfordert Android API %1$s oder neuer.
+116|GitHub konnte nicht geprüft werden. Verbindung prüfen und erneut versuchen. Die Anruffunktion ist davon unabhängig.
+117|Download gestartet. Nach der Dateiprüfung öffnet sich die Installation. Android fragt nach deiner Bestätigung.
+118|Download konnte nicht gestartet werden. Erneut versuchen oder GitHub öffnen.
+119|Systemeinstellungen konnten nicht geöffnet werden. Erlaube Hintergrundaktivität für diese App in den Akkueinstellungen.
+120|Verwende einen zweistelligen Ländercode, z. B. NO.
+121|Gib eine gültige Telefonnummer ein, bei Bedarf mit + und Ländervorwahl.
+122|Notfallkontakt gespeichert: %1$s.
+123|Nummer konnte nicht gespeichert werden.
+124|Keine Telefonnummer gefunden. Erneut versuchen oder manuell hinzufügen.
+125|Kontakt konnte nicht entfernt werden.
+126|Regeln konnten nicht gelesen werden. Vor dem Aktivieren in den Einstellungen zurücksetzen.
+127|Speichere eine Nummer, erteile Telefonstatuszugriff und wähle Anruffilterung. Eine aktive SIM ist erforderlich.
+128|Einstellung konnte nicht gespeichert werden.
+129|Änderung konnte nicht gespeichert werden. Regeln prüfen und erneut versuchen.
+130|Gib eine gültige Telefonnummer ein.
+131|Kontakt konnte nicht geändert werden. Die Nummer ist möglicherweise bereits gespeichert.
+132|Regeln zurückgesetzt. Kontakte, Ton und Akku-Ausnahme bleiben erhalten.
+133|Regeln konnten nicht zurückgesetzt werden.
+134|Android hat den Tontest abgelehnt. Siehe Diagnose.
+136|Mo
+137|Di
+138|Mi
+139|Do
+140|Fr
+141|Sa
+142|So
+143|Beim ersten Anruf
+144|Zwei Anrufe erforderlich
+146|Wählen
+148|Notfallkontakt bearbeiten
+149|Name
+150|Telefonnummer
+151|Kontakt aktiv
+152|Anrufregel
+153|Standard verwenden (%1$s)
+154|Intervall
+155|Standard verwenden (%1$s Minuten)
+156|Ruhezeit für diesen Kontakt
+157|Eigener Zeitraum ohne zusätzlichen Ton
+158|Jeden Tag, nur für diesen Kontakt.
+159|Von %1$s
+160|Bis %1$s
+161|Der zusätzliche Ton und die Vibration der App sind in diesem Zeitraum aus. Der Anruf kommt weiterhin in der Telefon-App an.
+162|Gleiche Uhrzeiten bedeuten ganztägige Ruhe.
+163|Dieser Zeitraum endet am nächsten Morgen.
+164|Ton ist von %1$s bis %2$s aus.
+165|Ruhezeiten werden in den Einstellungen übergangen. Deaktiviere die Übersteuerung, damit dieser Zeitraum gilt.
+166|Weitere Ruhezeiten
+167|Globale Ruhezeiten verwenden
+168|Gemeinsame Ruhezeiten wählen
+169|Keine weiteren Ruhezeiten
+170|Erstelle zuerst Ruhezeiten in den Einstellungen.
+171| (aus)
+172|Keine weiteren Zeiträume gewählt.
+173|Speichern
+174|Neue Ruhezeit
+175|Ruhezeit bearbeiten
+176|Name, z. B. Nacht
+177|Aktiv
+178|Von, HH:MM
+179|Bis, HH:MM
+180|Wochentage, an denen der Zeitraum beginnt
+181|22:00–06:00 endet am nächsten Morgen. Gleiche Zeiten bedeuten 24 Stunden. Es gilt die lokale Zeitzone des Telefons.
+182|Wähle mindestens einen Tag und gültige Uhrzeiten.
+183|Ruhezeit
+185|Update wird heruntergeladen …
+186|Update wird geprüft …
+187|%1$s installieren
+188|Download fehlgeschlagen. Erneut versuchen.
+189|Download startet …
+190|%1$s herunterladen (%2$s MB)
+191|Nach Updates suchen
+192|Quellcode und Versionen auf GitHub
+193|Aus
+194|Nur Alarme
+195|Alle Unterbrechungen blockiert – Alarmton kann gesperrt sein
+196|Nur Priorität – prüfe, ob Alarme erlaubt sind
+197|Unbekannt – Systemeinstellungen prüfen
+198|Anruffilterung: %1$s
+199|Gewählt
+200|Nicht gewählt
+201|Telefonstatus: %1$s
+202|Erlaubt
+203|Fehlt
+204|Gespeicherte Kontakte: %1$s
+205|Fehlt – solche Anrufe können ausbleiben
+206|Benachrichtigungen: %1$s
+208|Eine aktiv – unterstützt
+209|Keine oder mehrere aktiv – Anrufton deaktiviert
+210|Alarmlautstärke: %1$s/%2$s
+211|Nicht stören: %1$s
+212|Start bei Anrufen: %1$s
+213|Akku-Ausnahme erteilt
+214|Akku-Ausnahme fehlt – Android kann Ton und Vibration blockieren
+215|Den Tontest durch Hören bestätigen. Wiedergabe bedeutet nicht, dass der Ton hörbar ist.
+216|Android 17: experimentell; neue Hintergrundtonregeln müssen auf Geräten getestet werden.
+217|Nach Änderungen Klingelton und Vibration mit einem echten Anruf testen.
+219|Doppeltes Anrufereignis ignoriert.
+220|Anruf: Funktion ausgeschaltet.
+221|Anruf: Nummer nicht identifizierbar.
+222|Anruf: kein gewählter Notfallkontakt.
+223|Notfallkontakt: normaler Klingelton wird verwendet.
+224|Notfallkontakt: zusätzlicher Ton wird versucht.
+225|Notfallkontakt ist pausiert.
+226|Ruhezeit: kein zusätzlicher Klingelton.
+227|Erster Anruf erfasst; wartet auf weiteren Anruf im gewählten Intervall.
+228|Wiederholungsregel: Android lieferte keine eindeutige Anrufkennung; kein zusätzlicher Ton.
+229|Ton abgebrochen: Rolle, Telefonstatus oder einzelne aktive SIM fehlt.
+230|Tondienst: startet mit Akku-Ausnahme.
+231|Tondienst: keine Akku-Ausnahme; Hintergrundstart kann abgelehnt werden.
+232|Anrufverarbeitung hat zu lange gedauert; Tondienst nicht gestartet.
+233|Android lehnte den Hintergrundstart ab (ForegroundServiceStartNotAllowedException). Start bei Anrufen erlauben.
+234|Android verweigerte Zugriff bei der Anrufverarbeitung (SecurityException). Berechtigungen prüfen.
+235|Android lehnte den Dienststart ab (IllegalStateException). Hintergrundaktivität prüfen.
+236|Anrufverarbeitung vor Tonstart fehlgeschlagen. Einrichtung prüfen und erneut versuchen.
+237|Sicherheitsstopp nach Zeitlimit.
+238|Neue Tonanfrage: vorherige Wiedergabe beendet.
+239|Tondienst gestartet; wartet auf bestätigten Telefonstatus.
+240|Veraltetes Anrufereignis oder Filterrolle verloren.
+241|Ton abgebrochen: Telefonstatus oder einzelne aktive SIM fehlt.
+242|Gespräch läuft: Anklopfen wird nicht unterstützt.
+243|Telefonstatus verloren oder SIM geändert.
+244|Funktion ausgeschaltet, neuer Anruf oder Filterrolle verloren.
+245|Kein bestätigter Klingelstatus; kein Ton gestartet.
+246|Einstellungen nicht verfügbar; Ton beendet.
+247|Telefonstatusberechtigung entzogen; Ton beendet.
+248|Telefonüberwachung fehlgeschlagen; Ton beendet.
+249|Android lehnte den Vordergrunddienst ab. Start bei Anrufen erlauben.
+250|Tondienst hat keine erforderliche Berechtigung (SecurityException). Berechtigungen prüfen.
+251|Start oder Registrierung der Telefonüberwachung fehlgeschlagen.
+252|Tontest wegen laufendem Gespräch beendet.
+253|Normaler Klingelton wird verwendet.
+254|Anruf angenommen, beendet oder Status unbekannt.
+255|Vibration gestartet; am Telefon bestätigen.
+256|Vibration nicht gestartet; Klingelton wird trotzdem versucht.
+257|Gewählter Klingelton im Alarmkanal gestartet.
+258|Klingelton konnte nicht abgespielt werden. Gestartete Vibration läuft weiter. Klingeltoneinstellung prüfen.
+259|Eigener Klingelton fehlgeschlagen; Telefonklingelton mit gewählter Lautstärke wird versucht.
+260|Zusätzlicher Klingelton
+261|Klingelton und Vibration werden getestet
+262|Notfallkontakt – zusätzlicher Klingelton
+263|Tippen, um die App zu öffnen und den Ton zu stoppen.
+264|App aus der Übersicht entfernt; Ton beendet.
+265|Neue Version verfügbar
+266|Version %1$s ist verfügbar. Zum Herunterladen tippen.
+267|Update bereit zur Installation
+268|Tippen, um Version %1$s zu installieren.
+275|Das Update wird vor der Installation geprüft.
+276|Download konnte nicht geprüft werden. Erneut herunterladen.
+277|Updatedatei konnte nicht geprüft werden. Erneut herunterladen.
+279|Sucht ungefähr täglich nach Updates.
+280|Telefonklingelton
+281|Gewählter Klingelton
+282|Eigene Ruhezeit · %1$s–%2$s
+283|Keine Ereignisse erfasst.
+284|Sprache
+285|Sprache wählen
+286|Telefonsprache verwenden
+287|Du kannst die Sprache später in den Einstellungen ändern.

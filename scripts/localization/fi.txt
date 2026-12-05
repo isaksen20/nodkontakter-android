@@ -1,0 +1,273 @@
+0|Oletussoittoääni
+1|Ilman omaa oletusääntä käytetään puhelimen soittoääntä. Yhteystiedot ilman omaa ääntä noudattavat tätä valintaa.
+2|Valitse soittoääni
+3|Valitse äänitiedosto
+4|Poista oma oletusääni – käytä puhelimen ääntä
+5|Tallennetaan soittoääntä …
+6|Värinä
+7|Koskee hätäyhteystietojen lisähälytyksiä
+8|Sovelluksen äänenvoimakkuus: %1$s %
+9|100 % käyttää nykyistä hälytysäänen voimakkuutta. Pienempi arvo vaimentaa vain sovellusta. Järjestelmän äänenvoimakkuus ei muutu. Nollatasolla ääntä ei kuulu.
+10|Lisähälytysten ääni ja värinä on poistettu käytöstä.
+11|Testaa ääni ja värinä · 5 sekuntia
+12|Soittoääni: %1$s
+13|Käytetään oletusta: %1$s
+14|Värinä ja äänenvoimakkuus noudattavat sovelluksen yhteisiä ääniasetuksia.
+15|Valitse oma soittoääni
+16|Käytä sovelluksen oletussoittoääntä
+17|Käytä puhelimen soittoääntä
+18|Testaa yhteystiedon ääni
+19|Sulje
+20|Asennus ei ole vielä sallittu. Yritä uudelleen napauttamalla Asenna.
+21|Päivitys
+22|Asennusta ei voitu avata. Yritä uudelleen tai lataa päivitys uudestaan.
+24|Soittoäänivalitsinta ei voitu avata. Kokeile äänitiedoston valintaa.
+25|Yleiskatsaus
+26|Asetukset
+27|Diagnostiikka
+28|Tärkeät puhelut omilla ehdoillasi
+29|Käytössä – noudattaa alla olevia sääntöjä
+30|Ota tärkeät puhelut käyttöön
+31|%1$s / %2$s hätäyhteystietoa aktiivisena
+32| · %1$s minuuttia
+33|Hiljaiset ajat ohitetaan käsin
+34|Hiljainen aika koskee nyt %1$s yhteystietoa
+35|Ei aktiivisia hiljaisia aikoja
+36|Sääntöjä ei voitu lukea. Hälytykset on keskeytetty. Voit palauttaa säännöt asetuksissa.
+37|✓ Akkuoptimoinnin poikkeus myönnetty puheluille
+38|%1$s · %2$s % · Värinä %3$s
+39|päällä
+40|Pysäytä lisä-ääni nyt
+41|Käyttöoikeudet ja järjestelmän tila
+43|Avaa diagnostiikka ja käyttöönotto
+44|Kaikki lisätyt numerot voidaan priorisoida. Keskeytä yhteystiedon hälytykset kytkimellä.
+45|Hätäyhteystieto
+46|Ei hiljaisia aikoja
+47|Soittoääni: %1$s
+48|Käytä oletusta
+49|Soittoääni ja äänitesti
+50|Muokkaa yhteystietoa ja sääntöjä
+51|Poista
+52|Ei vielä hätäyhteystietoja. Lisää ensimmäinen alta.
+53|Lisää yhteystiedoista
+54|Tai kirjoita puhelinnumero
+55|Kansallisten numeroiden maa (NO = Norja)
+56|Lisää numero
+57|Oletussäännöt
+58|Koskee yhteystietoja, joilla ei ole omia sääntöjä.
+59|Anna soida
+60|Kahden puhelun aikaväli
+61|%1$s minuuttia
+62|Sääntö koskee vain lisä-ääntä. Puhelinsovellus voi yhä soida normaalisti, myös Androidin toistuvien puhelujen toiminnon vuoksi.
+63|Hiljaiset ajat
+64|Yleiset hiljaiset ajat
+65|Ohita kaikki hiljaiset ajat
+66|Ohitus on voimassa, kunnes poistat sen käytöstä
+67|Muokkaa
+68|Poista
+69|Jaksoja ei ole luotu. Ajoitus on oletuksena pois käytöstä.
+70|Lisää hiljainen jakso
+71|Ääni
+72|Puhelimen ääniasetukset
+73|Ei jatkuvaa puhelupalvelua. Useita aktiivisia SIM-kortteja, koputusta ja salaisia numeroita ei tueta. Älä häiritse voi estää hälytykset.
+74|Palauta säännöt
+75|Sovelluspäivitykset
+76|Tarkista päivitykset automaattisesti
+77|Tarkistaa myös taustalla noin kerran päivässä, kun verkkoyhteys ja akku riittävät. Android voi viivästyttää tarkistusta.
+78|Salli ilmoitukset, jotta saat tiedon uusista versioista.
+79|Salli päivitysilmoitukset
+80|Android pyytää vahvistamaan asennuksen. Jos poistut latauksen aikana, saat ilmoituksen päivityksen valmistuttua.
+81|GitHubista haetaan vain versiotiedot. Yhteystiedot ja asetukset pysyvät puhelimessa.
+82|Päivitä tila
+83|Käyttöönotto
+84|Myönnä tarvittavat oikeudet
+85|Valitse puhelusuodatus
+86|Suodatus säilyttää puhelinsovelluksen, mutta korvaa muun suodatussovelluksen. Yhteystietolupa tarvitaan, jotta Android välittää tallennettujen yhteystietojen puhelut.
+87|Avaa akkuasetukset
+88|Jos käynnistys epäonnistuu, tarkista myös valmistajan tausta-asetukset. Avoimen sovelluksen äänitesti ei osoita toimintaa lukitulla näytöllä.
+89|Paikallinen testiloki
+90|Enintään 60 tapahtumaa. Puhelinnumeroita tai yhteystietojen nimiä ei tallenneta tähän.
+91|Tyhjennä loki
+92|Versio %1$s · Paikallinen tallennus · Ei tiliä tai mainoksia
+93|Poistetaanko hätäyhteystieto?
+94|%1$s poistetaan tärkeistä puheluista.
+95|Poistetaanko hiljainen jakso?
+96|%1$s poistetaan myös yhteystietojen omista aikatauluista.
+97|Palautetaanko säännöt?
+98|Kaikki yhteystiedot hälyttävät ensimmäisellä puhelulla ilman hiljaisia aikoja. Yhteystiedot ja ääniasetukset säilyvät.
+99|Salli käynnistys saapuvan puhelun yhteydessä
+100|Muuten Android voi estää äänen ja värinän sovelluksen ollessa suljettuna. Hyväksy akkuoptimoinnin poikkeus järjestelmän ikkunassa.
+101|Vahvista
+102|Peruuta
+103|Ladataan …
+104|Soittoäänivalintaa ei voitu tallentaa.
+105|Yhteystietoa ei enää ole.
+106|Soittoääni tallennettu puhelimeen. Kokeile sitä äänitestillä.
+107|Äänitiedostoa ei voitu lukea. Valitse toinen ääni tai enintään 20 Mt:n tiedosto.
+108|Värinäasetusta ei voitu tallentaa.
+109|Äänenvoimakkuutta ei voitu tallentaa.
+110|Versio %1$s on saatavilla.
+111|Asennettu versio %1$s. Voit tarkistaa päivitykset alta.
+112|Tarkistetaan GitHub …
+113|Julkaistua päivitystä ei vielä löytynyt.
+114|Sinulla on uusin versio (%1$s).
+115|Uusi versio vaatii Android API -version %1$s tai uudemman.
+116|GitHubia ei voitu tarkistaa. Tarkista yhteys ja yritä uudelleen. Puhelutoiminnot toimivat tästä riippumatta.
+117|Lataus alkoi. Asennus avautuu tiedoston tarkistuksen jälkeen. Android pyytää vahvistuksen.
+118|Latausta ei voitu aloittaa. Yritä uudelleen tai avaa GitHub.
+119|Järjestelmän asetuksia ei voitu avata. Salli sovelluksen taustatoiminta akkuasetuksissa.
+120|Käytä kaksikirjaimista maakoodia, kuten NO.
+121|Anna kelvollinen numero, tarvittaessa + ja maatunnus.
+122|Hätäyhteystieto tallennettu: %1$s.
+123|Numeroa ei voitu tallentaa.
+124|Numeroa ei voitu hakea. Yritä uudelleen tai lisää käsin.
+125|Yhteystietoa ei voitu poistaa.
+126|Sääntöjä ei voitu lukea. Palauta ne asetuksissa ennen hälytysten käyttöönottoa.
+127|Tallenna numero, myönnä puhelimen tilan lupa ja valitse puhelusuodatus. Yksi aktiivinen SIM vaaditaan.
+128|Asetusta ei voitu tallentaa.
+129|Muutosta ei voitu tallentaa. Tarkista säännöt ja yritä uudelleen.
+130|Anna kelvollinen puhelinnumero.
+131|Yhteystietoa ei voitu muokata. Numero voi olla jo tallennettu.
+132|Säännöt palautettu. Yhteystiedot, äänet ja akkupoikkeus säilyvät.
+133|Sääntöjä ei voitu palauttaa.
+134|Android esti äänitestin. Katso diagnostiikka.
+136|Ma
+137|Ti
+138|Ke
+139|To
+140|Pe
+141|La
+142|Su
+143|Ensimmäisellä puhelulla
+144|Vaadi kaksi puhelua
+146|Valitse
+148|Muokkaa hätäyhteystietoa
+149|Nimi
+150|Puhelinnumero
+151|Yhteystieto aktiivinen
+152|Puhelusääntö
+153|Käytä oletusta (%1$s)
+154|Aikaväli
+155|Käytä oletusta (%1$s minuuttia)
+156|Tämän yhteystiedon hiljainen aika
+157|Oma aikaväli ilman lisä-ääntä
+158|Joka päivä, vain tälle yhteystiedolle.
+159|Alkaen %1$s
+160|Päättyen %1$s
+161|Sovelluksen lisä-ääni ja värinä ovat pois käytöstä tänä aikana. Puhelu saapuu yhä puhelinsovellukseen.
+162|Samat kellonajat tarkoittavat hiljaisuutta koko päivän.
+163|Jakso päättyy seuraavana aamuna.
+164|Ääni on pois käytöstä %1$s–%2$s.
+165|Hiljaiset ajat ohitetaan asetuksissa. Poista ohitus käytöstä, jotta tämä jakso vaikuttaa.
+166|Muut hiljaiset ajat
+167|Käytä yleisiä hiljaisia aikoja
+168|Valitse yhteisiä hiljaisia jaksoja
+169|Ei muita hiljaisia aikoja
+170|Luo hiljaiset jaksot ensin asetuksissa.
+171| (pois)
+172|Muita jaksoja ei ole valittu.
+173|Tallenna
+174|Uusi hiljainen jakso
+175|Muokkaa hiljaista jaksoa
+176|Nimi, esimerkiksi Yö
+177|Käytössä
+178|Alkaa, TT:MM
+179|Päättyy, TT:MM
+180|Viikonpäivät, jolloin jakso alkaa
+181|22:00–06:00 jatkuu seuraavaan aamuun. Samat kellonajat tarkoittavat 24 tuntia. Käytetään puhelimen paikallista aikavyöhykettä.
+182|Valitse vähintään yksi päivä ja kelvolliset kellonajat.
+183|Hiljainen jakso
+185|Ladataan päivitystä …
+186|Tarkistetaan päivitystä …
+187|Asenna %1$s
+188|Lataus epäonnistui. Yritä uudelleen.
+189|Aloitetaan latausta …
+190|Lataa %1$s (%2$s Mt)
+191|Tarkista päivitykset
+192|Lähdekoodi ja julkaisut GitHubissa
+193|Pois
+194|Vain hälytykset
+195|Kaikki keskeytykset estetty – hälytysääni voidaan estää
+196|Vain tärkeät – tarkista, että hälytykset sallitaan
+197|Tuntematon – tarkista järjestelmäasetukset
+198|Puhelusuodatus: %1$s
+199|Valittu
+200|Ei valittu
+201|Puhelimen tila: %1$s
+202|Sallittu
+203|Puuttuu
+204|Tallennetut yhteystiedot: %1$s
+205|Puuttuu – nämä puhelut voivat jäädä välittämättä
+206|Ilmoitukset: %1$s
+208|Yksi aktiivinen – tuettu
+209|Ei aktiivista tai useita – puheluhälytykset pois
+210|Hälytysäänen voimakkuus: %1$s/%2$s
+211|Älä häiritse: %1$s
+212|Käynnistys saapuvilla puheluilla: %1$s
+213|Akkuoptimoinnin poikkeus myönnetty
+214|Akkupoikkeus puuttuu – Android voi estää äänen ja värinän
+215|Vahvista testi kuuntelemalla. Toisto ei takaa, että ääni kuuluu.
+216|Android 17: kokeellinen; uudet taustaäänisäännöt vaativat laitetestausta.
+217|Testaa soittoääni ja värinä oikealla puhelulla muutosten jälkeen.
+219|Saman puhelun kaksoistapahtuma ohitettu.
+220|Puhelu: toiminto pois käytöstä.
+221|Puhelu: numeroa ei voi tunnistaa.
+222|Puhelu: ei valittu hätäyhteystieto.
+223|Hätäyhteystieto: käytetään normaalia soittoääntä.
+224|Hätäyhteystieto: yritetään lisä-ääntä.
+225|Hätäyhteystiedon hälytykset keskeytetty.
+226|Hiljainen jakso: ei lisäsoittoääntä.
+227|Ensimmäinen puhelu kirjattu; odotetaan toista valitun aikavälin sisällä.
+228|Toistosääntö: Android ei antanut yksilöllistä puhelutunnistetta; ei lisä-ääntä.
+229|Ääni peruttu: suodatusrooli, puhelimen tila tai yksi aktiivinen SIM puuttuu.
+230|Äänipalvelu käynnistyy akkupoikkeuksella.
+231|Äänipalvelu: akkupoikkeus puuttuu; taustakäynnistys voidaan estää.
+232|Puhelun käsittely aikakatkaistiin; äänipalvelua ei käynnistetty.
+233|Android esti taustakäynnistyksen (ForegroundServiceStartNotAllowedException). Salli käynnistys puheluilla.
+234|Android esti puhelun käsittelyn käyttöoikeuden (SecurityException). Tarkista luvat.
+235|Android esti palvelun käynnistyksen (IllegalStateException). Tarkista taustatoiminta.
+236|Puhelun käsittely epäonnistui ennen ääntä. Tarkista asetukset ja yritä uudelleen.
+237|Turvapysäytys aikarajan vuoksi.
+238|Uusi äänipyyntö: edellinen toisto päättyi.
+239|Äänipalvelu käynnistyi; odotetaan vahvistettua puhelimen tilaa.
+240|Vanhentunut puhelutapahtuma tai suodatusrooli menetetty.
+241|Ääni peruttu: puhelimen tila tai yksi aktiivinen SIM puuttuu.
+242|Puhelu käynnissä: koputusta ei tueta.
+243|Puhelimen tila menetetty tai SIM vaihtui.
+244|Toiminto pois, uusi puhelu tai suodatusrooli menetetty.
+245|Soittotilaa ei vahvistettu; ääntä ei aloitettu.
+246|Asetukset eivät ole saatavilla; ääni pysäytetty.
+247|Puhelimen tilan lupa peruttu; ääni pysäytetty.
+248|Puhelimen valvonta epäonnistui; ääni pysäytetty.
+249|Android esti etualapalvelun. Salli käynnistys puheluilla.
+250|Äänipalvelulta puuttuu lupa (SecurityException). Tarkista luvat.
+251|Äänipalvelun tai puhelinvalvonnan käynnistys epäonnistui.
+252|Äänitesti pysäytetty käynnissä olevan puhelun vuoksi.
+253|Käytetään normaalia soittoääntä.
+254|Puheluun vastattu, puhelu päättynyt tai tila tuntematon.
+255|Värinä aloitettu; vahvista puhelimesta.
+256|Värinää ei voitu aloittaa; yritetään silti soittoääntä.
+257|Valittu soittoääni alkoi hälytyskanavalla.
+258|Soittoääntä ei voitu toistaa. Värinä jatkuu, jos se alkoi. Tarkista puhelimen soittoääni.
+259|Oma soittoääni epäonnistui; kokeillaan puhelimen ääntä valitulla voimakkuudella.
+260|Lisäsoittoääni
+261|Testataan soittoääntä ja värinää
+262|Hätäyhteystieto – lisäsoittoääni
+263|Avaa sovellus ja pysäytä ääni napauttamalla.
+264|Sovellus poistettu viimeisimmistä; ääni pysäytetty.
+265|Uusi versio saatavilla
+266|Versio %1$s on saatavilla. Lataa napauttamalla.
+267|Päivitys valmis asennettavaksi
+268|Asenna versio %1$s napauttamalla.
+275|Päivitys tarkistetaan ennen asennusta.
+276|Latausta ei voitu tarkistaa. Lataa uudelleen.
+277|Päivitystiedostoa ei voitu tarkistaa. Lataa uudelleen.
+279|Tarkistaa päivitykset noin kerran päivässä.
+280|Puhelimen soittoääni
+281|Valittu soittoääni
+282|Oma hiljainen aika · %1$s–%2$s
+283|Ei kirjattuja tapahtumia.
+284|Kieli
+285|Valitse kieli
+286|Käytä puhelimen kieltä
+287|Voit vaihtaa kielen myöhemmin asetuksissa.

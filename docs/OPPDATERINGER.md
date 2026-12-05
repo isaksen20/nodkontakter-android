@@ -4,7 +4,7 @@ Prosjekt: https://github.com/isaksen20/nodkontakter-android
 
 ## For brukeren
 
-Installer 0.7 én gang over eksisterende versjon. Kontakter og innstillinger beholdes. Under Innstillinger finnes automatisk sjekk, manuell sjekk og Last ned når en nyere versjon er publisert.
+Installer 1.0 én gang over eksisterende versjon. Kontakter og innstillinger beholdes. Under Innstillinger finnes automatisk sjekk, manuell sjekk og Last ned når en nyere versjon er publisert.
 
 Automatisk sjekk foregår både ved appåpning og med en unik WorkManager-jobb omtrent hver 24. time. Bakgrunnsjobben krever tilkoblet nett og batteri som ikke er lavt. Tidspunktet er ikke eksakt: Android/Doze/produsent kan utsette kjøringen. Etter tvangsstopp må appen åpnes igjen. WorkManager gjenoppretter planlagt arbeid etter omstart; MY_PACKAGE_REPLACED sørger også for planlegging etter appoppdatering. Ingen permanent oppdateringstjeneste kjøres.
 
@@ -41,7 +41,7 @@ Bygget bruker `NODKONTAKTER_KEYSTORE` dersom satt, ellers privat fil under `~/.l
 
 Ved ny utgivelse:
 
-1. Øk både `versionCode` og `versionName` i app/build.gradle.kts. Bruk for eksempel kode 7, navn 0.7.
+1. Øk både `versionCode` og `versionName` i app/build.gradle.kts. Bruk for eksempel kode 10, navn 1.0.
 2. Oppdater RELEASE_NOTES.md. Commit endringene på main.
 3. Ha JDK 17, Android SDK, Python 3 og innlogget GitHub CLI tilgjengelig. Sett JAVA_HOME og ANDROID_HOME ved behov.
 4. Kjør `scripts/publish-release.sh`.
@@ -49,3 +49,7 @@ Ved ny utgivelse:
 Skriptet krever et rent arbeidsområde, kjører kjerneregler, enhetstester, APK-bygg og Lint. Deretter verifiseres sertifikat og faktisk APK-versjon. Det lager APK, update.json og SHA256SUMS under dist/releases/vVERSJON, pusher koden og versjonstaggen, og laster alle filene til en draft. Først når alle filene er lastet opp, publiseres releasen som Latest. En eksisterende release overskrives ikke automatisk.
 
 GitHub Actions kjører kildekontroller og bygg uten signeringsnøkler. APK-er fra CI distribueres ikke automatisk. Offisielle utgivelser lages på vedlikeholderens maskin, med kontroll av det faste sertifikatet. Dette unngår å overføre en privat nøkkel til GitHub.
+
+## Navn fra 1.0
+
+Utgivelser heter Emergency contacts, men APK-navnet forblir `nodkontakter-VERSJON.apk`, pakken `no.nodkontakter`, repositoriet og signeringen er uendret. Dette er nødvendig for at eksisterende appversjoner skal gjenkjenne og installere oppdateringen. Appnavnet er Nødkontakter ved norsk systemspråk og Emergency contacts ellers.

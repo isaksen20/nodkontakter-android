@@ -1,0 +1,288 @@
+Default ringtone
+Without a custom default, the phone's ringtone is used. Contacts without their own ringtone follow this setting.
+Choose ringtone
+Choose audio file
+Remove custom default – use phone ringtone
+Saving ringtone …
+Vibration
+Applies to the app's extra alerts for emergency contacts
+App volume: %1$s %
+100 % uses the current alarm volume. Lower values only reduce the app's sound. System volume is unchanged; zero alarm volume still means no sound.
+Both sound and vibration are off for the app's extra alerts.
+Test sound and vibration · 5 seconds
+Ringtone for %1$s
+Using default: %1$s
+Vibration and volume follow the app's shared audio settings.
+Choose custom ringtone
+Use app default ringtone
+Use phone ringtone
+Test contact sound
+Close
+Installation is not allowed yet. Tap Install to try again.
+Update
+Could not open the installer. Try Install again or download the update again.
+DEPRECATION
+Could not open the ringtone picker. Try Choose audio file.
+Overview
+Settings
+Diagnostics
+Important calls, on your terms
+Enabled – follows the rules below
+Enable priority calls
+%1$s active out of %2$s emergency contacts
+ · %1$s minutes
+Quiet hours are manually overridden
+Quiet hours apply to %1$s contact(s) now
+No quiet hours active now
+Rules could not be read. Priority alerts are paused. You can reset rules in Settings.
+✓ Battery exemption granted for incoming calls
+%1$s · %2$s % · Vibration %3$s
+on
+Stop extra sound now
+Permissions and system status
+Sound test must
+Open diagnostics and setup
+Any added number can be prioritised. Use the switch to pause a contact.
+Emergency contact
+No quiet hours
+Ringtone: %1$s
+Use default
+Ringtone and sound test
+Edit contact and rules
+Remove
+No emergency contacts yet. Add the first one below.
+Add from contacts
+Or enter a phone number
+Country for national numbers (NO = Norway)
+Add number
+Default rules
+Applies to contacts without their own rules.
+Ring through
+Interval between two calls
+%1$s minutes
+This rule only controls extra sound. The phone app may still ring normally, including Android's own repeat-caller alerts.
+Quiet hours
+Global quiet hours
+Ignore all quiet hours
+Manual override until you turn it off
+Edit
+Delete
+No periods created. Scheduling is off by default.
+Add quiet period
+Sound
+Phone sound settings
+No permanent call-monitoring service. Multiple active SIMs, call waiting and hidden numbers are unsupported. Do Not Disturb may block alerts.
+Reset rules
+App updates
+Check for updates automatically
+Also checks in the background about once a day with internet and sufficient battery. Android may delay checks.
+Allow notifications to hear about new versions.
+Allow update notifications
+Android asks you to confirm installation. If you leave the app during download, you get a notification when the update is ready.
+Only version information is fetched from GitHub. Contacts and settings stay on your phone.
+Refresh status
+Setup
+Grant required permissions
+Choose call screening
+Call screening keeps your phone app but replaces any other screening app. Contacts permission is needed for Android to send calls from saved contacts.
+Open battery settings
+If startup fails, also check the manufacturer's background settings. An in-app sound test does not prove alerts work with a locked screen.
+Local test log
+Up to 60 events. No phone numbers or contact names are stored here.
+Clear log
+Version %1$s · Local storage · No account or ads
+Remove emergency contact?
+%1$s will be removed from priority calls.
+Delete quiet period?
+%1$s will also be removed from individual contact schedules.
+Reset rules?
+All contacts alert on the first call without quiet hours. Emergency contacts and audio settings are kept.
+Allow startup on incoming calls
+Otherwise Android may block sound and vibration while the app is closed. Approve the battery exemption in the system dialog.
+Confirm
+Cancel
+Loading …
+Could not save the ringtone choice.
+The contact no longer exists.
+Ringtone saved on your phone. Use the sound test to try it.
+Could not read the audio file. Choose another ringtone or an audio file up to 20 MB.
+Could not save the vibration setting.
+Could not save the volume.
+Version %1$s is available.
+Installed version %1$s. You can check for updates below.
+Checking GitHub …
+No published update found yet.
+You have the latest version (%1$s).
+The new version requires Android API %1$s or later.
+Could not check GitHub. Check your connection and try again. Calling features work independently.
+Download started. The installer opens after the file is verified. Android asks you to confirm installation.
+Could not start the download. Try again or open GitHub.
+Could not open system settings. Open battery settings and allow background activity for this app.
+Use a two-letter country code, such as NO.
+Enter a valid phone number, including + and country code if needed.
+Emergency contact saved: %1$s.
+Could not save the number.
+Could not read a phone number. Try again or add it manually.
+Could not remove the contact.
+Rules could not be read. Reset rules in Settings before enabling alerts.
+Save a number, grant phone status and choose call screening. One active SIM is required.
+Could not save the setting.
+Could not save the change. Check the rules and try again.
+Enter a valid phone number.
+Could not edit the contact. The number may already be saved.
+Rules reset. Contacts, audio and battery exemption are kept.
+Could not reset rules.
+Android rejected the sound test. See diagnostics.
+ImplicitSamInstance
+Mon
+Tue
+Wed
+Thu
+Fri
+Sat
+Sun
+On the first call
+Require two calls
+ · %1$s–%2$s
+Choose
+✓ %1$s
+Edit emergency contact
+Name
+Phone number
+Contact enabled
+Call rule
+Use default (%1$s)
+Interval
+Use default (%1$s minutes)
+Quiet hours for this contact
+Custom hours without extra sound
+Every day, for this contact only.
+From %1$s
+To %1$s
+The app's extra sound and vibration are off during this time. The call still comes through in the phone app.
+Equal times mean quiet all day.
+This period ends the next morning.
+Sound is off from %1$s until %2$s.
+Quiet hours are overridden in Settings. Turn off the override for this period to apply.
+Other quiet hours
+Use global quiet hours
+Choose shared quiet periods
+No other quiet hours
+Create quiet periods in Settings first.
+ (off)
+No other periods selected.
+Save
+New quiet period
+Edit quiet period
+Name, for example Night
+Enabled
+From, HH:MM
+To, HH:MM
+Weekdays when the period starts
+22:00–06:00 continues until the next morning. Equal times mean 24 hours. The phone's local time zone is used.
+Select at least one day and valid times.
+Quiet period
+Emergency contacts %1$s
+Downloading update …
+Verifying update …
+Install %1$s
+Download failed. Try again.
+Starting download …
+Download %1$s (%2$s MB)
+Check for updates
+Source code and releases on GitHub
+Off
+Alarms only
+All interruptions blocked – alarm audio may be blocked
+Priority only – check that alarms are allowed
+Unknown – check system settings
+Call screening: %1$s
+Selected
+Not selected
+Phone status: %1$s
+Allowed
+Missing
+Saved contacts: %1$s
+Missing – these calls may not be delivered
+Notifications: %1$s
+SIM: %1$s
+One active – supported
+None or multiple active – call alerts disabled
+Alarm volume: %1$s/%2$s
+Do Not Disturb: %1$s
+Startup on incoming calls: %1$s
+Battery exemption granted
+No battery exemption – Android may block sound and vibration
+Confirm the sound test by listening. Playback does not prove the sound is audible.
+Android 17: experimental; new background audio rules need device testing.
+Test ringtone and vibration with a real call after changes.
+SHA-256
+Duplicate call event ignored.
+Call: feature is off.
+Call: number cannot be identified.
+Call: no selected emergency contact.
+Emergency contact: using normal ringtone.
+Emergency contact: attempting extra sound.
+Emergency contact is paused.
+Quiet period: no extra ringtone.
+First call recorded; waiting for another call within the selected interval.
+Repeat-call rule: Android provided no unique call identity; no extra sound.
+Sound cancelled: missing role, phone status or single active SIM.
+Sound service: starting with battery exemption.
+Sound service: no battery exemption; background startup may be rejected.
+Call processing timed out; sound service was not started.
+Android rejected background startup (ForegroundServiceStartNotAllowedException). Use Allow startup on incoming calls.
+Android rejected access during call handling (SecurityException). Check permissions.
+Android rejected service startup (IllegalStateException). Check background activity.
+Call handling failed before sound started. Check setup and try again.
+Safety stop at time limit.
+New sound request: previous playback ended.
+Sound service started; waiting for confirmed phone status.
+Outdated call event or screening role lost.
+Sound cancelled: phone status or single active SIM missing.
+Call in progress: call waiting is unsupported.
+Phone status lost or SIM changed.
+Feature disabled, new call or screening role lost.
+No confirmed ringing state; no sound started.
+Settings unavailable; sound stopped.
+Phone status permission revoked; sound stopped.
+Phone monitoring failed; sound stopped.
+Android rejected foreground service status. Use Allow startup on incoming calls.
+Sound service lacks required permission (SecurityException). Check permissions.
+Sound service failed to start or register phone monitoring.
+Sound test stopped because a call is in progress.
+Normal ringtone is used.
+Call answered, ended or state unknown.
+Vibration started; confirm it on the phone.
+Could not start vibration; trying ringtone anyway.
+Selected ringtone started on the alarm audio stream.
+Could not play the ringtone. Vibration continues if it started. Check the phone's ringtone setting.
+Custom ringtone failed; trying the phone ringtone at the chosen volume.
+Extra ringtone
+Testing ringtone and vibration
+Emergency contact – extra ringtone
+Tap to open the app and stop the sound.
+App removed from recent apps; sound stopped.
+New version available
+Version %1$s is available. Tap to download.
+Update ready to install
+Tap to install version %1$s.
+Missing metadata
+Accept
+User-Agent
+Emergency-contacts-Android
+GitHub request failed (%1$s)
+Metadata too large
+The update is verified before installation.
+Could not verify the download. Try downloading again.
+Could not verify the update file. Download it again.
+Invalid APK
+Checks for updates about once a day.
+Phone ringtone
+Selected ringtone
+Personal quiet hours · %1$s–%2$s
+No events recorded.
+Language
+Choose language
+Use phone language
+You can change language later in Settings.

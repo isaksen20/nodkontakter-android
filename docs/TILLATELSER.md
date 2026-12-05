@@ -50,3 +50,7 @@ En ikke-eksportert FileProvider deler bare APK-kopier under privat `files/update
 ## Versjon 0.8 – eget tidsrom per kontakt
 
 Ingen nye tillatelser, avhengigheter, nettverksforespørsler eller bakgrunnsjobber. Kontaktens valgfrie daglige fra–til-tider lagres sammen med øvrige kontaktregler i privat DataStore. Tidene vurderes ved innkommende anrop; ingen alarmjobb planlegges. Ingen tidsplaner lastes opp. Ringetone- og oppdateringsfunksjonen er beholdt.
+
+## Versjon 1.0 – språk
+
+Ingen nye tillatelser eller produksjonsavhengigheter. Språkvalg og fullført førstegangsvalg lagres i privat SharedPreferences og lastes ikke opp. Oversettelser er med i APK-en og krever ikke nett. Kontakter, regler og lyddata har samme lagring som tidligere. Manifestets eneste endring fra 0.8 er ressursbasert appnavn uten prototype-merke; pakkenavn og signeringssertifikat beholdes.

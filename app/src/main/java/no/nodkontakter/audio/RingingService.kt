@@ -170,13 +170,13 @@ class RingingService : Service() {
 
     private fun showNotification() {
         val nm = getSystemService(NotificationManager::class.java)
-        nm.createNotificationChannel(NotificationChannel(CHANNEL, "Ekstra ringelyd", NotificationManager.IMPORTANCE_LOW)
+        nm.createNotificationChannel(NotificationChannel(CHANNEL, no.nodkontakter.language.text(R.string.message_260), NotificationManager.IMPORTANCE_LOW)
             .apply { setSound(null, null) })
         val open = PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
         // Stop via UI also invalidates pending screening work. No public stop receiver.
         val notification = Notification.Builder(this, CHANNEL).setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle(if(test) "Tester ringetone og vibrering" else "Nødkontakt – ekstra ringelyd")
-            .setContentText("Trykk for å åpne appen og stoppe lyden.").setContentIntent(open)
+            .setContentTitle(if(test) no.nodkontakter.language.text(R.string.message_261) else no.nodkontakter.language.text(R.string.message_262))
+            .setContentText(no.nodkontakter.language.text(R.string.message_263)).setContentIntent(open)
             .setVisibility(Notification.VISIBILITY_PRIVATE).setOngoing(true).build()
         startForeground(NOTIFICATION, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
     }

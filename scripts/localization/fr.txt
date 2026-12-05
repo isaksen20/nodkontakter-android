@@ -1,0 +1,273 @@
+0|Sonnerie par défaut
+1|Sans sonnerie personnalisée, celle du téléphone est utilisée. Les contacts sans sonnerie propre suivent ce choix.
+2|Choisir une sonnerie
+3|Choisir un fichier audio
+4|Supprimer le choix personnel – utiliser le téléphone
+5|Enregistrement de la sonnerie …
+6|Vibration
+7|S'applique aux alertes supplémentaires des contacts d'urgence
+8|Volume de l'application : %1$s %
+9|100 % utilise le volume actuel des alarmes. Une valeur inférieure atténue uniquement l'application. Le volume système ne change pas ; un volume d'alarme nul reste muet.
+10|Le son et la vibration des alertes supplémentaires sont désactivés.
+11|Tester son et vibration · 5 secondes
+12|Sonnerie pour %1$s
+13|Valeur par défaut : %1$s
+14|La vibration et le volume suivent les réglages audio communs.
+15|Choisir une sonnerie personnelle
+16|Utiliser la sonnerie par défaut de l'application
+17|Utiliser la sonnerie du téléphone
+18|Tester le son du contact
+19|Fermer
+20|L'installation n'est pas encore autorisée. Appuyez sur Installer pour réessayer.
+21|Mise à jour
+22|Impossible d'ouvrir l'installation. Réessayez ou téléchargez à nouveau la mise à jour.
+24|Impossible d'ouvrir le choix de sonnerie. Essayez Choisir un fichier audio.
+25|Aperçu
+26|Paramètres
+27|Diagnostic
+28|Les appels importants, selon vos règles
+29|Activé – suit les règles ci-dessous
+30|Activer les appels prioritaires
+31|%1$s contacts actifs sur %2$s
+32| · %1$s minutes
+33|Les périodes silencieuses sont ignorées manuellement
+34|Le silence concerne actuellement %1$s contact(s)
+35|Aucune période silencieuse active
+36|Impossible de lire les règles. Les alertes sont suspendues. Réinitialisez les règles dans les Paramètres.
+37|✓ Exemption de batterie accordée pour les appels
+38|%1$s · %2$s % · Vibration %3$s
+39|activée
+40|Arrêter le son supplémentaire
+41|Autorisations et état du système
+43|Ouvrir diagnostic et configuration
+44|Tous les numéros ajoutés peuvent être prioritaires. Utilisez le bouton pour suspendre un contact.
+45|Contact d'urgence
+46|Aucune période silencieuse
+47|Sonnerie : %1$s
+48|Utiliser le réglage par défaut
+49|Sonnerie et test audio
+50|Modifier le contact et les règles
+51|Retirer
+52|Aucun contact d'urgence. Ajoutez le premier ci-dessous.
+53|Ajouter depuis les contacts
+54|Ou saisir un numéro de téléphone
+55|Pays des numéros nationaux (NO = Norvège)
+56|Ajouter un numéro
+57|Règles par défaut
+58|S'applique aux contacts sans règles personnelles.
+59|Laisser sonner
+60|Intervalle entre deux appels
+61|%1$s minutes
+62|Cette règle ne contrôle que le son supplémentaire. L'application Téléphone peut toujours sonner, y compris avec les appels répétés d'Android.
+63|Périodes silencieuses
+64|Périodes silencieuses globales
+65|Ignorer toutes les périodes silencieuses
+66|Dérogation manuelle jusqu'à sa désactivation
+67|Modifier
+68|Supprimer
+69|Aucune période créée. La programmation est désactivée par défaut.
+70|Ajouter une période silencieuse
+71|Son
+72|Réglages audio du téléphone
+73|Aucun service d'appel permanent. Plusieurs SIM actives, l'appel en attente et les numéros masqués ne sont pas pris en charge. Ne pas déranger peut bloquer les alertes.
+74|Réinitialiser les règles
+75|Mises à jour de l'application
+76|Rechercher automatiquement les mises à jour
+77|Vérifie aussi en arrière-plan environ une fois par jour, avec Internet et assez de batterie. Android peut retarder la vérification.
+78|Autorisez les notifications pour connaître les nouvelles versions.
+79|Autoriser les notifications de mise à jour
+80|Android demande de confirmer l'installation. Si vous quittez l'application pendant le téléchargement, une notification vous avertit lorsque la mise à jour est prête.
+81|Seules les informations de version sont récupérées sur GitHub. Contacts et réglages restent sur le téléphone.
+82|Actualiser l'état
+83|Configuration
+84|Accorder les autorisations nécessaires
+85|Choisir le filtrage d'appels
+86|Le filtrage conserve votre application Téléphone, mais remplace tout autre filtre. L'autorisation Contacts permet à Android de transmettre les appels des contacts enregistrés.
+87|Ouvrir les paramètres de batterie
+88|En cas d'échec, vérifiez aussi les réglages d'arrière-plan du fabricant. Le test dans l'application ne prouve pas le fonctionnement avec l'écran verrouillé.
+89|Journal de test local
+90|60 événements maximum. Aucun numéro ni nom de contact n'est enregistré ici.
+91|Effacer le journal
+92|Version %1$s · Stockage local · Sans compte ni publicité
+93|Retirer le contact d'urgence ?
+94|%1$s sera retiré des appels prioritaires.
+95|Supprimer la période silencieuse ?
+96|%1$s sera aussi supprimé des horaires individuels des contacts.
+97|Réinitialiser les règles ?
+98|Tous les contacts alertent dès le premier appel, sans période silencieuse. Contacts et réglages audio sont conservés.
+99|Autoriser le démarrage lors d'un appel
+100|Sinon, Android peut bloquer le son et la vibration quand l'application est fermée. Approuvez l'exemption de batterie dans la fenêtre système.
+101|Confirmer
+102|Annuler
+103|Chargement …
+104|Impossible d'enregistrer la sonnerie choisie.
+105|Ce contact n'existe plus.
+106|Sonnerie enregistrée. Utilisez le test audio pour l'écouter.
+107|Impossible de lire le fichier audio. Choisissez une autre sonnerie ou un fichier de 20 Mo maximum.
+108|Impossible d'enregistrer le réglage de vibration.
+109|Impossible d'enregistrer le volume.
+110|La version %1$s est disponible.
+111|Version installée : %1$s. Recherchez les mises à jour ci-dessous.
+112|Vérification de GitHub …
+113|Aucune mise à jour publiée trouvée.
+114|Vous avez la dernière version (%1$s).
+115|La nouvelle version exige Android API %1$s ou ultérieur.
+116|Impossible de consulter GitHub. Vérifiez la connexion et réessayez. Les fonctions d'appel restent indépendantes.
+117|Téléchargement lancé. L'installation s'ouvre après vérification du fichier. Android demandera votre confirmation.
+118|Impossible de lancer le téléchargement. Réessayez ou ouvrez GitHub.
+119|Impossible d'ouvrir les réglages système. Autorisez cette application en arrière-plan dans les paramètres de batterie.
+120|Utilisez un code pays à deux lettres, par exemple NO.
+121|Saisissez un numéro valide, avec + et l'indicatif du pays si nécessaire.
+122|Contact d'urgence enregistré : %1$s.
+123|Impossible d'enregistrer le numéro.
+124|Impossible d'obtenir un numéro. Réessayez ou ajoutez-le manuellement.
+125|Impossible de retirer le contact.
+126|Impossible de lire les règles. Réinitialisez-les dans les Paramètres avant d'activer les alertes.
+127|Enregistrez un numéro, autorisez l'état du téléphone et choisissez le filtrage. Une seule SIM active est requise.
+128|Impossible d'enregistrer le réglage.
+129|Impossible d'enregistrer la modification. Vérifiez les règles et réessayez.
+130|Saisissez un numéro de téléphone valide.
+131|Impossible de modifier le contact. Le numéro est peut-être déjà enregistré.
+132|Règles réinitialisées. Contacts, audio et exemption de batterie sont conservés.
+133|Impossible de réinitialiser les règles.
+134|Android a refusé le test audio. Consultez le diagnostic.
+136|Lun
+137|Mar
+138|Mer
+139|Jeu
+140|Ven
+141|Sam
+142|Dim
+143|Dès le premier appel
+144|Exiger deux appels
+146|Choisir
+148|Modifier le contact d'urgence
+149|Nom
+150|Numéro de téléphone
+151|Contact actif
+152|Règle d'appel
+153|Utiliser le réglage par défaut (%1$s)
+154|Intervalle
+155|Utiliser le réglage par défaut (%1$s minutes)
+156|Période silencieuse de ce contact
+157|Plage personnelle sans son supplémentaire
+158|Chaque jour, pour ce contact uniquement.
+159|De %1$s
+160|À %1$s
+161|Le son et la vibration supplémentaires sont coupés pendant cette plage. L'appel arrive toujours dans l'application Téléphone.
+162|Des heures identiques signifient un silence toute la journée.
+163|Cette période se termine le lendemain matin.
+164|Son coupé de %1$s à %2$s.
+165|Les périodes silencieuses sont ignorées dans les Paramètres. Désactivez la dérogation pour appliquer cette plage.
+166|Autres périodes silencieuses
+167|Utiliser les périodes globales
+168|Choisir des périodes partagées
+169|Aucune autre période silencieuse
+170|Créez d'abord les périodes dans les Paramètres.
+171| (désactivé)
+172|Aucune autre période choisie.
+173|Enregistrer
+174|Nouvelle période silencieuse
+175|Modifier la période silencieuse
+176|Nom, par exemple Nuit
+177|Actif
+178|De, HH:MM
+179|À, HH:MM
+180|Jours où la période commence
+181|22:00–06:00 se termine le lendemain matin. Des heures identiques signifient 24 heures. Le fuseau horaire local du téléphone est utilisé.
+182|Choisissez au moins un jour et des heures valides.
+183|Période silencieuse
+185|Téléchargement de la mise à jour …
+186|Vérification de la mise à jour …
+187|Installer %1$s
+188|Échec du téléchargement. Réessayez.
+189|Démarrage du téléchargement …
+190|Télécharger %1$s (%2$s Mo)
+191|Rechercher des mises à jour
+192|Code source et versions sur GitHub
+193|Désactivé
+194|Alarmes uniquement
+195|Toutes les interruptions bloquées – le son d'alarme peut être bloqué
+196|Priorité uniquement – vérifiez que les alarmes sont autorisées
+197|Inconnu – vérifiez les réglages système
+198|Filtrage d'appels : %1$s
+199|Sélectionné
+200|Non sélectionné
+201|État du téléphone : %1$s
+202|Autorisé
+203|Manquant
+204|Contacts enregistrés : %1$s
+205|Manquant – ces appels peuvent ne pas être transmis
+206|Notifications : %1$s
+208|Une active – prise en charge
+209|Aucune ou plusieurs actives – alertes d'appel désactivées
+210|Volume d'alarme : %1$s/%2$s
+211|Ne pas déranger : %1$s
+212|Démarrage lors des appels : %1$s
+213|Exemption de batterie accordée
+214|Pas d'exemption de batterie – Android peut bloquer le son et la vibration
+215|Confirmez le test en écoutant. La lecture ne garantit pas que le son soit audible.
+216|Android 17 : expérimental ; les nouvelles règles audio en arrière-plan exigent des essais sur appareil.
+217|Après modification, testez sonnerie et vibration avec un vrai appel.
+219|Événement d'appel en double ignoré.
+220|Appel : fonction désactivée.
+221|Appel : numéro impossible à identifier.
+222|Appel : aucun contact d'urgence sélectionné.
+223|Contact d'urgence : sonnerie normale utilisée.
+224|Contact d'urgence : essai du son supplémentaire.
+225|Contact d'urgence suspendu.
+226|Période silencieuse : aucune sonnerie supplémentaire.
+227|Premier appel enregistré ; attente d'un autre dans l'intervalle choisi.
+228|Règle de répétition : Android n'a pas fourni d'identifiant unique ; aucun son supplémentaire.
+229|Son annulé : rôle de filtrage, état du téléphone ou SIM unique manquant.
+230|Service audio : démarrage avec exemption de batterie.
+231|Service audio : sans exemption de batterie ; démarrage en arrière-plan susceptible d'être refusé.
+232|Traitement de l'appel expiré ; service audio non démarré.
+233|Android a refusé le démarrage en arrière-plan (ForegroundServiceStartNotAllowedException). Autorisez le démarrage lors des appels.
+234|Android a refusé l'accès pendant l'appel (SecurityException). Vérifiez les autorisations.
+235|Android a refusé le démarrage du service (IllegalStateException). Vérifiez l'activité en arrière-plan.
+236|Échec du traitement avant le son. Vérifiez la configuration et réessayez.
+237|Arrêt de sécurité à la limite de temps.
+238|Nouvelle demande audio : lecture précédente terminée.
+239|Service audio démarré ; attente de l'état du téléphone.
+240|Événement ancien ou rôle de filtrage perdu.
+241|Son annulé : état du téléphone ou SIM unique manquant.
+242|Appel en cours : appel en attente non pris en charge.
+243|État du téléphone perdu ou SIM modifiée.
+244|Fonction désactivée, nouvel appel ou rôle de filtrage perdu.
+245|Aucune sonnerie confirmée ; aucun son démarré.
+246|Réglages indisponibles ; son arrêté.
+247|Autorisation d'état du téléphone retirée ; son arrêté.
+248|Échec de la surveillance téléphonique ; son arrêté.
+249|Android a refusé le service au premier plan. Autorisez le démarrage lors des appels.
+250|Autorisation audio requise manquante (SecurityException). Vérifiez les autorisations.
+251|Échec du démarrage ou de la surveillance du téléphone.
+252|Test audio arrêté en raison d'un appel en cours.
+253|Sonnerie normale utilisée.
+254|Appel décroché, terminé ou état inconnu.
+255|Vibration démarrée ; confirmez sur le téléphone.
+256|Vibration impossible ; essai de la sonnerie quand même.
+257|Sonnerie choisie démarrée sur le canal d'alarme.
+258|Sonnerie impossible à lire. La vibration continue si elle a démarré. Vérifiez la sonnerie du téléphone.
+259|Échec de la sonnerie personnelle ; essai de celle du téléphone au volume choisi.
+260|Sonnerie supplémentaire
+261|Test de sonnerie et vibration
+262|Contact d'urgence – sonnerie supplémentaire
+263|Appuyez pour ouvrir l'application et arrêter le son.
+264|Application retirée des récentes ; son arrêté.
+265|Nouvelle version disponible
+266|La version %1$s est disponible. Appuyez pour télécharger.
+267|Mise à jour prête à installer
+268|Appuyez pour installer la version %1$s.
+275|La mise à jour est vérifiée avant l'installation.
+276|Impossible de vérifier le téléchargement. Téléchargez à nouveau.
+277|Impossible de vérifier le fichier. Téléchargez à nouveau.
+279|Recherche des mises à jour environ chaque jour.
+280|Sonnerie du téléphone
+281|Sonnerie choisie
+282|Plage silencieuse personnelle · %1$s–%2$s
+283|Aucun événement enregistré.
+284|Langue
+285|Choisir la langue
+286|Utiliser la langue du téléphone
+287|Vous pourrez changer de langue dans les Paramètres.

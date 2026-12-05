@@ -1,0 +1,273 @@
+0|Sjálfgefinn hringitónn
+1|Ef enginn eigin sjálfgefinn tónn er valinn er hringitónn símans notaður. Tengiliðir án eigin tóns fylgja þessu vali.
+2|Velja hringitón
+3|Velja hljóðskrá
+4|Fjarlægja eigin tón – nota tón símans
+5|Vista hringitón …
+6|Titringur
+7|Gildir um viðbótarviðvaranir neyðartengiliða
+8|Hljóðstyrkur forrits: %1$s %
+9|100 % notar núverandi vekjarahljóðstyrk. Lægra gildi lækkar aðeins hljóð forritsins. Hljóðstyrkur kerfisins breytist ekki; vekjarahljóð á núlli gefur ekkert hljóð.
+10|Bæði hljóð og titringur viðbótarviðvarana eru slökkt.
+11|Prófa hljóð og titring · 5 sekúndur
+12|Hringitónn fyrir %1$s
+13|Sjálfgefið notað: %1$s
+14|Titringur og hljóðstyrkur fylgja sameiginlegum hljóðstillingum.
+15|Velja eigin hringitón
+16|Nota sjálfgefinn hringitón forritsins
+17|Nota hringitón símans
+18|Prófa hljóð tengiliðar
+19|Loka
+20|Uppsetning er ekki leyfð enn. Ýttu á Setja upp til að reyna aftur.
+21|Uppfærsla
+22|Ekki tókst að opna uppsetningu. Reyndu aftur eða sæktu uppfærsluna aftur.
+24|Ekki tókst að opna hringitónaval. Prófaðu að velja hljóðskrá.
+25|Yfirlit
+26|Stillingar
+27|Greining
+28|Mikilvæg símtöl á þínum forsendum
+29|Virkt – fylgir reglunum hér að neðan
+30|Virkja forgangssímtöl
+31|%1$s virkir af %2$s neyðartengiliðum
+32| · %1$s mínútur
+33|Kyrrðartímabil eru hunsuð handvirkt
+34|Kyrrðartími gildir nú um %1$s tengilið(i)
+35|Enginn virkur kyrrðartími núna
+36|Ekki tókst að lesa reglur. Viðvaranir eru í bið. Endurstilltu reglur í Stillingum.
+37|✓ Undanþága frá rafhlöðusparnaði veitt fyrir símtöl
+38|%1$s · %2$s % · Titringur %3$s
+39|á
+40|Stöðva viðbótarhljóð núna
+41|Heimildir og staða kerfis
+43|Opna greiningu og uppsetningu
+44|Öll númer sem bætt er við geta fengið forgang. Notaðu rofann til að setja tengilið í bið.
+45|Neyðartengiliður
+46|Engin kyrrðartímabil
+47|Hringitónn: %1$s
+48|Nota sjálfgefið
+49|Hringitónn og hljóðprófun
+50|Breyta tengilið og reglum
+51|Fjarlægja
+52|Engir neyðartengiliðir enn. Bættu þeim fyrsta við hér fyrir neðan.
+53|Bæta við úr tengiliðum
+54|Eða slá inn símanúmer
+55|Land fyrir innlend númer (NO = Noregur)
+56|Bæta við númeri
+57|Sjálfgefnar reglur
+58|Gildir um tengiliði án eigin reglna.
+59|Leyfa hringingu
+60|Tími milli tveggja símtala
+61|%1$s mínútur
+62|Reglan stjórnar aðeins viðbótarhljóði. Símaforritið getur enn hringt venjulega, einnig vegna endurtekinna símtala í Android.
+63|Kyrrðartímabil
+64|Sameiginleg kyrrðartímabil
+65|Hunsa öll kyrrðartímabil
+66|Handvirk undanþága þar til slökkt er á henni
+67|Breyta
+68|Eyða
+69|Engin tímabil búin til. Tímastýring er sjálfgefið óvirk.
+70|Bæta við kyrrðartímabili
+71|Hljóð
+72|Hljóðstillingar símans
+73|Engin stöðug símtalaþjónusta. Mörg virk SIM-kort, símtal í bið og falin númer eru ekki studd. Ekki trufla getur hindrað viðvaranir.
+74|Endurstilla reglur
+75|Uppfærslur forrits
+76|Leita sjálfkrafa að uppfærslum
+77|Leitar einnig í bakgrunni um einu sinni á dag með neti og nægri rafhlöðu. Android getur seinkað leitinni.
+78|Leyfðu tilkynningar til að fá fréttir af nýjum útgáfum.
+79|Leyfa uppfærslutilkynningar
+80|Android biður um staðfestingu á uppsetningu. Ef þú ferð úr forritinu við niðurhal færðu tilkynningu þegar uppfærslan er tilbúin.
+81|Aðeins útgáfuupplýsingar eru sóttar frá GitHub. Tengiliðir og stillingar haldast í símanum.
+82|Uppfæra stöðu
+83|Uppsetning
+84|Veita nauðsynlegar heimildir
+85|Velja símtalasíun
+86|Símtalasíun heldur símaforritinu en kemur í stað annarra sía. Tengiliðaheimild þarf svo Android sendi símtöl frá vistuðum tengiliðum.
+87|Opna rafhlöðustillingar
+88|Ef ræsing bregst skaltu líka athuga bakgrunnsstillingar framleiðanda. Hljóðprófun í opnu forriti staðfestir ekki virkni með læstum skjá.
+89|Staðbundin prófunarskrá
+90|Allt að 60 atvik. Engin símanúmer eða nöfn tengiliða eru vistuð hér.
+91|Hreinsa skrá
+92|Útgáfa %1$s · Staðbundin vistun · Án reiknings og auglýsinga
+93|Fjarlægja neyðartengilið?
+94|%1$s verður fjarlægður úr forgangssímtölum.
+95|Eyða kyrrðartímabili?
+96|%1$s verður einnig fjarlægt úr eigin tímaáætlunum tengiliða.
+97|Endurstilla reglur?
+98|Allir tengiliðir fá viðvörun við fyrsta símtal án kyrrðartíma. Tengiliðir og hljóðstillingar haldast.
+99|Leyfa ræsingu við innhringingu
+100|Annars getur Android hindrað hljóð og titring þegar forritið er lokað. Samþykktu rafhlöðuundanþáguna í kerfisglugganum.
+101|Staðfesta
+102|Hætta við
+103|Hleð …
+104|Ekki tókst að vista hringitónaval.
+105|Tengiliðurinn er ekki lengur til.
+106|Hringitónn vistaður. Prófaðu hann með hljóðprófun.
+107|Ekki tókst að lesa hljóðskrá. Veldu annan tón eða skrá að hámarki 20 MB.
+108|Ekki tókst að vista titringsstillingu.
+109|Ekki tókst að vista hljóðstyrk.
+110|Útgáfa %1$s er tiltæk.
+111|Uppsett útgáfa %1$s. Leitaðu að uppfærslum hér fyrir neðan.
+112|Athuga GitHub …
+113|Engin útgefin uppfærsla fannst enn.
+114|Þú ert með nýjustu útgáfuna (%1$s).
+115|Nýja útgáfan krefst Android API %1$s eða nýrra.
+116|Ekki tókst að athuga GitHub. Athugaðu nettengingu og reyndu aftur. Símtalavirkni er óháð þessu.
+117|Niðurhal hafið. Uppsetning opnast eftir skráarprófun. Android biður um staðfestingu.
+118|Ekki tókst að hefja niðurhal. Reyndu aftur eða opnaðu GitHub.
+119|Ekki tókst að opna kerfisstillingar. Leyfðu bakgrunnsvirkni forritsins í rafhlöðustillingum.
+120|Notaðu tveggja stafa landskóða, t.d. NO.
+121|Sláðu inn gilt símanúmer, með + og landsnúmeri ef þarf.
+122|Neyðartengiliður vistaður: %1$s.
+123|Ekki tókst að vista númerið.
+124|Ekki tókst að sækja símanúmer. Reyndu aftur eða bættu því við handvirkt.
+125|Ekki tókst að fjarlægja tengiliðinn.
+126|Ekki tókst að lesa reglur. Endurstilltu þær í Stillingum áður en þú virkjar viðvaranir.
+127|Vistaðu númer, veittu aðgang að símastöðu og veldu símtalasíun. Eitt virkt SIM-kort er nauðsynlegt.
+128|Ekki tókst að vista stillinguna.
+129|Ekki tókst að vista breytinguna. Athugaðu reglur og reyndu aftur.
+130|Sláðu inn gilt símanúmer.
+131|Ekki tókst að breyta tengiliðnum. Númerið gæti þegar verið vistað.
+132|Reglur endurstilltar. Tengiliðir, hljóð og rafhlöðuundanþága haldast.
+133|Ekki tókst að endurstilla reglur.
+134|Android hafnaði hljóðprófun. Sjá greiningu.
+136|Mán
+137|Þri
+138|Mið
+139|Fim
+140|Fös
+141|Lau
+142|Sun
+143|Við fyrsta símtal
+144|Krefjast tveggja símtala
+146|Velja
+148|Breyta neyðartengilið
+149|Nafn
+150|Símanúmer
+151|Tengiliður virkur
+152|Símtalaregla
+153|Nota sjálfgefið (%1$s)
+154|Tímabil
+155|Nota sjálfgefið (%1$s mínútur)
+156|Kyrrðartími þessa tengiliðar
+157|Eigin tími án viðbótarhljóðs
+158|Alla daga, aðeins fyrir þennan tengilið.
+159|Frá %1$s
+160|Til %1$s
+161|Viðbótarhljóð og titringur forritsins eru slökkt á þessum tíma. Símtalið berst enn í símaforritinu.
+162|Sömu tímar þýða kyrrð allan sólarhringinn.
+163|Tímabilið endar næsta morgun.
+164|Hljóð er slökkt frá %1$s til %2$s.
+165|Kyrrðartímar eru hunsaðir í Stillingum. Slökktu á undanþágunni svo þetta tímabil gildi.
+166|Önnur kyrrðartímabil
+167|Nota sameiginleg kyrrðartímabil
+168|Velja sameiginleg tímabil
+169|Engin önnur kyrrðartímabil
+170|Búðu fyrst til kyrrðartímabil í Stillingum.
+171| (slökkt)
+172|Engin önnur tímabil valin.
+173|Vista
+174|Nýtt kyrrðartímabil
+175|Breyta kyrrðartímabili
+176|Nafn, t.d. Nótt
+177|Virkt
+178|Frá, KK:MM
+179|Til, KK:MM
+180|Vikudagar þegar tímabilið hefst
+181|22:00–06:00 endar næsta morgun. Sömu tímar þýða 24 klukkustundir. Staðartímabelti símans er notað.
+182|Veldu að minnsta kosti einn dag og gilda tíma.
+183|Kyrrðartímabil
+185|Sæki uppfærslu …
+186|Staðfesti uppfærslu …
+187|Setja upp %1$s
+188|Niðurhal mistókst. Reyndu aftur.
+189|Hef niðurhal …
+190|Sækja %1$s (%2$s MB)
+191|Leita að uppfærslum
+192|Frumkóði og útgáfur á GitHub
+193|Slökkt
+194|Aðeins vekjarar
+195|Allar truflanir hindraðar – vekjarahljóð getur verið lokað
+196|Aðeins forgangur – athugaðu að vekjarar séu leyfðir
+197|Óþekkt – athugaðu kerfisstillingar
+198|Símtalasíun: %1$s
+199|Valið
+200|Ekki valið
+201|Símastaða: %1$s
+202|Leyft
+203|Vantar
+204|Vistaðir tengiliðir: %1$s
+205|Vantar – slík símtöl berast hugsanlega ekki
+206|Tilkynningar: %1$s
+208|Eitt virkt – stutt
+209|Ekkert eða mörg virk – slökkt á símtalshljóði
+210|Vekjarahljóðstyrkur: %1$s/%2$s
+211|Ekki trufla: %1$s
+212|Ræsing við símtöl: %1$s
+213|Rafhlöðuundanþága veitt
+214|Rafhlöðuundanþágu vantar – Android getur hindrað hljóð og titring
+215|Staðfestu prófun með því að hlusta. Afspilun tryggir ekki að hljóð heyrist.
+216|Android 17: tilraunastuðningur; nýjar bakgrunnshljóðreglur þarf að prófa á síma.
+217|Prófaðu hringitón og titring með raunverulegu símtali eftir breytingar.
+219|Endurtekið atvik sama símtals hunsað.
+220|Símtal: slökkt á virkni.
+221|Símtal: ekki hægt að bera kennsl á númer.
+222|Símtal: enginn valinn neyðartengiliður.
+223|Neyðartengiliður: venjulegur hringitónn notaður.
+224|Neyðartengiliður: reynir viðbótarhljóð.
+225|Neyðartengiliður er í bið.
+226|Kyrrðartímabil: enginn viðbótarhringitónn.
+227|Fyrsta símtal skráð; beðið eftir öðru innan valins tíma.
+228|Endurtekningarregla: Android gaf ekkert ótvírætt símtalaauðkenni; ekkert viðbótarhljóð.
+229|Hljóð stöðvað: hlutverk, símastöðu eða eitt virkt SIM-kort vantar.
+230|Hljóðþjónusta ræsir með rafhlöðuundanþágu.
+231|Hljóðþjónusta: rafhlöðuundanþágu vantar; bakgrunnsræsingu getur verið hafnað.
+232|Tími símtalavinnslu rann út; hljóðþjónusta var ekki ræst.
+233|Android hafnaði bakgrunnsræsingu (ForegroundServiceStartNotAllowedException). Leyfðu ræsingu við símtöl.
+234|Android hafnaði aðgangi við símtalavinnslu (SecurityException). Athugaðu heimildir.
+235|Android hafnaði þjónusturæsingu (IllegalStateException). Athugaðu bakgrunnsvirkni.
+236|Símtalavinnsla brást áður en hljóð hófst. Athugaðu uppsetningu og reyndu aftur.
+237|Öryggisstöðvun við tímamörk.
+238|Ný hljóðbeiðni: fyrri afspilun stöðvuð.
+239|Hljóðþjónusta ræst; bíður staðfestrar símastöðu.
+240|Úrelt símtalsatvik eða síunarhlutverk tapað.
+241|Hljóð stöðvað: símastöðu eða eitt virkt SIM-kort vantar.
+242|Símtal í gangi: símtal í bið er ekki stutt.
+243|Símastaða tapaðist eða SIM-kort breyttist.
+244|Slökkt á virkni, nýtt símtal eða hlutverk tapað.
+245|Engin staðfest hringistaða; ekkert hljóð hófst.
+246|Stillingar óaðgengilegar; hljóð stöðvað.
+247|Heimild fyrir símastöðu afturkölluð; hljóð stöðvað.
+248|Símavöktun brást; hljóð stöðvað.
+249|Android hafnaði forgrunnsþjónustu. Leyfðu ræsingu við símtöl.
+250|Hljóðþjónustu vantar heimild (SecurityException). Athugaðu heimildir.
+251|Ekki tókst að ræsa hljóð eða skrá símavöktun.
+252|Hljóðprófun stöðvuð vegna símtals í gangi.
+253|Venjulegur hringitónn notaður.
+254|Símtali svarað, lokið eða staða óþekkt.
+255|Titringur hafinn; staðfestu í símanum.
+256|Ekki tókst að hefja titring; reynir hringitón samt.
+257|Valinn hringitónn hófst á vekjararásinni.
+258|Ekki tókst að spila hringitón. Titringur heldur áfram ef hann hófst. Athugaðu hringitón símans.
+259|Eigin tónn brást; reynir tón símans með völdum hljóðstyrk.
+260|Viðbótarhringitónn
+261|Prófa hringitón og titring
+262|Neyðartengiliður – viðbótarhringitónn
+263|Ýttu til að opna forritið og stöðva hljóðið.
+264|Forrit fjarlægt úr nýlegum forritum; hljóð stöðvað.
+265|Ný útgáfa tiltæk
+266|Útgáfa %1$s er tiltæk. Ýttu til að sækja.
+267|Uppfærsla tilbúin til uppsetningar
+268|Ýttu til að setja upp útgáfu %1$s.
+275|Uppfærslan er staðfest fyrir uppsetningu.
+276|Ekki tókst að staðfesta niðurhal. Sæktu aftur.
+277|Ekki tókst að staðfesta skrána. Sæktu aftur.
+279|Leitar að uppfærslum um einu sinni á dag.
+280|Hringitónn símans
+281|Valinn hringitónn
+282|Eigin kyrrðartími · %1$s–%2$s
+283|Engin atvik skráð.
+284|Tungumál
+285|Velja tungumál
+286|Nota tungumál símans
+287|Þú getur breytt tungumáli síðar í Stillingum.

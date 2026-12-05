@@ -1,6 +1,8 @@
 package no.nodkontakter.updates
 
 import android.app.DownloadManager
+import no.nodkontakter.R
+import no.nodkontakter.language.*
 import android.content.Context
 import android.net.Uri
 import android.os.Environment
@@ -75,8 +77,8 @@ class GitHubUpdateRepository(private val context: Context) {
         val token = UUID.randomUUID().toString()
         val unique = token.take(8)
         val request = DownloadManager.Request(Uri.parse(update.apkUrl))
-            .setTitle("Nødkontakter ${update.versionName}")
-            .setDescription("Oppdateringen kontrolleres før installasjon.")
+            .setTitle("${LanguagePolicy.appName(AppLanguage.systemTag())} ${update.versionName}")
+            .setDescription(text(R.string.message_275))
             .setMimeType("application/vnd.android.package-archive")
             .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
             .setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, "nodkontakter-${update.versionName}-$unique.apk")
