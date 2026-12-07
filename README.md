@@ -14,6 +14,46 @@ Trykk **Last ned**. Når nedlastingen er kontrollert, åpnes Androids pakkeinsta
 
 Oppdateringssjekken sender ingen kontakter, telefonnumre eller innstillinger. GitHub mottar vanlig nettverksinformasjon som IP-adresse og appens User-Agent. Ingen konto eller API-nøkkel trengs. Anropsfunksjonen fungerer uten internett, også hvis oppdateringssjekken feiler.
 
+## Nytt i 1.1 – alarm fra andre appers varsler
+
+Åpne fanen **Alarmer → Legg til utløser**. Velg en installert kildeapp, en kode som varselet må inneholde og teksten du vil se når alarmen utløses. Du kan ha opptil 100 regler, for eksempel én for brann og én for innbrudd fra Home Assistant. Hver regel kan slås av separat. Overvåkingen er av som standard og er uavhengig av bryteren for prioriterte telefonanrop.
+
+Gi **varseltilgang**, tillat appens egne varsler og bakgrunnsstart, og slå på **Overvåk varsler**. Androids varseltilgang gjelder teknisk alle apper; denne appen forkaster andre kildeapper før den leser meldingsteksten og lagrer ikke mottatt varselinnhold. Hvis Android viser «Begrenset innstilling» for APK-installasjonen, åpne appinformasjonen i Android og tillat begrensede innstillinger bare hvis du stoler på appen. Det finnes hjelp og en snarvei på Alarmer-siden.
+
+Koden må stå som **synlig tekst i varselets tittel eller melding**, med samme store/små bokstaver. Det er en vanlig tekstsammenligning, ikke et regulært uttrykk eller en autentiseringsnøkkel. Koden må finnes samlet i ett tekstfelt. Skjult push-data, bilder og data som bare finnes i en Home Assistant-`tag`, utløser ikke alarm. Bruk gjerne en særegen kode som `EC_FIRE_A4C9`, slik at vanlige statusmeldinger ikke matcher ved et uhell.
+
+Alarmen bruker telefonens **alarmlyd og alarmvolum**, med telefonens ringetone som reserve hvis ingen alarmlyd er valgt. Appen endrer ikke systemvolumet. Lyd spilles til du stopper den eller i høyst **10 minutter** per alarmøkt. Etter tidsgrensen blir alarmen stående til du kvitterer; du kan velge å spille den igjen. Testalarmer varer **5 sekunder**. De separate anropslyd-/vibreringsinnstillingene beholdes. Varslingsalarmen starter ingen egen vibreringssløyfe som kan stoppe vibreringen ved et telefonanrop.
+
+Teksten vises i et alarmvarsel og en egen alarmskjerm med **Stopp alle alarmer**. På nyere Android kan du gi den valgfrie tillatelsen til alarm over låseskjermen; Android velger om fullskjerm eller banner vises. Uten denne tillatelsen kan lyd og vanlig varsel fortsatt fungere. Flere utløste regeltekster vises samlet, uten at en innbruddsalarm erstatter en pågående brannalarm. Gamle stoppknapper kan ikke stoppe en ny alarmøkt.
+
+Dette er **tilleggsvarsling**: Home Assistant må levere varselet, Android må tillate varseltilgang/bakgrunnsstart, og alarmvolum/DND må tillate lyd. Behold fysiske røykvarslere i drift. Bruk Test alarm, og test deretter hele kjeden med et ekte varsel når skjermen er låst og appen er lukket. Lokale lydtester beviser ikke at push-levering fungerer.
+
+### Home Assistant-eksempel
+
+Opprett to regler i appen og velg den Home Assistant-appen som faktisk er installert på telefonen:
+
+| Bruk | Kode | Eksempel på egen alarmtekst |
+| --- | --- | --- |
+| Brann | `EC_FIRE_A4C9` | `BRANN I BOLIGEN – sjekk røykvarslerne` |
+| Innbrudd | `EC_INTRUSION_B8D1` | `BOLIGALARM – mulig innbrudd` |
+
+Send for eksempel denne handlingen fra Home Assistant. Bytt ut `DIN_TELEFON` med ditt faktiske `notify.mobile_app_…`-navn:
+
+```yaml
+action: notify.mobile_app_DIN_TELEFON
+data:
+  title: "Home Assistant"
+  message: "EC_FIRE_A4C9 – røykvarsler utløst"
+  data:
+    priority: high
+    ttl: 0
+    tag: "ec-fire-{{ now().timestamp() }}"
+```
+
+For boligalarmen sender du i stedet `EC_INTRUSION_B8D1` i `message` og en egen `tag`. En ny publisering med nytt postingstidspunkt kan utløse igjen selv om kildeappen gjenbruker en tag. Identiske systemtilbakekallinger med samme varselnøkkel, postingstid og regel utløser bare én gang. Appen fjerner ikke det opprinnelige Home Assistant-varselet.
+
+[Home Assistant: prioriterte Android-varsler](https://companion.home-assistant.io/docs/notifications/critical-notifications/). Høy prioritet og `ttl: 0` hjelper rask levering, men er ikke en leveringsgaranti. Ingen Home Assistant-server, API-nøkkel eller integrasjonstilgang konfigureres av denne appen.
+
 ## Nytt i 1.0 – språk og appnavn
 
 Appnavnet følger **telefonens systemspråk**: **Nødkontakter** på norsk (bokmål/nynorsk/no), ellers **Emergency contacts**. Språket inne i appen velges separat under **Innstillinger → Språk**.
@@ -73,9 +113,9 @@ To-anropsregler og stilleperioder styrer bare appens ekstra lyd. Den vanlige tel
 
 ## Lydfunksjonen fra 0.3 er beskyttet
 
-Den opprinnelige ringetonespilleren, vibreringsspilleren, ringestatusporten, den opprinnelige nummerregelen og systemdiagnostikken er **byte for byte identiske med 0.3**. De brukes fortsatt når lydvalgene står på standard. Foreground-start, telefonovervåking, stopp og tidsgrenser er beholdt. Fra 0.6 har RingingService en avgrenset utvidelse for de uttrykkelig ønskede lydvalgene, med en egen kontrollsum. Manifestet fra 0.7 inkluderer oppdateringstillatelser, mottakere og FileProvider, med egen kontrollsum. Fra 1.0 normaliserer kontrollen bare appnavn-referansen og fire eksplisitte oversettelser i lydtjenestens varsel tilbake til det opprinnelige innholdet før hashkontroll. Anropslogikk og øvrig lydkode er uendret.
+Den opprinnelige ringetonespilleren, vibreringsspilleren, ringestatusporten, den opprinnelige nummerregelen og systemdiagnostikken er **byte for byte identiske med 0.3**. De brukes fortsatt når lydvalgene står på standard. Foreground-start, telefonovervåking, stopp og tidsgrenser er beholdt. Fra 0.6 har RingingService en avgrenset utvidelse for de uttrykkelig ønskede lydvalgene, med en egen kontrollsum. Manifestet fra 0.7 inkluderer oppdateringstillatelser, mottakere og FileProvider, med egen kontrollsum. Fra 1.0 normaliserer kontrollen fire eksplisitte oversettelser i lydtjenestens varsel tilbake til opprinnelig innhold. Manifestet fra 1.1 har en ny fullstendig kontrollsum for varseltilgang, egen alarmtjeneste/-skjerm, fullskjermtillatelse og synlighet av startbare apper. Eksisterende anropstjenester er uendret.
 
-`verifyStableCore` kontrollerer SHA-256 mot `docs/CORE-0.3-SHA256.properties` , den gjennomgåtte lydutvidelsen i `docs/CORE-AUDIO-0.6-SHA256.properties` og oppdateringsmanifestet i `docs/CORE-UPDATES-0.7-SHA256.properties` før bygging. Både debug- og release-APK-bygg krever også enhetstester og Android Lint. WorkManager 2.10.1 er lagt til for bakgrunnssjekk; øvrige direkte avhengigheter er beholdt. `org.json` brukes bare som JVM-testavhengighet; appen bruker Androids innebygde JSON-støtte. En egen regresjonstest sammenligner den nye regelmotorens standardoppførsel med den opprinnelige regelen over 32 kombinasjoner.
+`verifyStableCore` kontrollerer SHA-256 mot `docs/CORE-0.3-SHA256.properties` , den gjennomgåtte lydutvidelsen i `docs/CORE-AUDIO-0.6-SHA256.properties` og manifestutvidelsene i `docs/CORE-UPDATES-0.7-SHA256.properties` og `docs/CORE-NOTIFICATION-ALARMS-1.1-SHA256.properties` før bygging. Både debug- og release-APK-bygg krever også enhetstester og Android Lint. WorkManager 2.10.1 er lagt til for bakgrunnssjekk; øvrige direkte avhengigheter er beholdt. `org.json` brukes bare som JVM-testavhengighet; appen bruker Androids innebygde JSON-støtte. En egen regresjonstest sammenligner den nye regelmotorens standardoppførsel med den opprinnelige regelen over 32 kombinasjoner.
 
 Dette verner mot endringer i koden; det er ingen garanti mot Android-/produsentbegrensninger eller endrede telefoninnstillinger. Lyd ved ekte anrop må også prøves på telefonen etter oppdatering.
 

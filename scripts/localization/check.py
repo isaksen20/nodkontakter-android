@@ -26,9 +26,16 @@ for locale in locales:
     expected='Nødkontakter' if locale in ('nb','nn','no') else 'Emergency contacts'
     assert translated['app_name']==expected,(locale,'incorrect app name')
 assert original['app_name']=='Emergency contacts'
+alarm_original=read(base/'values/alarm_strings.xml')
+for locale in locales:
+    translated=read(base/f'values-{locale}/alarm_strings.xml')
+    assert translated.keys()==alarm_original.keys(),(locale,'missing alarm strings')
+    for key,value in translated.items():
+        assert value and sorted(re.findall(r'%\d+\$s',value))==sorted(re.findall(r'%\d+\$s',alarm_original[key])),(locale,key)
+        assert key not in original,(key,'duplicate string resource across catalogs')
 # Reviewable translation sources and committed Android resources must stay in sync.
 import subprocess,sys,tempfile
-paths=[*base.glob('values*/strings.xml'),ROOT/'app/src/main/java/no/nodkontakter/language/LegacyMessages.kt']
+paths=[*base.glob('values*/*strings.xml'),ROOT/'app/src/main/java/no/nodkontakter/language/LegacyMessages.kt']
 before={p:p.read_bytes() for p in paths}
 # Run generator in an isolated copy: validation never mutates the working tree.
 import shutil

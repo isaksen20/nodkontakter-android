@@ -13,8 +13,8 @@ android {
         applicationId = "no.nodkontakter"
         minSdk = 29
         targetSdk = 36
-        versionCode = 10
-        versionName = "1.0"
+        versionCode = 11
+        versionName = "1.1"
     }
     buildFeatures { compose = true; buildConfig = true }
     // Preserve compatibility with installed APKs without putting a private key in Git.
@@ -45,7 +45,7 @@ dependencies {
 
 val verifyStableCore by tasks.registering {
     group = "verification"
-    description = "Verify the protected call core with only the four localized notification texts and app label normalized"
+    description = "Verify the protected call core, four localized notification texts and authorized notification-alarm manifest"
     val baseline = rootProject.file("docs/CORE-0.3-SHA256.properties")
     inputs.file(baseline)
     val hashes = Properties().apply { baseline.inputStream().use { load(it) } }
@@ -60,13 +60,15 @@ val verifyStableCore by tasks.registering {
     inputs.file(updateBaseline)
     val updateHashes = Properties().apply { updateBaseline.inputStream().use { load(it) } }
     check(updateHashes.stringPropertyNames() == setOf("app/src/main/AndroidManifest.xml"))
+    val notificationBaseline = rootProject.file("docs/CORE-NOTIFICATION-ALARMS-1.1-SHA256.properties")
+    inputs.file(notificationBaseline)
+    val notificationHashes = Properties().apply { notificationBaseline.inputStream().use { load(it) } }
+    check(notificationHashes.stringPropertyNames() == setOf("app/src/main/AndroidManifest.xml"))
     inputs.files((hashes.stringPropertyNames() + audioHashes.stringPropertyNames()).map { rootProject.file(it) })
     doLast {
-        val expected = Properties().apply { putAll(hashes); putAll(audioHashes); putAll(updateHashes) }
+        val expected = Properties().apply { putAll(hashes); putAll(audioHashes); putAll(updateHashes); putAll(notificationHashes) }
         expected.stringPropertyNames().forEach { path ->
             val bytes = when (path) {
-                "app/src/main/AndroidManifest.xml" -> rootProject.file(path).readText()
-                    .replace("android:label=\"@string/app_name\"", "android:label=\"Nødkontakter – prototype\"").toByteArray(Charsets.UTF_8)
                 "app/src/main/java/no/nodkontakter/audio/RingingService.kt" -> {
                     var original = rootProject.file(path).readText()
                     listOf(260 to "Ekstra ringelyd", 261 to "Tester ringetone og vibrering",

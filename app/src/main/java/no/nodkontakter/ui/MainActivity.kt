@@ -214,12 +214,12 @@ class MainActivity : ComponentActivity() {
         val scrollState = remember(page) { ScrollState(0) }
         LaunchedEffect(page) { if (page != 2) updateAnchorPlaced = false }
         BackHandler(enabled = page != 0) { page = 0 }
-        val titles = listOf(text(R.string.message_025), LanguagePolicy.appName(AppLanguage.systemTag()), text(R.string.message_026), text(R.string.message_027))
+        val titles = listOf(text(R.string.message_025), LanguagePolicy.appName(AppLanguage.systemTag()), text(R.string.message_026), text(R.string.message_027), text(R.string.alarm_nav))
         Scaffold(snackbarHost = { SnackbarHost(snackbar) }, bottomBar = {
             NavigationBar {
                 titles.forEachIndexed { index, title ->
                     NavigationBarItem(selected = page == index, onClick = { page = index },
-                        icon = { Text(listOf("⌂", "♡", "⚙", "ⓘ")[index]) }, label = { Text(title) })
+                        icon = { Text(listOf("⌂", "♡", "⚙", "ⓘ", "!")[index]) }, label = { Text(title) })
                 }
             }
         }) { padding ->
@@ -227,6 +227,12 @@ class MainActivity : ComponentActivity() {
                 .padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 Text(if (page == 0) LanguagePolicy.appName(AppLanguage.systemTag()) else titles[page], style = MaterialTheme.typography.headlineLarge)
                 if (page == 0) {
+                    val alarmStore = (application as no.nodkontakter.EmergencyApplication).notificationAlarms
+                    val activeAlarms by alarmStore.state.collectAsStateWithLifecycle()
+                    val alarmPlayback by alarmStore.playback.collectAsStateWithLifecycle()
+                    if (activeAlarms.active.isNotEmpty()) ActiveNotificationAlarmCard(activeAlarms, alarmPlayback,
+                        { activeAlarms.session?.let { no.nodkontakter.notificationalarms.NotificationAlarmCommands.stop(this@MainActivity, it) } },
+                        { activeAlarms.session?.let { no.nodkontakter.notificationalarms.NotificationAlarmCommands.start(this@MainActivity, it, restart = true) } })
                     Text(text(R.string.message_028), style = MaterialTheme.typography.bodyLarge)
                     if (updates.update != null) UpdateCard(updates, { vm.checkUpdates(true) }, vm::downloadUpdate,
                         { runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(UpdateSource.HOME))) } },
@@ -343,6 +349,7 @@ class MainActivity : ComponentActivity() {
                     Text(text(R.string.message_081), style = MaterialTheme.typography.bodySmall)
                     }
                 }
+                if (page == 4) NotificationAlarmsScreen()
                 if (page == 3) {
                     Text(legacy(diagnostics))
                     Button(onClick = vm::refresh) { Text(text(R.string.message_082)) }

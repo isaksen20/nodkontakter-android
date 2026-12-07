@@ -76,3 +76,16 @@ out+=['    )','    fun translate(value: String, resource: (Int, Array<String>) -
  '            val args = match.groupValues.drop(1).map { translate(it, resource, depth + 1) }.toTypedArray()',
  '            return resource(id, args)', '        }','        return value','    }','}']
 (ROOT/'app/src/main/java/no/nodkontakter/language/LegacyMessages.kt').write_text('\n'.join(out)+'\n')
+
+# New alarm feature uses descriptive keys and does not renumber the frozen legacy catalog.
+alarm_catalog = json.loads((HERE/'alarms.json').read_text())
+for lang in ('en','nb','nn','no','de','es','sv','da','fi','is','pt','zh-Hans','ja','fr'):
+    actual = 'nb' if lang in ('nn','no') else lang
+    directory=ROOT/'app/src/main/res'/('values' if lang=='en' else 'values-b+zh+Hans' if lang=='zh-Hans' else f'values-{lang}')
+    directory.mkdir(exist_ok=True)
+    lines=['<resources>']
+    for key, translations in alarm_catalog.items():
+        assert set(translations) == {'en','nb','de','es','sv','da','fi','is','pt','zh-Hans','ja','fr'}, (key, 'missing alarm translation')
+        value=translations[actual]
+        lines.append(f'    <string name="{key}">"{android_escape(value)}"</string>')
+    (directory/'alarm_strings.xml').write_text('\n'.join(lines+['</resources>'])+'\n')

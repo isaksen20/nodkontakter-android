@@ -174,3 +174,21 @@ Bakgrunnsvarsling kan først observeres i normal bruk når en nyere versjon enn 
 7. Kontroller at gamle diagnostikklogger vises på valgt språk og at prototype ikke vises i aktive skjermer, varsler eller systemets appnavn. Oppdateringsvarsler og pakkeinstallasjon skal fortsatt fungere som før.
 
 Brukeren har rapportert fungerende anropsvarsling på to Samsung-telefoner, OnePlus og Google Pixel. Modell-, Android- og APK-versjoner er ikke oppgitt. Dette er ikke en ny fysisk gjennomgang av samtlige oversettelser eller 1.0-grensesnittet.
+
+## Varslingsalarmer 1.1 – fysisk gjennomgang
+
+1. Oppdater over 1.0 og bekreft at anropskontakter, stilleperioder, lyd og språk beholdes. Overvåk varsler skal være av og listen tom ved første bruk.
+2. Åpne Alarmer og opprett to regler fra installert Home Assistant-app: `EC_FIRE_A4C9` og `EC_INTRUSION_B8D1`, med ulike alarmtekster. Avbryt en redigering og sjekk at den ikke ble lagret. Åpne lagrede regler igjen, endre og slett en regel.
+3. Gi varseltilgang manuelt i Android. Ved «Begrenset innstilling»: les forklaringen, åpne Androids appinformasjon, tillat begrensede innstillinger hvis du stoler på appen, og gi deretter varseltilgang. Kontroller tilkoblingsstatus, appens egne varsler, bakgrunnsstart og alarmvolum. Slå på overvåking først når oppsettet er klart.
+4. Prøv femsekunderstesten og stoppknappen. Dette tester ikke Home Assistant-levering. Send deretter ekte Home Assistant-varsel med koden i synlig message, `priority: high`, `ttl: 0` og en unik tag, som vist i README.
+5. Test skjerm på, skjerm låst, app lukket og etter lengre hvile. Bekreft faktisk lyd og korrekt egen tekst. Godkjenn/avslå fullskjermtillatelse hver for seg: vanlig varsel/lyd skal fortsatt kunne virke ved avslag. Ingen fullskjermvisning kan loves uavhengig av Androids kanalregler.
+6. Send feil kode, feil store/små bokstaver og samme kode fra en annen app: ingen alarm. Kode som bare finnes i skjult data/tag eller fordelt over to tekstfelt skal ikke matches. Prøv gruppevarsler: bare det konkrete barnevarselet skal utløse.
+7. Utløs brann og innbrudd samtidig; begge egne tekster skal beholdes. Utløs et ekte varsel under en test, også for samme regel: det ekte varselet skal fortsette som vanlig alarm, ikke stoppes etter fem sekunder.
+8. Stopp alarmen fra egen skjerm, oversikt, alarmfane og varsel. Prøv gammel varselhandling etter en nyere alarm; den gamle skal ikke stoppe den nye. Roter alarmskjermen og kontroller at aktiv tekst/stoppknapp bevares. Stopptasten skal være tilgjengelig selv med lange/flere alarmtekster.
+9. Bekreft ordinær tidsgrense på 10 minutter uten nye meldinger og at nye meldinger i samme økt ikke forlenger fristen. Alarmen skal stå igjen for kvittering, og «Spill alarmen igjen» skal kunne starte lyd på nytt. Ikke vent ti minutter under femsekunderstesten.
+10. Avslutt appens prosess under en aktiv alarm og start appen igjen. Ventende alarm skal vises, men ingen automatisk gammelt-alarm-avspilling uten ny hendelse eller eksplisitt replay. Etter omstart/opplåsing, send et nytt ekte varsel og kontroller at systemets lytter kobler seg til.
+11. Trekk tilbake varseltilgang/batteriunntak/egne varsler, slå av kildeappen eller nett, og sett alarmvolum null/DND på hver for seg. Oppsettet skal vise manglene. Appen kan ikke varsle om meldinger Home Assistant ikke leverer. Gjenopprett riktige innstillinger etterpå.
+12. Test et ekte nødkontaktanrop før, under og etter en varslingsalarm. Bekreft at stopping av varslingsalarmen ikke stopper telefonens ekstra lyd eller vibrering, og at stopping av anropslyd ikke endrer varslingsalarmer. Gjenta på de aktuelle Samsung-/OnePlus-/Pixel-enhetene.
+13. Kontroller de nye tekstene på alle tolv språk og at brukerdefinert alarmtekst ikke oversettes. Ingen innkommende notification-body skal dukke opp i lokale logger eller oppdateringsforespørsler.
+
+Dette er tilleggsvarsling. Fysiske røykvarslere må fortsatt fungere selv om telefonen, Home Assistant, nett eller Android-tilganger svikter. Denne funksjonens ende-til-ende-kjede er ikke fysisk testet i utviklingsmiljøet uten tilkoblet telefon.

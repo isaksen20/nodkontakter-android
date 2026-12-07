@@ -54,3 +54,15 @@ Ingen nye tillatelser, avhengigheter, nettverksforespørsler eller bakgrunnsjobb
 ## Versjon 1.0 – språk
 
 Ingen nye tillatelser eller produksjonsavhengigheter. Språkvalg og fullført førstegangsvalg lagres i privat SharedPreferences og lastes ikke opp. Oversettelser er med i APK-en og krever ikke nett. Kontakter, regler og lyddata har samme lagring som tidligere. Manifestets eneste endring fra 0.8 er ressursbasert appnavn uten prototype-merke; pakkenavn og signeringssertifikat beholdes.
+
+## Versjon 1.1 – varslingsutløste alarmer
+
+Ingen tilgang gis automatisk. Brukeren velger Androids spesialtilgang for varsler. `AlarmNotificationListener` er eksportert kun for binding beskyttet av `BIND_NOTIFICATION_LISTENER_SERVICE`, slik Android krever. Dette er et signaturkrav på tjenesten, ikke en vanlig runtime-tillatelse som appen kan tildele seg selv. Android gir teknisk tilgang til varsler fra alle apper. Appen sjekker global aktivering, kildepakkens faktiske navn, gjeldende telefonprofil og aktive regler før den leser tekst. Andre appers varsler, egne varsler og gruppeoppsummeringer ignoreres. Synlig tittel, melding, utvidet tekst og tekstlinjer behandles kortvarig i minnet. Bilder, skjulte data og annen varselhistorikk leses ikke. Det opprinnelige varselet endres eller slettes ikke.
+
+`USE_FULL_SCREEN_INTENT` er lagt til for faktiske alarmer. Fra Android 14 sjekkes brukerens separate tillatelse; uten tillatelse brukes vanlig alarmvarsel uten fullskjermforsøk. En egen ikke-eksportert Activity kan vises over låseskjermen og slå på skjermen; den låser ikke opp telefonen. Alarmteksten som brukeren selv velger vises offentlig på låseskjermen. Det er ikke teksten i det mottatte varselet.
+
+En avgrenset `queries`-deklarasjon viser startbare apper i samme telefonprofil til kildevelgeren. Ingen `QUERY_ALL_PACKAGES` er lagt til. Den separate alarmlydtjenesten er ikke eksportert og bruker den eksisterende mediaPlayback-/foreground-/WAKE_LOCK-tillatelsen. Den kjører bare under lydavspilling, med tidsgrense 10 minutter (test 5 sekunder). Den endrer ikke globalt volum, lydfokus eller anropslydtjenesten og bruker ingen delt vibreringsavbrytelse. Ingen mikrofon-, anropslogg-, eksakt-alarm- eller overleggstillatelse legges til.
+
+Regler (kildepakke/navn, matchkode, egen alarmtekst og av/på), ventende alarmtekster og maksimalt 1024 hashkvitteringer lagres separat i privat SharedPreferences. Kvitteringer inneholder ikke varselnøkler eller meldingstekst i klartekst. Innkommende meldinger lagres ikke. Ingen av disse dataene lastes opp. Backup er fortsatt deaktivert. Koder er tekstfiltre, ikke autentiseringsnøkler. Ved sletting/nullstilling slettes disse regeldataene uten å endre nødkontakter eller lydinnstillinger for anrop.
+
+Kilder: [NotificationListenerService](https://developer.android.com/reference/android/service/notification/NotificationListenerService), [Androids fullskjermvarsler](https://developer.android.com/develop/ui/views/notifications/time-sensitive), [begrensede innstillinger](https://support.google.com/android/answer/12623953).

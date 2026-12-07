@@ -7,6 +7,7 @@ import no.nodkontakter.data.AudioSettingsRepository
 import no.nodkontakter.domain.CallEventRegistry
 
 class EmergencyApplication : Application() {
+    val notificationAlarms by lazy { no.nodkontakter.notificationalarms.NotificationAlarmStore(this) }
     val updateDownloads by lazy { no.nodkontakter.updates.UpdateDownloadStore(this) }
     val updateCoordinator by lazy { no.nodkontakter.updates.UpdateDownloadCoordinator(this, updateDownloads) }
     override fun onCreate() {
