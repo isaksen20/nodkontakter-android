@@ -30,7 +30,7 @@
     <string name="alarm_reconnect">"Endurtengja tilkynningaþjónustu"</string>
     <string name="alarm_fullscreen">"Leyfa viðvörun yfir lásskjá (valfrjálst)"</string>
     <string name="alarm_fullscreen_help">"Án heimildarinnar getur viðvörunin enn spilað hljóð og sýnt tilkynningu."</string>
-    <string name="alarm_sound_help">"Notar vekjarahljóð og vekjarahljóðstyrk símans. Hljóð stöðvast eftir 10 mínútur, prófanir eftir 5 sekúndur. Ekki trufla eða núll hljóðstyrkur getur hindrað hljóð."</string>
+    <string name="alarm_sound_help">"Veldu hljóð og styrk hér að ofan. Hljóð stöðvast eftir 10 mínútur, prófanir eftir 5 sekúndur. Ekki trufla eða núll vekjarahljóðstyrkur getur hindrað hljóð."</string>
     <string name="alarm_delivery_help">"Viðbótarviðvörun: upprunaforritið verður að skila tilkynningu. Haltu hefðbundnum reykskynjurum í notkun."</string>
     <string name="alarm_volume_zero">"Vekjarahljóðstyrkur er núll. Hækkaðu hann í hljóðstillingum símans."</string>
     <string name="alarm_setup_required">"Bættu við virkri kveikju og leyfðu tilkynningaaðgang, tilkynningar forritsins og bakgrunnsræsingu."</string>
@@ -54,4 +54,17 @@
     <string name="alarm_test_badge">"PRÓFUN"</string>
     <string name="alarm_restricted">"Ef Android lokar aðgangi sem takmarkaðri stillingu skaltu opna forritsupplýsingar í Android og leyfa takmarkaðar stillingar aðeins ef þú treystir forritinu."</string>
     <string name="alarm_app_settings">"Opna forritsupplýsingar"</string>
+    <string name="alarm_audio_title">"Viðvörunarhljóð og hljóðstyrkur"</string>
+    <string name="alarm_phone_tone">"Vekjarahljóð símans"</string>
+    <string name="alarm_choose_tone">"Velja viðvörunarhljóð"</string>
+    <string name="alarm_selected_tone">"Valið viðvörunarhljóð"</string>
+    <string name="alarm_use_phone">"Nota vekjarahljóð símans"</string>
+    <string name="alarm_audio_importing">"Vista viðvörunarhljóð …"</string>
+    <string name="alarm_audio_volume">"Hljóðstyrkur tilkynningaviðvarana: %1$s %%"</string>
+    <string name="alarm_audio_help">"Sameiginlegt fyrir allar tilkynningakveikjur. 100 %% notar núverandi vekjarahljóðstyrk símans; lægra gildi lækkar aðeins viðvörun forritsins. Kerfishljóðstyrkur breytist ekki."</string>
+    <string name="alarm_audio_future">"Breytingar gilda næst þegar viðvörun, prófun eða endurspilun byrjar. Virk viðvörun heldur upprunalegum hljóðstillingum."</string>
+    <string name="alarm_audio_muted">"Hljóðstyrkur 0 gerir næstu tilkynningaviðvörun hljóðlausa."</string>
+    <string name="alarm_audio_import_failed">"Ekki tókst að lesa hljóðið. Veldu annan tón eða hljóðskrá að hámarki 20 MB."</string>
+    <string name="alarm_audio_save_failed">"Ekki tókst að vista hljóðstillingar tilkynningaviðvarana."</string>
+    <string name="alarm_audio_fallback">"Eigin hljóð brást; vekjarahljóð símans notað með völdum hljóðstyrk forritsins."</string>
 </resources>

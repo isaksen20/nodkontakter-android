@@ -30,7 +30,7 @@
     <string name="alarm_reconnect">"Koble til varseltjenesten på nytt"</string>
     <string name="alarm_fullscreen">"Tillat alarm over låseskjermen (valgfritt)"</string>
     <string name="alarm_fullscreen_help">"Uten denne tillatelsen kan alarmen fortsatt spille og vise et varsel."</string>
-    <string name="alarm_sound_help">"Bruker telefonens alarmlyd og alarmvolum. Lyden stopper etter 10 minutter; testalarmer etter 5 sekunder. Ikke forstyrr eller alarmvolum på null kan hindre lyd."</string>
+    <string name="alarm_sound_help">"Alarmlyd og appvolum velges ovenfor. Lyden stopper etter 10 minutter; tester etter 5 sekunder. Ikke forstyrr eller telefonens alarmvolum på null kan hindre lyd."</string>
     <string name="alarm_delivery_help">"Tilleggsvarsling: kildeappen må faktisk levere varselet. Behold de fysiske brannvarslerne i drift."</string>
     <string name="alarm_volume_zero">"Alarmvolumet er null. Øk det i telefonens lydinnstillinger."</string>
     <string name="alarm_setup_required">"Legg til en aktiv utløser og tillat varseltilgang, appvarsler og bakgrunnsstart først."</string>
@@ -54,4 +54,17 @@
     <string name="alarm_test_badge">"TEST"</string>
     <string name="alarm_restricted">"Hvis Android sperrer varseltilgang som en begrenset innstilling, åpne appinformasjonen i Android og tillat begrensede innstillinger bare hvis du stoler på denne appen."</string>
     <string name="alarm_app_settings">"Åpne appinformasjon"</string>
+    <string name="alarm_audio_title">"Alarmlyd og volum"</string>
+    <string name="alarm_phone_tone">"Telefonens alarmlyd"</string>
+    <string name="alarm_choose_tone">"Velg alarmlyd"</string>
+    <string name="alarm_selected_tone">"Valgt alarmlyd"</string>
+    <string name="alarm_use_phone">"Bruk telefonens alarmlyd"</string>
+    <string name="alarm_audio_importing">"Lagrer alarmlyd …"</string>
+    <string name="alarm_audio_volume">"Volum for varslingsalarmer: %1$s %%"</string>
+    <string name="alarm_audio_help">"Felles for alle varslingsutløsere. 100 %% bruker gjeldende alarmvolum på telefonen; lavere verdi demper bare appens alarmlyd. Systemvolumet endres ikke."</string>
+    <string name="alarm_audio_future">"Endringer gjelder neste alarm, lydtest eller avspilling på nytt. En aktiv alarm beholder lydinnstillingene den startet med."</string>
+    <string name="alarm_audio_muted">"Volum 0 gjør neste varslingsalarm lydløs."</string>
+    <string name="alarm_audio_import_failed">"Kunne ikke lese alarmlyden. Velg en annen tone eller en lydfil på maks. 20 MB."</string>
+    <string name="alarm_audio_save_failed">"Kunne ikke lagre lydinnstillingene for varslingsalarmer."</string>
+    <string name="alarm_audio_fallback">"Egen lyd feilet; bruker telefonens alarmlyd med valgt appvolum."</string>
 </resources>

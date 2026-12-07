@@ -14,6 +14,7 @@ class NotificationAlarmStore(context: Context) {
     }.getOrElse { NotificationAlarmState(configurationError = true) })
     val state = mutable.asStateFlow()
     val connected = MutableStateFlow(false)
+    val audioFallback = MutableStateFlow(false)
     val playback = MutableStateFlow(AlarmPlaybackStatus.IDLE)
     fun current() = mutable.value
     @Synchronized private fun persist(next: NotificationAlarmState, alarmEvent: Boolean = false) {

@@ -3,9 +3,6 @@ package no.nodkontakter.notificationalarms
 import android.app.Service
 import android.content.Intent
 import android.content.pm.ServiceInfo
-import android.media.AudioAttributes
-import android.media.MediaPlayer
-import android.media.RingtoneManager
 import android.os.*
 import no.nodkontakter.EmergencyApplication
 
@@ -13,7 +10,7 @@ import no.nodkontakter.EmergencyApplication
 class NotificationAlarmService : Service() {
     private val app get() = application as EmergencyApplication
     private val handler = Handler(Looper.getMainLooper())
-    private var player: MediaPlayer? = null
+    private var player: NotificationAlarmSoundPlayer? = null
     private var lock: PowerManager.WakeLock? = null
     private var session: String? = null
     private var testOnly = false
@@ -31,7 +28,6 @@ class NotificationAlarmService : Service() {
             }
         }
     }
-    private val prepareTimeout = Runnable { failed() }
     override fun onBind(intent: Intent?) = null
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         val state = app.notificationAlarms.current()
@@ -47,7 +43,7 @@ class NotificationAlarmService : Service() {
             // Foreground status must be established before preparing the audio.
             startForeground(NotificationAlarmNotifications.ID, NotificationAlarmNotifications.build(this, state, true, session != state.session || promoted || restart), ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
             if (session == state.session && !promoted && !restart) return START_NOT_STICKY
-            if (session != state.session || restart) releaseAudio()
+            if (session != state.session || restart || promoted) releaseAudio()
             session = state.session; testOnly = state.active.all { it.test }
             handler.removeCallbacks(timeout)
             val duration = if (testOnly) ALARM_TEST_DURATION_MS else ALARM_DURATION_MS
@@ -59,25 +55,15 @@ class NotificationAlarmService : Service() {
         return START_NOT_STICKY
     }
     private fun startAudio() {
-        val toneType = when {
-            RingtoneManager.getActualDefaultRingtoneUri(this, RingtoneManager.TYPE_ALARM) != null -> RingtoneManager.TYPE_ALARM
-            RingtoneManager.getActualDefaultRingtoneUri(this, RingtoneManager.TYPE_RINGTONE) != null -> RingtoneManager.TYPE_RINGTONE
-            else -> return failed()
-        }
-        // Settings URI lets Android use its default-tone cache without broad media-read access.
-        val uri = RingtoneManager.getDefaultUri(toneType)
-        val sound = MediaPlayer(); player = sound
-        sound.setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM)
-            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build())
-        sound.setDataSource(this, uri); sound.isLooping = true; sound.setVolume(1f, 1f)
-        sound.setOnPreparedListener {
-            if (player === sound && app.notificationAlarms.current().session == session) {
-                handler.removeCallbacks(prepareTimeout)
-                runCatching { sound.start() }.onSuccess { app.notificationAlarms.playback.value = AlarmPlaybackStatus.PLAYING }.onFailure { failed() }
-            }
-        }
-        sound.setOnErrorListener { _, _, _ -> if (player === sound) failed(); true }
-        handler.postDelayed(prepareTimeout, 8_000); sound.prepareAsync()
+        val token = session
+        val sound = NotificationAlarmSoundPlayer(this) { app.notificationAlarms.current().session == token && session == token }
+        player = sound
+        app.notificationAlarms.audioFallback.value = false
+        val audio = app.notificationAlarmAudio.snapshot()
+        sound.start(audio, app.notificationAlarmAudio.file(audio),
+            { if (player === sound && app.notificationAlarms.current().session == token) app.notificationAlarms.playback.value = AlarmPlaybackStatus.PLAYING },
+            { if (player === sound && app.notificationAlarms.current().session == token) app.notificationAlarms.audioFallback.value = true },
+            { if (player === sound && app.notificationAlarms.current().session == token) failed() })
     }
     private fun failed() {
         app.notificationAlarms.playback.value = AlarmPlaybackStatus.FAILED
@@ -86,8 +72,7 @@ class NotificationAlarmService : Service() {
         stopSelf()
     }
     private fun releaseAudio() {
-        handler.removeCallbacks(prepareTimeout)
-        player?.let { runCatching { it.release() } }; player = null
+        player?.let { runCatching { it.stop() } }; player = null
         lock?.let { runCatching { if (it.isHeld) it.release() } }; lock = null
     }
     override fun onDestroy() {

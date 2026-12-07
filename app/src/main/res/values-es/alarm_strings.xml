@@ -30,7 +30,7 @@
     <string name="alarm_reconnect">"Reconectar servicio de notificaciones"</string>
     <string name="alarm_fullscreen">"Permitir alarma sobre pantalla bloqueada (opcional)"</string>
     <string name="alarm_fullscreen_help">"Sin este permiso, la alarma puede seguir sonando y mostrando una notificación."</string>
-    <string name="alarm_sound_help">"Usa el tono y volumen de alarma del teléfono. Suena hasta 10 minutos; las pruebas duran 5 segundos. No molestar o volumen de alarma cero pueden silenciarla."</string>
+    <string name="alarm_sound_help">"El sonido y volumen de la app se eligen arriba. El sonido termina a los 10 minutos; las pruebas a los 5 segundos. No molestar o volumen de alarma del teléfono cero pueden silenciarlo."</string>
     <string name="alarm_delivery_help">"Aviso adicional: la app de origen debe entregar su notificación. Mantén operativos tus detectores de humo físicos."</string>
     <string name="alarm_volume_zero">"El volumen de alarma es cero. Súbelo en los ajustes de sonido del teléfono."</string>
     <string name="alarm_setup_required">"Añade un activador habilitado y permite acceso a notificaciones, avisos de la app e inicio en segundo plano."</string>
@@ -54,4 +54,17 @@
     <string name="alarm_test_badge">"PRUEBA"</string>
     <string name="alarm_restricted">"Si Android bloquea el acceso como ajuste restringido, abre la información de la app en Android y permite los ajustes restringidos solo si confías en esta app."</string>
     <string name="alarm_app_settings">"Abrir información de la app"</string>
+    <string name="alarm_audio_title">"Sonido y volumen de alarma"</string>
+    <string name="alarm_phone_tone">"Tono de alarma del teléfono"</string>
+    <string name="alarm_choose_tone">"Elegir tono de alarma"</string>
+    <string name="alarm_selected_tone">"Tono de alarma elegido"</string>
+    <string name="alarm_use_phone">"Usar tono de alarma del teléfono"</string>
+    <string name="alarm_audio_importing">"Guardando sonido de alarma …"</string>
+    <string name="alarm_audio_volume">"Volumen de alarmas por notificaciones: %1$s %%"</string>
+    <string name="alarm_audio_help">"Compartido por todos los activadores. 100 %% usa el volumen de alarma actual del teléfono; un valor menor solo atenúa esta app. El volumen del sistema no cambia."</string>
+    <string name="alarm_audio_future">"Los cambios se aplican a la próxima alarma, prueba o repetición. Una alarma activa conserva sus ajustes de audio iniciales."</string>
+    <string name="alarm_audio_muted">"El volumen 0 silencia la próxima alarma por notificación."</string>
+    <string name="alarm_audio_import_failed">"No se pudo leer el sonido. Elige otro tono o un archivo de audio de hasta 20 MB."</string>
+    <string name="alarm_audio_save_failed">"No se pudieron guardar los ajustes de audio de las alarmas."</string>
+    <string name="alarm_audio_fallback">"Falló el sonido propio; se usa el tono del teléfono al volumen elegido en la app."</string>
 </resources>

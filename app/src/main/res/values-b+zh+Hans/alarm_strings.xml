@@ -30,7 +30,7 @@
     <string name="alarm_reconnect">"重新连接通知监听服务"</string>
     <string name="alarm_fullscreen">"允许在锁屏上显示警报（可选）"</string>
     <string name="alarm_fullscreen_help">"未授予此权限时，警报仍可播放声音并显示通知。"</string>
-    <string name="alarm_sound_help">"使用手机的闹钟铃声和闹钟音量。声音在 10 分钟后停止，测试在 5 秒后停止。勿扰模式或零音量可能使警报无声。"</string>
+    <string name="alarm_sound_help">"请在上方选择警报声音和应用音量。声音在 10 分钟后停止，测试在 5 秒后停止。勿扰模式或手机闹钟音量为零可能使其无声。"</string>
     <string name="alarm_delivery_help">"仅为额外提醒：来源应用必须实际送达通知。请保持实体烟雾报警器正常工作。"</string>
     <string name="alarm_volume_zero">"闹钟音量为零。请在手机声音设置中调高音量。"</string>
     <string name="alarm_setup_required">"请先添加已启用的规则，并允许通知使用权、应用通知和后台启动。"</string>
@@ -54,4 +54,17 @@
     <string name="alarm_test_badge">"测试"</string>
     <string name="alarm_restricted">"如果 Android 因受限设置而阻止通知使用权，请打开本应用的 Android 信息页面。仅在信任本应用时允许受限设置。"</string>
     <string name="alarm_app_settings">"打开应用信息"</string>
+    <string name="alarm_audio_title">"警报声音和音量"</string>
+    <string name="alarm_phone_tone">"手机闹钟铃声"</string>
+    <string name="alarm_choose_tone">"选择警报声音"</string>
+    <string name="alarm_selected_tone">"所选警报声音"</string>
+    <string name="alarm_use_phone">"使用手机闹钟铃声"</string>
+    <string name="alarm_audio_importing">"正在保存警报声音…"</string>
+    <string name="alarm_audio_volume">"通知警报音量：%1$s %%"</string>
+    <string name="alarm_audio_help">"所有通知规则共用。100 %% 使用手机当前的闹钟音量；较低数值只降低本应用的警报音量，不改变系统音量。"</string>
+    <string name="alarm_audio_future">"更改用于下一次警报、测试或重新播放。正在播放的警报保持启动时的声音设置。"</string>
+    <string name="alarm_audio_muted">"音量为 0 会使下一次通知警报静音。"</string>
+    <string name="alarm_audio_import_failed">"无法读取警报声音。请选择其他铃声或不超过 20 MB 的音频文件。"</string>
+    <string name="alarm_audio_save_failed">"无法保存通知警报声音设置。"</string>
+    <string name="alarm_audio_fallback">"自定义声音播放失败，改用手机闹钟铃声，保留所选应用音量。"</string>
 </resources>

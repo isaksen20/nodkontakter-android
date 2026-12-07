@@ -30,7 +30,7 @@
     <string name="alarm_reconnect">"Yhdistä ilmoituspalvelu uudelleen"</string>
     <string name="alarm_fullscreen">"Salli hälytys lukitusnäytöllä (valinnainen)"</string>
     <string name="alarm_fullscreen_help">"Ilman tätä lupaa hälytys voi silti soida ja näyttää ilmoituksen."</string>
-    <string name="alarm_sound_help">"Käyttää puhelimen hälytysääntä ja -voimakkuutta. Ääni pysähtyy 10 minuutin, testit 5 sekunnin kuluttua. Älä häiritse tai nollavoimakkuus voi mykistää äänen."</string>
+    <string name="alarm_sound_help">"Valitse ääni ja sovellusvoimakkuus yllä. Ääni pysähtyy 10 minuutin, testit 5 sekunnin kuluttua. Älä häiritse tai puhelimen hälytysvoimakkuus nolla voi mykistää äänen."</string>
     <string name="alarm_delivery_help">"Lisävaroitus: lähdesovelluksen on todella toimitettava ilmoitus. Pidä fyysiset palovaroittimet toimintakunnossa."</string>
     <string name="alarm_volume_zero">"Hälytysäänen voimakkuus on nolla. Nosta sitä puhelimen ääniasetuksissa."</string>
     <string name="alarm_setup_required">"Lisää aktiivinen laukaisin ja salli ilmoitusten käyttöoikeus, sovelluksen ilmoitukset ja taustakäynnistys."</string>
@@ -54,4 +54,17 @@
     <string name="alarm_test_badge">"TESTI"</string>
     <string name="alarm_restricted">"Jos Android estää pääsyn rajoitettuna asetuksena, avaa sovelluksen tiedot Androidissa ja salli rajoitetut asetukset vain, jos luotat tähän sovellukseen."</string>
     <string name="alarm_app_settings">"Avaa sovelluksen tiedot"</string>
+    <string name="alarm_audio_title">"Hälytysääni ja äänenvoimakkuus"</string>
+    <string name="alarm_phone_tone">"Puhelimen hälytysääni"</string>
+    <string name="alarm_choose_tone">"Valitse hälytysääni"</string>
+    <string name="alarm_selected_tone">"Valittu hälytysääni"</string>
+    <string name="alarm_use_phone">"Käytä puhelimen hälytysääntä"</string>
+    <string name="alarm_audio_importing">"Tallennetaan hälytysääntä …"</string>
+    <string name="alarm_audio_volume">"Ilmoitushälytysten äänenvoimakkuus: %1$s %%"</string>
+    <string name="alarm_audio_help">"Yhteinen kaikille ilmoituslaukaisimille. 100 %% käyttää puhelimen nykyistä hälytysvoimakkuutta; pienemmät arvot vaimentavat vain sovelluksen hälytysääntä. Järjestelmän voimakkuus ei muutu."</string>
+    <string name="alarm_audio_future">"Muutokset koskevat seuraavaa hälytystä, testiä tai uudelleentoistoa. Aktiivinen hälytys säilyttää alkuperäiset ääniasetukset."</string>
+    <string name="alarm_audio_muted">"Voimakkuus 0 mykistää seuraavan ilmoitushälytyksen."</string>
+    <string name="alarm_audio_import_failed">"Hälytysääntä ei voitu lukea. Valitse toinen ääni tai enintään 20 Mt:n äänitiedosto."</string>
+    <string name="alarm_audio_save_failed">"Ilmoitushälytysten ääniasetuksia ei voitu tallentaa."</string>
+    <string name="alarm_audio_fallback">"Oma ääni epäonnistui; käytetään puhelimen hälytysääntä valitulla sovellusvoimakkuudella."</string>
 </resources>

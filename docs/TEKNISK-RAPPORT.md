@@ -133,3 +133,15 @@ Ved stopp av lyd på grunn av feil/tidsgrense beholdes alarmen som et ventende v
 Androids regler for bakgrunnsstart gjelder også her. På Android 12+ krever aktivering at batterioptimalisering er slått av for appen; appen kan fortsatt ikke garantere produsentens bakgrunnsoppførsel. Fullskjermtillatelse og kanalinnstillinger styrer visningen separat fra lyd. Ingen Home Assistant-API-tilkobling, serverendring eller API-nøkkel kreves; funksjonen ser bare varsler som faktisk når telefonen.
 
 Kilder: [FGS-bakgrunnsstart og batteriunntak](https://developer.android.com/develop/background-work/services/fgs/restrictions-bg-start), [Home Assistant: kritiske varsler](https://companion.home-assistant.io/docs/notifications/critical-notifications/).
+
+## Versjon 1.2 – varslingsalarmens lydinnstillinger
+
+NotificationAlarmAudio er en separat, validert modell med nullable privat filnavn, visningsnavn og volum 0–100. Manglende eller skadde lydpreferanser bruker telefonens alarmlyd og gain 1.0, så oppgradering ikke krever migrering av eksisterende triggerdata. Notifikasjonsreglenes JSON-skjema, kvitteringer og aktive alarmtekster er uendret. Anropslydklassene og deres lagringsformat er uendret.
+
+En ny lydrepository kopierer bare brukerens valgte content/android.resource-kilde til privat lagring. Kopieringen er begrenset til 20 MB, tomme filer avvises, og Androids metadata sjekker lydinnhold og varighet. Delvis import slettes og et mislykket valg erstatter ikke den sist lagrede profilen. Lagring av volum og lyd serialiseres med mutex. Filrydding skjer først uten aktive varslingsalarmer og skal ikke gjøre en vellykket lagring ugyldig om rydding feiler.
+
+NotificationAlarmSoundPlayer bruker den eksisterende, uendrede RingtonePlaybackController med egen fabrikk. PHONE-kilden betyr her telefonens gjeldende alarmtone (deretter ringetone om ingen alarmtone er valgt), via Settings-URI slik at Androids tonecache kan brukes uten bred medielesetillatelse. CUSTOM bruker en privat kopi. Begge forsøk får samme gain. Den allerede testede livssyklusen gir én reserve, 2,5 sekunders klargjøringsfrist per forsøk og ingen gjenopptakelse etter stopp eller foreldede callbacks. Spillerfabrikken sjekker også alarmøkt før play. Ingen lydfokus-/systemvolumendring gjøres.
+
+En aktiv alarm beholder startprofilen ved endringer i UI. Eksplisitt replay tar et nytt lydsnapshot, og en ekte alarm som overtar en test oppretter også avspilling fra gjeldende lydinnstillinger; den overtar ikke utilsiktet en gammel tests demping. Femsekunders-/timinuttersgrenser og 1.1.1-håndteringen av test/ekte alarm ved tidsgrensen beholdes. Ny masteraktivering av overvåking krever også positivt appvolum; dersom en allerede aktiv overvåking dempes til null vises dette, mens varsler og alarmkort fortsatt kan utløses.
+
+Kilder: [MediaPlayer.setVolume](https://developer.android.com/reference/android/media/MediaPlayer#setVolume(float,float)), [Androids tonevelger](https://developer.android.com/reference/android/media/RingtoneManager#ACTION_RINGTONE_PICKER).

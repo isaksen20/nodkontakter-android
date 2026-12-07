@@ -66,3 +66,9 @@ En avgrenset `queries`-deklarasjon viser startbare apper i samme telefonprofil t
 Regler (kildepakke/navn, matchkode, egen alarmtekst og av/på), ventende alarmtekster og maksimalt 1024 hashkvitteringer lagres separat i privat SharedPreferences. Kvitteringer inneholder ikke varselnøkler eller meldingstekst i klartekst. Innkommende meldinger lagres ikke. Ingen av disse dataene lastes opp. Backup er fortsatt deaktivert. Koder er tekstfiltre, ikke autentiseringsnøkler. Ved sletting/nullstilling slettes disse regeldataene uten å endre nødkontakter eller lydinnstillinger for anrop.
 
 Kilder: [NotificationListenerService](https://developer.android.com/reference/android/service/notification/NotificationListenerService), [Androids fullskjermvarsler](https://developer.android.com/develop/ui/views/notifications/time-sensitive), [begrensede innstillinger](https://support.google.com/android/answer/12623953).
+
+## Versjon 1.2 – egen lyd for varslingsalarmer
+
+Ingen nye tillatelser, avhengigheter eller manifestendringer. Androids alarmtonevelger/dokumentvelger gir tilgang til den valgte filen. Den kopieres til appens private `notification_alarm_sounds/`-mappe med UUID-navn, maks. 20 MB, og kontrolleres for faktisk lydinnhold. Det lagres ingen ekstern filsti i avspillingsinnstillingene. Lydvalget og prosentvolumet lagres separat i private SharedPreferences (`notification_alarm_audio`). Ubrukte kopier ryddes når ingen varslingsalarm er aktiv; en fil som fortsatt kan være i bruk slettes ikke under en aktiv alarm. Tilbakestilling av varslingsalarmer tilbakestiller også disse innstillingene, uten å endre anropslyd.
+
+Det kopierte lydinnholdet lastes ikke opp. Ingen bred fil-/medietillatelse eller varig URI-tilgang er nødvendig. Begge lydsystemer bruker fortsatt Androids alarmstrøm, men varslingsalarmens spiller har eget gain og endrer ikke telefonens alarmvolum eller eksisterende anropsinnstillinger.

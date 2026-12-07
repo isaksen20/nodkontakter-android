@@ -30,7 +30,7 @@
     <string name="alarm_reconnect">"Anslut aviseringstjänsten igen"</string>
     <string name="alarm_fullscreen">"Tillåt larm över låsskärmen (valfritt)"</string>
     <string name="alarm_fullscreen_help">"Utan behörigheten kan larmet fortfarande spela och visa en avisering."</string>
-    <string name="alarm_sound_help">"Använder telefonens larmljud och alarmvolym. Ljudet stoppas efter 10 minuter, testlarm efter 5 sekunder. Stör ej eller alarmvolym noll kan hindra ljud."</string>
+    <string name="alarm_sound_help">"Larmljud och appvolym väljs ovan. Ljudet stoppas efter 10 minuter, tester efter 5 sekunder. Stör ej eller telefonens alarmvolym på noll kan hindra ljud."</string>
     <string name="alarm_delivery_help">"Extra varning: källappen måste leverera sin avisering. Behåll dina fysiska brandvarnare i drift."</string>
     <string name="alarm_volume_zero">"Alarmvolymen är noll. Höj den i telefonens ljudinställningar."</string>
     <string name="alarm_setup_required">"Lägg till en aktiv utlösare och tillåt aviseringsåtkomst, appaviseringar och bakgrundsstart först."</string>
@@ -54,4 +54,17 @@
     <string name="alarm_test_badge">"TEST"</string>
     <string name="alarm_restricted">"Om Android blockerar åtkomsten som en begränsad inställning, öppna appinformationen i Android och tillåt begränsade inställningar bara om du litar på appen."</string>
     <string name="alarm_app_settings">"Öppna appinformation"</string>
+    <string name="alarm_audio_title">"Larmljud och volym"</string>
+    <string name="alarm_phone_tone">"Telefonens larmljud"</string>
+    <string name="alarm_choose_tone">"Välj larmljud"</string>
+    <string name="alarm_selected_tone">"Valt larmljud"</string>
+    <string name="alarm_use_phone">"Använd telefonens larmljud"</string>
+    <string name="alarm_audio_importing">"Sparar larmljud …"</string>
+    <string name="alarm_audio_volume">"Volym för aviseringslarm: %1$s %%"</string>
+    <string name="alarm_audio_help">"Gemensamt för alla aviseringsutlösare. 100 %% använder telefonens aktuella alarmvolym; lägre värden dämpar bara appens larmljud. Systemvolymen ändras inte."</string>
+    <string name="alarm_audio_future">"Ändringar gäller nästa larm, test eller uppspelning igen. Ett aktivt larm behåller ljudinställningarna det startade med."</string>
+    <string name="alarm_audio_muted">"Volym 0 gör nästa aviseringslarm ljudlöst."</string>
+    <string name="alarm_audio_import_failed">"Kunde inte läsa larmljudet. Välj en annan ton eller en ljudfil på högst 20 MB."</string>
+    <string name="alarm_audio_save_failed">"Kunde inte spara ljudinställningarna för aviseringslarm."</string>
+    <string name="alarm_audio_fallback">"Eget ljud misslyckades; telefonens larmljud används med vald appvolym."</string>
 </resources>

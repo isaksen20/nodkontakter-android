@@ -1,6 +1,7 @@
 package no.nodkontakter.ui
 
 import android.Manifest
+import android.media.RingtoneManager
 import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -32,6 +33,8 @@ import no.nodkontakter.notificationalarms.*
 @Composable
 internal fun NotificationAlarmsScreen(vm: NotificationAlarmViewModel = viewModel()) {
     val context = LocalContext.current
+    val audio by vm.audio.collectAsStateWithLifecycle()
+    val importingAudio by vm.importingAudio.collectAsStateWithLifecycle()
     val state by vm.state.collectAsStateWithLifecycle()
     val access by vm.access.collectAsStateWithLifecycle()
     val connected by vm.connected.collectAsStateWithLifecycle()
@@ -42,6 +45,15 @@ internal fun NotificationAlarmsScreen(vm: NotificationAlarmViewModel = viewModel
     var editor by rememberSaveable { mutableStateOf(false) }
     var deleting by remember { mutableStateOf<String?>(null) }
     var reset by remember { mutableStateOf(false) }
+    val audioPicker = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == android.app.Activity.RESULT_OK) {
+            @Suppress("DEPRECATION")
+            val uri = if (Build.VERSION.SDK_INT >= 33) result.data?.getParcelableExtra(RingtoneManager.EXTRA_RINGTONE_PICKED_URI, Uri::class.java)
+                else result.data?.getParcelableExtra<Uri>(RingtoneManager.EXTRA_RINGTONE_PICKED_URI)
+            if (uri == null || RingtoneManager.isDefault(uri)) vm.usePhoneAudio() else vm.importAudio(uri)
+        }
+    }
+    val audioFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) vm.importAudio(uri) }
     val systemSettings = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { vm.refresh() }
     val notificationPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { vm.refresh() }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { vm.refresh() }
@@ -56,6 +68,17 @@ internal fun NotificationAlarmsScreen(vm: NotificationAlarmViewModel = viewModel
             color = if (access.ready && connected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error)
         if (state.active.isNotEmpty()) ActiveNotificationAlarmCard(state, playback, vm::stop, vm::replay)
         message?.let { Text(text(it), color = MaterialTheme.colorScheme.primary) }
+        HorizontalDivider()
+        NotificationAlarmAudioControls(audio, importingAudio, state.active.isNotEmpty(), {
+            runCatching { audioPicker.launch(Intent(RingtoneManager.ACTION_RINGTONE_PICKER)
+                .putExtra(RingtoneManager.EXTRA_RINGTONE_TYPE, RingtoneManager.TYPE_ALARM)
+                .putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_DEFAULT, true)
+                .putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_SILENT, false)
+                .putExtra(RingtoneManager.EXTRA_RINGTONE_DEFAULT_URI, RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM))
+                .putExtra(RingtoneManager.EXTRA_RINGTONE_EXISTING_URI, RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM))) }
+                .onFailure { vm.message.value = R.string.message_024 }
+        }, { runCatching { audioFile.launch(arrayOf("audio/*")) }.onFailure { vm.message.value = R.string.alarm_audio_import_failed } },
+            vm::usePhoneAudio, vm::audioVolume, vm::testAudio)
         HorizontalDivider()
         Text(text(R.string.alarm_access), style = MaterialTheme.typography.titleMedium)
         Text(text(R.string.alarm_access_help), style = MaterialTheme.typography.bodySmall)
@@ -128,6 +151,8 @@ internal fun NotificationAlarmsScreen(vm: NotificationAlarmViewModel = viewModel
 @Composable
 internal fun ActiveNotificationAlarmCard(state: NotificationAlarmState, playback: AlarmPlaybackStatus,
                                          onStop: () -> Unit, onReplay: () -> Unit) {
+    val context = LocalContext.current
+    val fallback by (context.applicationContext as no.nodkontakter.EmergencyApplication).notificationAlarms.audioFallback.collectAsStateWithLifecycle()
     Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)) {
         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(text(R.string.alarm_active), style = MaterialTheme.typography.titleLarge)
@@ -145,6 +170,7 @@ internal fun ActiveNotificationAlarmCard(state: NotificationAlarmState, playback
                 AlarmPlaybackStatus.IDLE -> R.string.alarm_restart_hint
             }
             Text(text(status))
+            if (fallback && playback == AlarmPlaybackStatus.PLAYING) Text(text(R.string.alarm_audio_fallback))
             if (playback !in setOf(AlarmPlaybackStatus.PLAYING, AlarmPlaybackStatus.STARTING))
                 OutlinedButton(onClick = onReplay) { Text(text(R.string.alarm_replay)) }
         }

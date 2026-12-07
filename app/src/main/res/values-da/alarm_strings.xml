@@ -30,7 +30,7 @@
     <string name="alarm_reconnect">"Tilslut notifikationstjenesten igen"</string>
     <string name="alarm_fullscreen">"Tillad alarm over låseskærmen (valgfrit)"</string>
     <string name="alarm_fullscreen_help">"Uden tilladelsen kan alarmen stadig afspilles og vise en notifikation."</string>
-    <string name="alarm_sound_help">"Bruger telefonens alarmlyd og alarmlydstyrke. Lyden stopper efter 10 minutter, testalarmer efter 5 sekunder. Forstyr ikke eller alarmlydstyrke på nul kan hindre lyd."</string>
+    <string name="alarm_sound_help">"Alarmlyd og applydstyrke vælges ovenfor. Lyden stopper efter 10 minutter, tester efter 5 sekunder. Forstyr ikke eller telefonens alarmlydstyrke på nul kan hindre lyd."</string>
     <string name="alarm_delivery_help">"Ekstra varsling: kildeappen skal levere sin notifikation. Behold dine fysiske røgalarmer i drift."</string>
     <string name="alarm_volume_zero">"Alarmlydstyrken er nul. Hæv den i telefonens lydindstillinger."</string>
     <string name="alarm_setup_required">"Tilføj en aktiv udløser og tillad notifikationsadgang, appnotifikationer og baggrundsstart først."</string>
@@ -54,4 +54,17 @@
     <string name="alarm_test_badge">"TEST"</string>
     <string name="alarm_restricted">"Hvis Android blokerer adgangen som en begrænset indstilling, åbn appoplysninger i Android og tillad kun begrænsede indstillinger, hvis du stoler på appen."</string>
     <string name="alarm_app_settings">"Åbn appoplysninger"</string>
+    <string name="alarm_audio_title">"Alarmlyd og lydstyrke"</string>
+    <string name="alarm_phone_tone">"Telefonens alarmlyd"</string>
+    <string name="alarm_choose_tone">"Vælg alarmlyd"</string>
+    <string name="alarm_selected_tone">"Valgt alarmlyd"</string>
+    <string name="alarm_use_phone">"Brug telefonens alarmlyd"</string>
+    <string name="alarm_audio_importing">"Gemmer alarmlyd …"</string>
+    <string name="alarm_audio_volume">"Lydstyrke for notifikationsalarmer: %1$s %%"</string>
+    <string name="alarm_audio_help">"Fælles for alle notifikationsudløsere. 100 %% bruger telefonens aktuelle alarmlydstyrke; lavere værdier dæmper kun appens alarmlyd. Systemlydstyrken ændres ikke."</string>
+    <string name="alarm_audio_future">"Ændringer gælder næste alarm, test eller genafspilning. En aktiv alarm beholder de lydindstillinger, den startede med."</string>
+    <string name="alarm_audio_muted">"Lydstyrke 0 gør næste notifikationsalarm lydløs."</string>
+    <string name="alarm_audio_import_failed">"Kunne ikke læse alarmlyden. Vælg en anden tone eller en lydfil på højst 20 MB."</string>
+    <string name="alarm_audio_save_failed">"Kunne ikke gemme lydindstillingerne for notifikationsalarmer."</string>
+    <string name="alarm_audio_fallback">"Egen lyd fejlede; telefonens alarmlyd bruges med valgt applydstyrke."</string>
 </resources>

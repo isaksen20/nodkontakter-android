@@ -30,7 +30,7 @@
     <string name="alarm_reconnect">"Benachrichtigungsdienst neu verbinden"</string>
     <string name="alarm_fullscreen">"Alarm über Sperrbildschirm erlauben (optional)"</string>
     <string name="alarm_fullscreen_help">"Ohne diese Berechtigung kann der Alarm weiterhin ertönen und eine Benachrichtigung zeigen."</string>
-    <string name="alarm_sound_help">"Nutzt Alarmton und Alarmlautstärke des Telefons. Ton endet nach 10 Minuten, Tests nach 5 Sekunden. Nicht stören oder Alarmvolumen null können den Ton verhindern."</string>
+    <string name="alarm_sound_help">"Alarmton und App-Lautstärke werden oben gewählt. Ton endet nach 10 Minuten, Tests nach 5 Sekunden. Nicht stören oder Telefonalarmvolumen null können den Ton verhindern."</string>
     <string name="alarm_delivery_help">"Zusätzliche Warnung: Die Quell-App muss ihre Benachrichtigung tatsächlich zustellen. Halte deine Rauchmelder weiter in Betrieb."</string>
     <string name="alarm_volume_zero">"Alarmvolumen ist null. Erhöhe es in den Toneinstellungen des Telefons."</string>
     <string name="alarm_setup_required">"Füge einen aktiven Auslöser hinzu und erlaube Benachrichtigungszugriff, App-Benachrichtigungen und Hintergrundstart."</string>
@@ -54,4 +54,17 @@
     <string name="alarm_test_badge">"TEST"</string>
     <string name="alarm_restricted">"Wenn Android den Benachrichtigungszugriff einschränkt, öffne die App-Info in Android und erlaube eingeschränkte Einstellungen nur, wenn du dieser App vertraust."</string>
     <string name="alarm_app_settings">"App-Info öffnen"</string>
+    <string name="alarm_audio_title">"Alarmton und Lautstärke"</string>
+    <string name="alarm_phone_tone">"Alarmton des Telefons"</string>
+    <string name="alarm_choose_tone">"Alarmton wählen"</string>
+    <string name="alarm_selected_tone">"Gewählter Alarmton"</string>
+    <string name="alarm_use_phone">"Alarmton des Telefons verwenden"</string>
+    <string name="alarm_audio_importing">"Alarmton wird gespeichert …"</string>
+    <string name="alarm_audio_volume">"Lautstärke der Benachrichtigungsalarme: %1$s %%"</string>
+    <string name="alarm_audio_help">"Gilt für alle Benachrichtigungsauslöser. 100 %% nutzt die aktuelle Alarmlautstärke des Telefons; kleinere Werte dämpfen nur diesen App-Alarm. Die Systemlautstärke bleibt unverändert."</string>
+    <string name="alarm_audio_future">"Änderungen gelten beim nächsten Alarm, Test oder erneuten Abspielen. Ein aktiver Alarm behält seine ursprünglichen Audioeinstellungen."</string>
+    <string name="alarm_audio_muted">"Lautstärke 0 macht den nächsten Benachrichtigungsalarm stumm."</string>
+    <string name="alarm_audio_import_failed">"Alarmton konnte nicht gelesen werden. Wähle einen anderen Ton oder eine Audiodatei bis 20 MB."</string>
+    <string name="alarm_audio_save_failed">"Audioeinstellungen der Benachrichtigungsalarme konnten nicht gespeichert werden."</string>
+    <string name="alarm_audio_fallback">"Eigener Ton fehlgeschlagen; Telefonalarm mit gewählter App-Lautstärke wird verwendet."</string>
 </resources>

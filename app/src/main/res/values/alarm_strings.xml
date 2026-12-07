@@ -30,7 +30,7 @@
     <string name="alarm_reconnect">"Reconnect notification listener"</string>
     <string name="alarm_fullscreen">"Allow alarm over lock screen (optional)"</string>
     <string name="alarm_fullscreen_help">"Without this permission, the alarm can still play and show a notification."</string>
-    <string name="alarm_sound_help">"Uses the phone\'s alarm tone and alarm volume. Sound stops after 10 minutes; test alarms stop after 5 seconds. Do Not Disturb or zero alarm volume may silence it."</string>
+    <string name="alarm_sound_help">"Alarm sound and app volume are selected above. Sound stops after 10 minutes; tests after 5 seconds. Do Not Disturb or zero phone alarm volume may silence it."</string>
     <string name="alarm_delivery_help">"Extra warning only: the source app must actually deliver its notification. Keep your physical smoke alarms in service."</string>
     <string name="alarm_volume_zero">"Alarm volume is zero. Raise it in the phone\'s sound settings."</string>
     <string name="alarm_setup_required">"Add an enabled trigger and allow notification access, app notifications and background startup first."</string>
@@ -54,4 +54,17 @@
     <string name="alarm_test_badge">"TEST"</string>
     <string name="alarm_restricted">"If Android blocks notification access as a restricted setting, open this app\'s Android info page and allow restricted settings only if you trust this app."</string>
     <string name="alarm_app_settings">"Open app info"</string>
+    <string name="alarm_audio_title">"Alarm sound and volume"</string>
+    <string name="alarm_phone_tone">"Phone alarm tone"</string>
+    <string name="alarm_choose_tone">"Choose alarm tone"</string>
+    <string name="alarm_selected_tone">"Selected alarm tone"</string>
+    <string name="alarm_use_phone">"Use phone alarm tone"</string>
+    <string name="alarm_audio_importing">"Saving alarm sound …"</string>
+    <string name="alarm_audio_volume">"Notification alarm volume: %1$s %%"</string>
+    <string name="alarm_audio_help">"Shared by all notification triggers. 100 %% uses the current phone alarm volume; lower values only reduce this app\'s alarm sound. System volume is unchanged."</string>
+    <string name="alarm_audio_future">"Changes apply to the next alarm, test or replay. An active alarm keeps the audio settings it started with."</string>
+    <string name="alarm_audio_muted">"Volume 0 makes the next notification alarm silent."</string>
+    <string name="alarm_audio_import_failed">"Could not read the alarm sound. Choose another tone or an audio file up to 20 MB."</string>
+    <string name="alarm_audio_save_failed">"Could not save notification alarm audio settings."</string>
+    <string name="alarm_audio_fallback">"Custom sound failed; using the phone alarm tone at the chosen app volume."</string>
 </resources>

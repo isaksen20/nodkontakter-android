@@ -30,7 +30,7 @@
     <string name="alarm_reconnect">"Voltar a ligar o serviço de notificações"</string>
     <string name="alarm_fullscreen">"Permitir alarme no ecrã bloqueado (opcional)"</string>
     <string name="alarm_fullscreen_help">"Sem esta permissão, o alarme pode continuar a tocar e mostrar uma notificação."</string>
-    <string name="alarm_sound_help">"Usa o toque e volume de alarme do telemóvel. O som para após 10 minutos, os testes após 5 segundos. Não incomodar ou volume zero podem impedir o som."</string>
+    <string name="alarm_sound_help">"Escolha o som e volume acima. O som para após 10 minutos, os testes após 5 segundos. Não incomodar ou volume de alarme do telemóvel zero podem impedir o som."</string>
     <string name="alarm_delivery_help">"Aviso adicional: a aplicação de origem tem de entregar a notificação. Mantenha os detetores de fumo físicos em funcionamento."</string>
     <string name="alarm_volume_zero">"O volume de alarme é zero. Aumente-o nas definições de som do telemóvel."</string>
     <string name="alarm_setup_required">"Adicione um acionador ativo e permita acesso a notificações, avisos da aplicação e arranque em segundo plano."</string>
@@ -54,4 +54,17 @@
     <string name="alarm_test_badge">"TESTE"</string>
     <string name="alarm_restricted">"Se o Android bloquear o acesso como definição restrita, abra a informação da aplicação e permita definições restritas apenas se confiar nesta aplicação."</string>
     <string name="alarm_app_settings">"Abrir informação da aplicação"</string>
+    <string name="alarm_audio_title">"Som e volume do alarme"</string>
+    <string name="alarm_phone_tone">"Toque de alarme do telemóvel"</string>
+    <string name="alarm_choose_tone">"Escolher som de alarme"</string>
+    <string name="alarm_selected_tone">"Som de alarme escolhido"</string>
+    <string name="alarm_use_phone">"Usar toque de alarme do telemóvel"</string>
+    <string name="alarm_audio_importing">"A guardar som de alarme …"</string>
+    <string name="alarm_audio_volume">"Volume dos alarmes por notificações: %1$s %%"</string>
+    <string name="alarm_audio_help">"Comum a todos os acionadores. 100 %% usa o volume de alarme atual do telemóvel; um valor inferior só reduz o som desta aplicação. O volume do sistema não muda."</string>
+    <string name="alarm_audio_future">"As alterações aplicam-se ao próximo alarme, teste ou repetição. Um alarme ativo mantém as definições de áudio iniciais."</string>
+    <string name="alarm_audio_muted">"O volume 0 silencia o próximo alarme por notificação."</string>
+    <string name="alarm_audio_import_failed">"Não foi possível ler o som. Escolha outro toque ou um ficheiro de áudio até 20 MB."</string>
+    <string name="alarm_audio_save_failed">"Não foi possível guardar as definições de áudio dos alarmes."</string>
+    <string name="alarm_audio_fallback">"O som próprio falhou; é usado o alarme do telemóvel com o volume escolhido na aplicação."</string>
 </resources>

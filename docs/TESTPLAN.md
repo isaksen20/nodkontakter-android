@@ -192,3 +192,15 @@ Brukeren har rapportert fungerende anropsvarsling på to Samsung-telefoner, OneP
 13. Kontroller de nye tekstene på alle tolv språk og at brukerdefinert alarmtekst ikke oversettes. Ingen innkommende notification-body skal dukke opp i lokale logger eller oppdateringsforespørsler.
 
 Dette er tilleggsvarsling. Fysiske røykvarslere må fortsatt fungere selv om telefonen, Home Assistant, nett eller Android-tilganger svikter. Denne funksjonens ende-til-ende-kjede er ikke fysisk testet i utviklingsmiljøet uten tilkoblet telefon.
+
+## Lyd og volum for varslingsalarmer i 1.2
+
+1. Oppdater over 1.1.1. Gamle utløsere og alarmtekster skal være beholdt, med telefonens alarmlyd og 100 % som standard. Kontroller også at anropsringetone og anropsvolum er uendret.
+2. Alarmer → Alarmlyd og volum: velg en alarmtone fra telefonen. Kontroller femsekunderstest, lagret navn, appomstart og faktisk Home Assistant-varsel med låst skjerm.
+3. Velg lydfil (lydfil under 20 MB), kontroller samme test og omstart. Fjern eller flytt kildefilen etter import; den private kopien skal fortsatt spilles. Prøv tom, ugyldig og for stor fil: forrige lagrede valg skal bevares, og feilmelding vises.
+4. Prøv 25 %, 50 % og 100 % med fast system-alarmvolum. Kontroller at telefonens systemvolum ikke endres. Prøv appvolum 0 og systemvolum 0 hver for seg, og at riktig advarsel vises. Gjenopprett hørbart volum etterpå.
+5. Bruk telefonens alarmlyd for å fjerne eget valg, men beholde valgt appvolum. Endre telefonens standardalarmtone og kontroller at neste alarm følger det nye systemvalget.
+6. Endre volum mens en alarm spiller; den aktive alarmen skal fortsette med startprofilen. Etter stopp/neste alarm eller eksplisitt replay skal nye innstillinger brukes. Reell alarm som kommer under en test skal ta over med nåværende profil og ordinær varighet.
+7. Gjør en privat lydkopi utilgjengelig i en testinstallasjon: neste alarm skal prøve telefonens alarmtone med valgt appvolum og vise reservebeskjed. Stopp under klargjøring/reserveovergang; ingen forsinket lyd skal starte etter stopp.
+8. Prøv lydtesten uten opprettede regler og uten aktivert overvåking. Den skal vare fem sekunder og ikke opprette noen permanent utløser. Den må ikke kjøre over en allerede aktiv alarm.
+9. Gjenta ekte anropsvarsling under/etter varslingsalarm, også med egne lydvalg. Stopping/filrydding av den ene må ikke endre avspilling eller innstillinger for den andre. Gå gjennom de nye kontrollene på de støttede språkene.

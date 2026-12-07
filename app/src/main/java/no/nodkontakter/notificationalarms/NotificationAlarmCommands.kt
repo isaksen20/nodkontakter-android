@@ -34,6 +34,8 @@ object NotificationAlarmCommands {
             context.stopService(Intent(context, NotificationAlarmService::class.java))
             NotificationAlarmNotifications.cancel(context)
             app.notificationAlarms.playback.value = AlarmPlaybackStatus.IDLE
+            app.notificationAlarms.audioFallback.value = false
+            app.scope.launch(Dispatchers.IO) { runCatching { app.notificationAlarmAudio.pruneUnused() } }
         }
     }
 }

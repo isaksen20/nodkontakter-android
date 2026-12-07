@@ -14,6 +14,16 @@ Trykk **Last ned**. Når nedlastingen er kontrollert, åpnes Androids pakkeinsta
 
 Oppdateringssjekken sender ingen kontakter, telefonnumre eller innstillinger. GitHub mottar vanlig nettverksinformasjon som IP-adresse og appens User-Agent. Ingen konto eller API-nøkkel trengs. Anropsfunksjonen fungerer uten internett, også hvis oppdateringssjekken feiler.
 
+## Nytt i 1.2 – velg lyd og volum for varslingsalarmer
+
+Under **Alarmer → Alarmlyd og volum** velger du en alarmtone fra telefonens lydvelger eller **Velg lydfil**. Valgt lyd kopieres til privat lagring (maks. 20 MB per fil), slik at den kan brukes etter omstart og oppdatering uten videre tilgang til kildefilen. **Bruk telefonens alarmlyd** fjerner det egne lydvalget.
+
+Volumskyveren går fra **0 til 100 %** og gjelder alle varslingsutløsere. 100 % bruker telefonens gjeldende alarmvolum; lavere verdier demper bare denne appens varslingsalarm. Appen endrer ikke systemvolumet. Både telefonens alarmvolum på null og appvolum 0 kan derfor gjøre alarmen lydløs, og appen viser en advarsel. Dette er separate innstillinger fra ringetone/volum for telefonanrop.
+
+Endringer brukes ved neste alarm, femsekunderstest eller **Spill alarmen igjen**. En aktiv alarm fortsetter med lydinnstillingene den startet med. Valg av ny fil/lydvelger er deaktivert under aktiv alarm for å unngå at en forhåndsvisning forstyrrer alarmen. Lydtesten kan brukes også før du oppretter en varslingsutløser. Den tester ikke Home Assistant-levering.
+
+En egen lyd som mangler, ikke lar seg spille eller ikke blir klar innen fristen, prøves erstattet med telefonens alarmlyd ved samme valgte appvolum. Alarmkortet opplyser når denne reserven brukes. Standard etter oppdatering er uendret: telefonens alarmlyd og 100 %. Regler, koder, alarmtekster, tidsgrenser og telefonanropslyd beholdes.
+
 ## Nytt i 1.1.1 – alarm fra andre appers varsler
 
 Åpne fanen **Alarmer → Legg til utløser**. Velg en installert kildeapp, en kode som varselet må inneholde og teksten du vil se når alarmen utløses. Du kan ha opptil 100 regler, for eksempel én for brann og én for innbrudd fra Home Assistant. Hver regel kan slås av separat. Overvåkingen er av som standard og er uavhengig av bryteren for prioriterte telefonanrop.
@@ -22,7 +32,7 @@ Gi **varseltilgang**, tillat appens egne varsler og bakgrunnsstart, og slå på 
 
 Koden må stå som **synlig tekst i varselets tittel eller melding**, med samme store/små bokstaver. Det er en vanlig tekstsammenligning, ikke et regulært uttrykk eller en autentiseringsnøkkel. Koden må finnes samlet i ett tekstfelt. Skjult push-data, bilder og data som bare finnes i en Home Assistant-`tag`, utløser ikke alarm. Bruk gjerne en særegen kode som `EC_FIRE_A4C9`, slik at vanlige statusmeldinger ikke matcher ved et uhell.
 
-Alarmen bruker telefonens **alarmlyd og alarmvolum**, med telefonens ringetone som reserve hvis ingen alarmlyd er valgt. Appen endrer ikke systemvolumet. Lyd spilles til du stopper den eller i høyst **10 minutter** per alarmøkt. Etter tidsgrensen blir alarmen stående til du kvitterer; du kan velge å spille den igjen. Testalarmer varer **5 sekunder**. De separate anropslyd-/vibreringsinnstillingene beholdes. Varslingsalarmen starter ingen egen vibreringssløyfe som kan stoppe vibreringen ved et telefonanrop.
+Alarmen bruker valgt **alarmlyd og appvolum** fra Alarmer. Uten eget lydvalg brukes telefonens alarmlyd, med telefonens ringetone som reserve hvis ingen alarmlyd er valgt. Appen endrer ikke systemvolumet. Lyd spilles til du stopper den eller i høyst **10 minutter** per alarmøkt. Etter tidsgrensen blir alarmen stående til du kvitterer; du kan velge å spille den igjen. Testalarmer varer **5 sekunder**. De separate anropslyd-/vibreringsinnstillingene beholdes. Varslingsalarmen starter ingen egen vibreringssløyfe som kan stoppe vibreringen ved et telefonanrop.
 
 Teksten vises i et alarmvarsel og en egen alarmskjerm med **Stopp alle alarmer**. På nyere Android kan du gi den valgfrie tillatelsen til alarm over låseskjermen; Android velger om fullskjerm eller banner vises. Uten denne tillatelsen kan lyd og vanlig varsel fortsatt fungere. Flere utløste regeltekster vises samlet, uten at en innbruddsalarm erstatter en pågående brannalarm. Gamle stoppknapper kan ikke stoppe en ny alarmøkt.
 

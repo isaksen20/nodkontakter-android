@@ -97,3 +97,11 @@ En egen tidsgrensebeslutning håndterer at lageret kan ha mottatt en ekte alarm 
 Offentlig v1.1.1 er publisert fra commit `a49c74d`. Latest-API, update.json, SHA256SUMS og APK er hentet uten innlogging og stemmer byte for byte med lokale utgivelsesfiler. APK: 29 021 823 byte, SHA-256 `bbb079c396d9d10ebb07bf0bb4d9f0cc15b96580f6fd1f963e6b2ccc2a77529a`. Opprinnelig signeringssertifikat er bekreftet. Den faktisk kompilerte parseren godtar utgivelsen, tilbyr oppdatering fra kode 10 og tilbyr ikke kode 12 på nytt. Produksjonskontrollen godtar APK-ens størrelse/SHA-256. AAPT bekrefter versjonskode 12/navn 1.1.1, listenerens systembinding, den egne alarmtjenesten/-skjermen og fullskjermtillatelsen, uten QUERY_ALL_PACKAGES. Dette tester pakkeinnhold og oppdateringsprotokoll, ikke fysisk levering eller avspilling.
 
 GitHub Actions for sluttrevisjonen består: [Android checks 47770469110](https://github.com/isaksen20/nodkontakter-android/actions/runs/47770469110), inkludert 165 tester, språkressurser, beskyttet kjerne, APK-bygg og Android Lint på GitHubs runner.
+
+## Versjon 1.2 – alarmlyd og appvolum
+
+En separat lydprofil og privat filimport for varslingsalarmer er lagt til, med lydvelger/dokumentvelger, volumskyver og test uten behov for en ferdig varslingsregel. Oppdateringens standard er telefonalarm og 100 %, med uendrede regler og anropsinnstillinger. Manifestet, anrops-/lydkjernen og den generiske avspillingskontrolleren er uendret. Ny varslingslydspiller bruker den eksisterende testede kontrolleren med egen alarmtonefabrikk og valgt gain.
+
+175 tester består lokalt, inkludert ti nye tester for standard ved oppgradering, vedvarende lydnavn/volum, gain og volumgrenser, trygge private filnavn, skadde/ukjente/fractionelle lydpreferanser, kopieringsgrense, tom/for stor fil og avbrutt import. Eksisterende livssyklustester kontrollerer reserve med nøyaktig valgt gain og avviser foreldede/avbrutte avspillingshendelser. Språksjekk for alle tolv språk, kontrollsummer, APK-bygg og Android Lint består.
+
+Ingen fysisk telefon er tilkoblet. Androids alarmtonevelger, ulike lydformater/providere, faktisk volum og ende-til-ende Home Assistant-kjede er derfor ikke fysisk testet her. Testplanen beskriver nødvendige kontroller.

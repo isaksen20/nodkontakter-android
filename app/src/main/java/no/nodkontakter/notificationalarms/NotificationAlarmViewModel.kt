@@ -8,6 +8,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import no.nodkontakter.EmergencyApplication
 import no.nodkontakter.R
+import android.net.Uri
+import android.media.RingtoneManager
+import kotlinx.coroutines.CancellationException
+import no.nodkontakter.language.*
 
 data class AlarmAccessState(val listener: Boolean = false, val notifications: Boolean = false,
     val battery: Boolean = false, val fullScreen: Boolean = false, val volume: Int = 0, val ready: Boolean = false)
@@ -18,6 +22,29 @@ class NotificationAlarmViewModel(application: Application) : AndroidViewModel(ap
     val connected = store.connected
     val playback = store.playback
     val access = MutableStateFlow(AlarmAccessState())
+    val audio = app.notificationAlarmAudio.state
+    val importingAudio = MutableStateFlow(false)
+    fun usePhoneAudio() { viewModelScope.launch {
+        runCatching { app.notificationAlarmAudio.usePhone() }.onFailure { message.value = R.string.alarm_audio_save_failed }
+        refresh()
+    } }
+    fun audioVolume(percent: Int) { viewModelScope.launch {
+        runCatching { app.notificationAlarmAudio.volume(percent) }.onFailure { message.value = R.string.alarm_audio_save_failed }
+        refresh()
+    } }
+    fun importAudio(uri: Uri) {
+        if (RingtoneManager.isDefault(uri)) { usePhoneAudio(); return }
+        if (importingAudio.value) return
+        importingAudio.value = true
+        viewModelScope.launch {
+            try { app.notificationAlarmAudio.importSound(uri) }
+            catch (cancelled: CancellationException) { throw cancelled }
+            catch (_: Exception) { message.value = R.string.alarm_audio_import_failed }
+            finally { importingAudio.value = false }
+        }
+    }
+    fun testAudio() = test(NotificationAlarmRule(packageName = app.packageName,
+        appLabel = LanguagePolicy.appName(AppLanguage.systemTag()), code = "AUDIO_TEST", alarmText = text(R.string.alarm_test)))
     val apps = MutableStateFlow<List<NotificationSourceApp>>(emptyList())
     val message = MutableStateFlow<Int?>(null)
     init { refresh() }
@@ -54,6 +81,6 @@ class NotificationAlarmViewModel(application: Application) : AndroidViewModel(ap
     fun replay() { store.current().session?.let { NotificationAlarmCommands.start(app, it, restart = true) } }
     fun reset() {
         stop()
-        viewModelScope.launch(Dispatchers.IO) { runCatching { store.reset() }.onFailure { message.value = R.string.alarm_save_failed } }
+        viewModelScope.launch(Dispatchers.IO) { runCatching { store.reset(); app.notificationAlarmAudio.reset() }.onFailure { message.value = R.string.alarm_save_failed } }
     }
 }

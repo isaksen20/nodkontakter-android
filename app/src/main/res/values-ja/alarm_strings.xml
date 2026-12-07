@@ -30,7 +30,7 @@
     <string name="alarm_reconnect">"通知監視サービスに再接続"</string>
     <string name="alarm_fullscreen">"ロック画面上のアラームを許可（任意）"</string>
     <string name="alarm_fullscreen_help">"この権限がなくても、音の再生と通知の表示は可能です。"</string>
-    <string name="alarm_sound_help">"端末のアラーム音と音量を使います。通常は10分、テストは5秒で停止します。サイレントモードや音量ゼロでは音が鳴らない場合があります。"</string>
+    <string name="alarm_sound_help">"上でアラーム音とアプリ音量を選択します。音は10分、テストは5秒で停止します。サイレントモードや端末のアラーム音量ゼロでは音が鳴らない場合があります。"</string>
     <string name="alarm_delivery_help">"追加の警告機能です。通知元アプリが実際に通知を届ける必要があります。実物の煙感知器は引き続き使用してください。"</string>
     <string name="alarm_volume_zero">"アラーム音量がゼロです。端末のサウンド設定で上げてください。"</string>
     <string name="alarm_setup_required">"有効なトリガーを追加し、通知へのアクセス、アプリの通知、バックグラウンド起動を許可してください。"</string>
@@ -54,4 +54,17 @@
     <string name="alarm_test_badge">"テスト"</string>
     <string name="alarm_restricted">"Android が制限付き設定としてアクセスを拒否した場合は、Android のアプリ情報を開き、このアプリを信頼する場合に限り制限付き設定を許可してください。"</string>
     <string name="alarm_app_settings">"アプリ情報を開く"</string>
+    <string name="alarm_audio_title">"アラーム音と音量"</string>
+    <string name="alarm_phone_tone">"端末のアラーム音"</string>
+    <string name="alarm_choose_tone">"アラーム音を選択"</string>
+    <string name="alarm_selected_tone">"選択したアラーム音"</string>
+    <string name="alarm_use_phone">"端末のアラーム音を使う"</string>
+    <string name="alarm_audio_importing">"アラーム音を保存中…"</string>
+    <string name="alarm_audio_volume">"通知アラームの音量：%1$s %%"</string>
+    <string name="alarm_audio_help">"すべての通知トリガーで共通です。100 %% は端末の現在のアラーム音量を使い、小さい値はこのアプリの音だけを下げます。システム音量は変わりません。"</string>
+    <string name="alarm_audio_future">"変更は次のアラーム、テスト、再生し直しに適用されます。再生中のアラームは開始時の音声設定を保持します。"</string>
+    <string name="alarm_audio_muted">"音量 0 では次の通知アラームは無音になります。"</string>
+    <string name="alarm_audio_import_failed">"音声を読み取れませんでした。別の音か20 MB以下の音声ファイルを選んでください。"</string>
+    <string name="alarm_audio_save_failed">"通知アラームの音声設定を保存できませんでした。"</string>
+    <string name="alarm_audio_fallback">"独自の音を再生できなかったため、選択したアプリ音量で端末のアラーム音を使います。"</string>
 </resources>

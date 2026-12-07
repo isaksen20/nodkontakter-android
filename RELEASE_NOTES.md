@@ -1,15 +1,13 @@
-Emergency contacts 1.1.1 / Nødkontakter 1.1.1
+Emergency contacts 1.2 / Nødkontakter 1.2
 
-- Handles a real alert arriving exactly at the end of a five-second test: the real alarm is promoted instead of timing out.
-- New Alarms tab: choose a source app, an exact notification code and your own alarm message.
-- Multiple independent triggers, for example fire and intrusion alerts from Home Assistant. Rules can be enabled or disabled individually.
-- Matches the actual source package and case-sensitive visible title/message text. Hidden data and images are not read. Monitoring is off by default.
-- Separate looping alarm audio using the phone's alarm tone and alarm volume. Stop from the notification, lock-screen alarm or app. Sound stops after 10 minutes; the alert remains for acknowledgement. Tests last 5 seconds.
-- Optional full-screen alarm permission on newer Android; sound and standard notifications can work without it.
-- Notification-access and background-setup guidance, including restricted settings for downloaded APKs. Original notification content is not stored or uploaded.
-- Duplicate callbacks are suppressed. Multiple alarm messages remain visible together, and an actual alert takes priority over a test.
-- Existing phone-call alerts, contacts, rules, quiet hours and audio settings are preserved.
+- Choose the notification alarm sound under Alarms → Alarm sound and volume.
+- Pick a phone alarm tone or an audio file up to 20 MB. The chosen sound is copied to private storage and kept across updates.
+- Set the shared notification-alarm volume from 0 to 100 %. This scales the app's playback within the phone's existing alarm volume; system volume is unchanged.
+- Test the selected sound and volume for five seconds, even before adding a notification trigger.
+- If a custom sound cannot play, the phone alarm tone is tried at the same selected volume, with an on-screen fallback message.
+- Changes apply to the next alarm, test or explicit replay. An active alarm keeps its starting audio settings.
+- Default behaviour is preserved: phone alarm tone and 100 %. Phone-call audio settings and notification trigger rules remain independent and unchanged.
 
-165 unit tests pass, with localization checks, protected-core checks, APK build and Android Lint. Real Home Assistant delivery, notification access, lock-screen presentation and alarm audibility still require testing on physical phones.
+175 unit tests pass, together with translation checks for all twelve languages, protected-core checks, APK build and Android Lint. Phone sound pickers, imported files, actual volume and real Home Assistant delivery still need testing on physical phones.
 
-This is an additional warning path. The source app must deliver a notification, and Android settings must allow the alarm. Keep physical smoke alarms operational. See the README for a Home Assistant example.
+Phone alarm volume zero, app volume zero and Do Not Disturb can prevent audible alarms. This remains additional warning alongside physical smoke alarms.

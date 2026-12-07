@@ -22,7 +22,7 @@ object NotificationAlarmAccess {
     fun battery(context: Context) = context.getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(context.packageName)
     fun fullScreen(context: Context) = Build.VERSION.SDK_INT < 34 || context.getSystemService(NotificationManager::class.java).canUseFullScreenIntent()
     fun alarmVolume(context: Context) = context.getSystemService(AudioManager::class.java).getStreamVolume(AudioManager.STREAM_ALARM)
-    fun canArm(context: Context) = alarmVolume(context) > 0 && listener(context) && notifications(context) && (Build.VERSION.SDK_INT < 31 || battery(context))
+    fun canArm(context: Context) = (context.applicationContext as no.nodkontakter.EmergencyApplication).notificationAlarmAudio.snapshot().volumePercent > 0 && alarmVolume(context) > 0 && listener(context) && notifications(context) && (Build.VERSION.SDK_INT < 31 || battery(context))
     fun listenerSettings(context: Context) = Intent(Settings.ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS)
         .putExtra(Settings.EXTRA_NOTIFICATION_LISTENER_COMPONENT_NAME, ComponentName(context, AlarmNotificationListener::class.java).flattenToString())
 }

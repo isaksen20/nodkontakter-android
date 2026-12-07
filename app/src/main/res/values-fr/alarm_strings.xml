@@ -30,7 +30,7 @@
     <string name="alarm_reconnect">"Reconnecter le service de notifications"</string>
     <string name="alarm_fullscreen">"Autoriser l\'alarme sur écran verrouillé (facultatif)"</string>
     <string name="alarm_fullscreen_help">"Sans cette autorisation, l\'alarme peut toujours sonner et afficher une notification."</string>
-    <string name="alarm_sound_help">"Utilise le son et le volume d\'alarme du téléphone. Le son s\'arrête après 10 minutes, les tests après 5 secondes. Ne pas déranger ou un volume nul peut couper le son."</string>
+    <string name="alarm_sound_help">"Choisissez le son et le volume ci-dessus. Le son s\'arrête après 10 minutes, les tests après 5 secondes. Ne pas déranger ou un volume d\'alarme nul peut couper le son."</string>
     <string name="alarm_delivery_help">"Avertissement supplémentaire : l\'application source doit réellement transmettre sa notification. Gardez vos détecteurs de fumée physiques en service."</string>
     <string name="alarm_volume_zero">"Le volume d\'alarme est nul. Augmentez-le dans les réglages audio du téléphone."</string>
     <string name="alarm_setup_required">"Ajoutez un déclencheur actif et autorisez l\'accès aux notifications, les notifications de l\'application et le démarrage en arrière-plan."</string>
@@ -54,4 +54,17 @@
     <string name="alarm_test_badge">"TEST"</string>
     <string name="alarm_restricted">"Si Android bloque cet accès comme paramètre restreint, ouvrez les informations de cette application et autorisez les paramètres restreints uniquement si vous lui faites confiance."</string>
     <string name="alarm_app_settings">"Ouvrir les informations de l\'application"</string>
+    <string name="alarm_audio_title">"Son et volume de l\'alarme"</string>
+    <string name="alarm_phone_tone">"Son d\'alarme du téléphone"</string>
+    <string name="alarm_choose_tone">"Choisir le son d\'alarme"</string>
+    <string name="alarm_selected_tone">"Son d\'alarme choisi"</string>
+    <string name="alarm_use_phone">"Utiliser l\'alarme du téléphone"</string>
+    <string name="alarm_audio_importing">"Enregistrement du son d\'alarme …"</string>
+    <string name="alarm_audio_volume">"Volume des alarmes par notification : %1$s %%"</string>
+    <string name="alarm_audio_help">"Commun à tous les déclencheurs. 100 %% utilise le volume d\'alarme actuel du téléphone ; une valeur inférieure atténue uniquement cette application. Le volume système reste inchangé."</string>
+    <string name="alarm_audio_future">"Les changements s\'appliquent à la prochaine alarme, au test ou à la relecture. Une alarme active conserve ses réglages audio de départ."</string>
+    <string name="alarm_audio_muted">"Le volume 0 coupe le son de la prochaine alarme par notification."</string>
+    <string name="alarm_audio_import_failed">"Impossible de lire le son. Choisissez un autre son ou un fichier audio de 20 Mo maximum."</string>
+    <string name="alarm_audio_save_failed">"Impossible d\'enregistrer les réglages audio des alarmes."</string>
+    <string name="alarm_audio_fallback">"Échec du son personnel ; utilisation de l\'alarme du téléphone au volume choisi dans l\'application."</string>
 </resources>
