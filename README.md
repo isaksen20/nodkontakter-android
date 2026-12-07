@@ -14,7 +14,7 @@ Trykk **Last ned**. Når nedlastingen er kontrollert, åpnes Androids pakkeinsta
 
 Oppdateringssjekken sender ingen kontakter, telefonnumre eller innstillinger. GitHub mottar vanlig nettverksinformasjon som IP-adresse og appens User-Agent. Ingen konto eller API-nøkkel trengs. Anropsfunksjonen fungerer uten internett, også hvis oppdateringssjekken feiler.
 
-## Nytt i 1.1 – alarm fra andre appers varsler
+## Nytt i 1.1.1 – alarm fra andre appers varsler
 
 Åpne fanen **Alarmer → Legg til utløser**. Velg en installert kildeapp, en kode som varselet må inneholde og teksten du vil se når alarmen utløses. Du kan ha opptil 100 regler, for eksempel én for brann og én for innbrudd fra Home Assistant. Hver regel kan slås av separat. Overvåkingen er av som standard og er uavhengig av bryteren for prioriterte telefonanrop.
 

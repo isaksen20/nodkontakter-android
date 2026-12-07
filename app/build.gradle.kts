@@ -13,8 +13,8 @@ android {
         applicationId = "no.nodkontakter"
         minSdk = 29
         targetSdk = 36
-        versionCode = 11
-        versionName = "1.1"
+        versionCode = 12
+        versionName = "1.1.1"
     }
     buildFeatures { compose = true; buildConfig = true }
     // Preserve compatibility with installed APKs without putting a private key in Git.

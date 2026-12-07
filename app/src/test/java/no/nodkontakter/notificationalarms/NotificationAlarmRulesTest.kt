@@ -151,4 +151,31 @@ class NotificationAlarmRulesTest {
         assertEquals(1, state.active.size)
         assertFalse(receive(state, event(time = (MAX_ALARM_RECEIPTS + 3).toLong())).matched)
     }
+    @Test fun `real notification arriving at test timeout is promoted before the next service command`() {
+        val session = UUID.randomUUID().toString()
+        val test = configured.copy(active = listOf(ActiveNotificationAlarm(fire.id, fire.appLabel, fire.alarmText, 1, true)), session = session)
+        val realAlreadyReceived = receive(test).state
+        assertEquals(AlarmTimeoutAction.PROMOTE_REAL_ALARM, NotificationAlarmTimeout.decide(realAlreadyReceived, session, testOnly = true))
+    }
+    @Test fun `an ordinary five-second test times out only as a test`() {
+        val session = UUID.randomUUID().toString()
+        val test = configured.copy(active = listOf(ActiveNotificationAlarm(fire.id, fire.appLabel, fire.alarmText, 1, true)), session = session)
+        assertEquals(AlarmTimeoutAction.STOP_TEST, NotificationAlarmTimeout.decide(test, session, true))
+    }
+    @Test fun `real alarm timeout retains the alert for user acknowledgement`() {
+        val state = receive().state
+        assertEquals(AlarmTimeoutAction.KEEP_PENDING, NotificationAlarmTimeout.decide(state, state.session, false))
+        assertEquals(1, state.active.size)
+    }
+    @Test fun `an old timeout never changes a new alarm session`() {
+        val state = receive().state
+        assertEquals(AlarmTimeoutAction.IGNORE, NotificationAlarmTimeout.decide(state, UUID.randomUUID().toString(), true))
+        assertEquals(AlarmTimeoutAction.IGNORE, NotificationAlarmTimeout.decide(state, UUID.randomUUID().toString(), false))
+    }
+    @Test fun `a timeout after stop acknowledgement has no effect`() {
+        val state = receive().state
+        val stopped = NotificationAlarmRules.stop(state, state.session!!)
+        assertEquals(AlarmTimeoutAction.IGNORE, NotificationAlarmTimeout.decide(stopped, state.session, true))
+    }
+
 }

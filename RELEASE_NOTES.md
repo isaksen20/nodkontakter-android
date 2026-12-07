@@ -1,5 +1,6 @@
-Emergency contacts 1.1 / Nødkontakter 1.1
+Emergency contacts 1.1.1 / Nødkontakter 1.1.1
 
+- Handles a real alert arriving exactly at the end of a five-second test: the real alarm is promoted instead of timing out.
 - New Alarms tab: choose a source app, an exact notification code and your own alarm message.
 - Multiple independent triggers, for example fire and intrusion alerts from Home Assistant. Rules can be enabled or disabled individually.
 - Matches the actual source package and case-sensitive visible title/message text. Hidden data and images are not read. Monitoring is off by default.
@@ -9,6 +10,6 @@ Emergency contacts 1.1 / Nødkontakter 1.1
 - Duplicate callbacks are suppressed. Multiple alarm messages remain visible together, and an actual alert takes priority over a test.
 - Existing phone-call alerts, contacts, rules, quiet hours and audio settings are preserved.
 
-160 unit tests pass, with localization checks, protected-core checks, APK build and Android Lint. Real Home Assistant delivery, notification access, lock-screen presentation and alarm audibility still require testing on physical phones.
+165 unit tests pass, with localization checks, protected-core checks, APK build and Android Lint. Real Home Assistant delivery, notification access, lock-screen presentation and alarm audibility still require testing on physical phones.
 
 This is an additional warning path. The source app must deliver a notification, and Android settings must allow the alarm. Keep physical smoke alarms operational. See the README for a Home Assistant example.

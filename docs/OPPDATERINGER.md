@@ -4,7 +4,7 @@ Prosjekt: https://github.com/isaksen20/nodkontakter-android
 
 ## For brukeren
 
-Installer 1.1 én gang over eksisterende versjon. Kontakter og innstillinger beholdes. Under Innstillinger finnes automatisk sjekk, manuell sjekk og Last ned når en nyere versjon er publisert.
+Installer 1.1.1 én gang over eksisterende versjon. Kontakter og innstillinger beholdes. Under Innstillinger finnes automatisk sjekk, manuell sjekk og Last ned når en nyere versjon er publisert.
 
 Automatisk sjekk foregår både ved appåpning og med en unik WorkManager-jobb omtrent hver 24. time. Bakgrunnsjobben krever tilkoblet nett og batteri som ikke er lavt. Tidspunktet er ikke eksakt: Android/Doze/produsent kan utsette kjøringen. Etter tvangsstopp må appen åpnes igjen. WorkManager gjenoppretter planlagt arbeid etter omstart; MY_PACKAGE_REPLACED sørger også for planlegging etter appoppdatering. Ingen permanent oppdateringstjeneste kjøres.
 
@@ -41,7 +41,7 @@ Bygget bruker `NODKONTAKTER_KEYSTORE` dersom satt, ellers privat fil under `~/.l
 
 Ved ny utgivelse:
 
-1. Øk både `versionCode` og `versionName` i app/build.gradle.kts. Bruk for eksempel kode 11, navn 1.1.
+1. Øk både `versionCode` og `versionName` i app/build.gradle.kts. Bruk for eksempel kode 12, navn 1.1.1.
 2. Oppdater RELEASE_NOTES.md. Commit endringene på main.
 3. Ha JDK 17, Android SDK, Python 3 og innlogget GitHub CLI tilgjengelig. Sett JAVA_HOME og ANDROID_HOME ved behov.
 4. Kjør `scripts/publish-release.sh`.

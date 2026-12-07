@@ -19,12 +19,16 @@ class NotificationAlarmService : Service() {
     private var testOnly = false
     private val timeout = Runnable {
         val current = app.notificationAlarms.current()
-        if (testOnly && current.active.all { it.test }) session?.let { runCatching { NotificationAlarmCommands.stop(this, it) } }
-        else {
-            app.notificationAlarms.playback.value = AlarmPlaybackStatus.TIMED_OUT
-            stopForeground(STOP_FOREGROUND_DETACH)
-            NotificationAlarmNotifications.pending(this, current)
-            stopSelf()
+        when (NotificationAlarmTimeout.decide(current, session, testOnly)) {
+            AlarmTimeoutAction.IGNORE -> Unit
+            AlarmTimeoutAction.PROMOTE_REAL_ALARM -> current.session?.let { NotificationAlarmCommands.start(this, it) }
+            AlarmTimeoutAction.STOP_TEST -> current.session?.let { NotificationAlarmCommands.stop(this, it) }
+            AlarmTimeoutAction.KEEP_PENDING -> {
+                app.notificationAlarms.playback.value = AlarmPlaybackStatus.TIMED_OUT
+                stopForeground(STOP_FOREGROUND_DETACH)
+                NotificationAlarmNotifications.pending(this, current)
+                stopSelf()
+            }
         }
     }
     private val prepareTimeout = Runnable { failed() }

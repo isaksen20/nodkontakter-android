@@ -17,7 +17,8 @@ class NotificationAlarmStore(context: Context) {
     val playback = MutableStateFlow(AlarmPlaybackStatus.IDLE)
     fun current() = mutable.value
     @Synchronized private fun persist(next: NotificationAlarmState, alarmEvent: Boolean = false) {
-        val saved = preferences.edit().putString("state", NotificationAlarmCodec.encode(next)).commit()
+        val saved = try { preferences.edit().putString("state", NotificationAlarmCodec.encode(next)).commit() }
+            catch (failure: Exception) { if (!alarmEvent) throw failure else false }
         // A live alarm/acknowledgement stays effective in memory even if storage is full.
         if (!saved && !alarmEvent) throw IOException("Alarm preferences not saved")
         mutable.value = next

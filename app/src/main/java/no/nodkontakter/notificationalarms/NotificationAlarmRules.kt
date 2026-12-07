@@ -83,3 +83,14 @@ object NotificationAlarmRules {
     fun stop(state: NotificationAlarmState, expectedSession: String): NotificationAlarmState =
         if (state.session == expectedSession) state.copy(active = emptyList(), session = null) else state
 }
+
+enum class AlarmTimeoutAction { IGNORE, STOP_TEST, PROMOTE_REAL_ALARM, KEEP_PENDING }
+object NotificationAlarmTimeout {
+    /** The store can receive a real alert before the service's next start command is delivered. */
+    fun decide(state: NotificationAlarmState, playingSession: String?, testOnly: Boolean): AlarmTimeoutAction = when {
+        state.active.isEmpty() || state.session != playingSession -> AlarmTimeoutAction.IGNORE
+        testOnly && state.active.any { !it.test } -> AlarmTimeoutAction.PROMOTE_REAL_ALARM
+        testOnly -> AlarmTimeoutAction.STOP_TEST
+        else -> AlarmTimeoutAction.KEEP_PENDING
+    }
+}
